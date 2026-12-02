@@ -19,7 +19,7 @@ export const theme = {
 
   // Text Colors
   text: {
-    primary: '#111827',
+    primary: '#0B1F33',
     secondary: '#374151',
     muted: '#6B7280',
     light: '#9CA3AF',
