@@ -275,6 +275,7 @@ export default function SignPage({ params }: { params: Promise<{ token: string }
               <h2 className="font-display text-xl font-semibold text-gray-900">Your details / Twoje dane</h2>
               {error && <p className="text-sm text-red-600">{error}</p>}
 
+              {!data.customDocumentUrl && (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-medium text-gray-600 mb-1">Full name / Imię i nazwisko *</label>
@@ -310,6 +311,8 @@ export default function SignPage({ params }: { params: Promise<{ token: string }
                   />
                 </div>
               </div>
+
+              )}
 
               <div>
                 <label className="block text-xs font-medium text-gray-600 mb-1">Signature / Podpis *</label>
