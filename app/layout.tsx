@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { DM_Sans, Geist_Mono } from "next/font/google";
 import "./fonts.css";
 import "./globals.css";
 import "flag-icons/css/flag-icons.min.css";
@@ -8,16 +7,7 @@ import CookieConsent from "@/components/CookieConsent";
 import SessionTracker from "@/components/SessionTracker";
 import { Analytics } from "@vercel/analytics/next";
 
-const dmSans = DM_Sans({
-  variable: "--font-dm-sans",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
 
 export const metadata: Metadata = {
   title: "FOREIGNERS.pl - Your Trusted Partner in Poland",
@@ -58,7 +48,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth">
       <body
-        className={`${dmSans.variable} ${geistMono.variable} font-sans antialiased bg-[#f7f7f7]`}
+        className={`font-sans antialiased bg-[#f7f7f7]`}
       >
         {/* <CustomCursor /> */}
         <SessionTracker />
