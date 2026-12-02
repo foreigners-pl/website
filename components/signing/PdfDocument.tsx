@@ -3,26 +3,37 @@
 import { useEffect, useRef, useState } from 'react';
 import type { PDFDocumentProxy } from 'pdfjs-dist';
 
-/** Renders a PDF as a clean continuous document — no viewer chrome. */
+/** Renders a PDF as a clean continuous document — no viewer chrome.
+    Re-renders when the container size or browser zoom changes so text
+    stays crisp instead of upscaling bitmap pixels. */
 export default function PdfDocument({ url }: { url: string }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [error, setError] = useState(false);
-  const [pagesRendered, setPagesRendered] = useState(0);
+  const [rendering, setRendering] = useState(true);
 
   useEffect(() => {
     let cancelled = false;
+    let renderTimer: ReturnType<typeof setTimeout> | null = null;
+    let docPromise: Promise<PDFDocumentProxy> | null = null;
 
-    async function render() {
+    async function loadDoc() {
       const pdfjs = await import('pdfjs-dist');
       pdfjs.GlobalWorkerOptions.workerSrc = '/pdf.worker.min.mjs';
+      return pdfjs.getDocument(url).promise as Promise<PDFDocumentProxy>;
+    }
 
-      const doc: PDFDocumentProxy = await pdfjs.getDocument(url).promise;
+    async function render() {
       const container = containerRef.current;
       if (!container || cancelled) return;
-      container.innerHTML = '';
+      if (!docPromise) docPromise = loadDoc();
+      const doc = await docPromise;
+      if (cancelled) return;
 
+      container.innerHTML = '';
       const width = container.clientWidth;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      // Cap the ratio so zoomed-out default view doesn't create huge bitmaps;
+      // browser zoom raises devicePixelRatio and the re-render keeps text crisp.
+      const dpr = Math.min(window.devicePixelRatio || 1, 3);
 
       for (let n = 1; n <= doc.numPages; n++) {
         if (cancelled) return;
@@ -41,15 +52,30 @@ export default function PdfDocument({ url }: { url: string }) {
         container.appendChild(canvas);
 
         await page.render({ canvasContext: canvas.getContext('2d')!, viewport }).promise;
-        setPagesRendered(n);
       }
+      if (!cancelled) setRendering(false);
     }
 
-    render().catch(e => {
-      console.error('PDF render failed:', e);
-      setError(true);
-    });
-    return () => { cancelled = true };
+    function scheduleRender() {
+      setRendering(true);
+      if (renderTimer) clearTimeout(renderTimer);
+      renderTimer = setTimeout(() => {
+        render().catch(e => {
+          console.error('PDF render failed:', e);
+          setError(true);
+        });
+      }, 250);
+    }
+
+    scheduleRender();
+
+    // Browser zoom fires resize; window resizing obviously does too.
+    window.addEventListener('resize', scheduleRender);
+    return () => {
+      cancelled = true;
+      if (renderTimer) clearTimeout(renderTimer);
+      window.removeEventListener('resize', scheduleRender);
+    };
   }, [url]);
 
   if (error) {
@@ -62,8 +88,8 @@ export default function PdfDocument({ url }: { url: string }) {
 
   return (
     <div>
-      {pagesRendered === 0 && (
-        <p className="text-center text-sm text-gray-400 py-8">Loading document…</p>
+      {rendering && (
+        <p className="text-center text-sm text-gray-400 py-4">Loading document…</p>
       )}
       <div ref={containerRef} className="w-full overflow-hidden rounded" style={{ border: '1px solid #e5e7eb' }} />
     </div>
