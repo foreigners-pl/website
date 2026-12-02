@@ -12,6 +12,7 @@ interface SigningData {
   serviceName: string | null;
   totalPrice: number | null;
   steps: string[];
+  customDocumentUrl: string | null;
   date: string | null;
   company: Record<string, string | null>;
   signed: {
@@ -143,6 +144,22 @@ export default function SignPage({ params }: { params: Promise<{ token: string }
 
           {/* Document */}
           <div className="p-8 md:p-12 mb-8" style={{ fontFamily: "'Times New Roman', Times, serif", backgroundColor: '#ffffff', border: '1px solid #d1d5db', color: '#111827', boxShadow: '0 20px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.1)' }}>
+            {data.customDocumentUrl ? (
+              <>
+                <iframe
+                  src={data.customDocumentUrl}
+                  title="Service agreement document"
+                  className="w-full rounded"
+                  style={{ height: '70vh', border: '1px solid #e5e7eb' }}
+                />
+                <p className="text-center text-sm mt-3">
+                  <a href={data.customDocumentUrl} target="_blank" rel="noopener noreferrer" className="text-primary underline">
+                    Open document in a new tab / Otwórz dokument w nowej karcie
+                  </a>
+                </p>
+              </>
+            ) : (
+              <>
             <div className="text-center pb-6 mb-8" style={{ borderBottom: '2px solid #1f2937' }}>
               <h2 className="font-display text-2xl font-semibold uppercase tracking-wide">Client Service Agreement</h2>
               <p className="text-sm mt-1 italic text-gray-600">Umowa o świadczenie usług dla Klienta</p>
@@ -217,6 +234,9 @@ export default function SignPage({ params }: { params: Promise<{ token: string }
                 </div>
               ))}
             </div>
+
+              </>
+            )}
 
             {/* Signature block */}
             <div className="mt-8 pt-6" style={{ borderTop: '1px solid #1f2937' }}>
