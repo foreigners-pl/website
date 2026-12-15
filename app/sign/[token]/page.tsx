@@ -153,7 +153,7 @@ export default function SignPage({ params }: { params: Promise<{ token: string }
   const submit = async () => {
     setError(null);
     if (!name.trim()) return setError('Please enter your full name / Proszę podać imię i nazwisko');
-    if (!generated && !signature) return setError('Please add your signature / Proszę złożyć podpis');
+    if (!signature) return setError('Please add your signature / Proszę złożyć podpis');
     if (generated) {
       if (!email.trim()) return setError('Please enter your email');
       if (!birthDate) return setError('Please enter your date of birth');
@@ -188,6 +188,11 @@ export default function SignPage({ params }: { params: Promise<{ token: string }
       setAcceptedAt(json.signedAt || new Date().toISOString());
       setFrozenHtml(liveHtml);
       setSigned(true);
+      const refreshed = await fetch(`/api/sign/${token}`).then(r => (r.ok ? r.json() : null)).catch(() => null);
+      if (refreshed) {
+        setData(refreshed);
+        setFrozenHtml(refreshed.renderedHtml || liveHtml);
+      }
     }
   };
 
@@ -253,6 +258,7 @@ export default function SignPage({ params }: { params: Promise<{ token: string }
                   ip: data.signed?.ip,
                   userAgent: data.signed?.userAgent,
                 }}
+                signatureData={data.signed?.signatureData || signature}
               />
             ) : data.customDocumentUrl ? (
               <>
@@ -376,6 +382,27 @@ export default function SignPage({ params }: { params: Promise<{ token: string }
                 Thank you — your signed agreement has been sent to your Foreigners.pl team.
               </p>
               <p className="text-sm text-gray-500 mt-1">Dziękujemy — podpisana umowa została wysłana do zespołu Foreigners.pl.</p>
+              <div className="mt-4 flex flex-col sm:flex-row justify-center gap-3">
+                {data.customDocumentUrl ? (
+                  <a
+                    href={data.customDocumentUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    download="Signed-service-agreement.pdf"
+                    className="inline-flex items-center justify-center rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-white hover:opacity-90"
+                  >
+                    Download a copy / Pobierz kopię
+                  </a>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => window.print()}
+                    className="inline-flex items-center justify-center rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-white hover:opacity-90"
+                  >
+                    Download / print a copy
+                  </button>
+                )}
+              </div>
             </div>
           ) : (
             <div className="rounded-xl border border-gray-200 bg-white p-6 md:p-8 space-y-4">
@@ -439,12 +466,10 @@ export default function SignPage({ params }: { params: Promise<{ token: string }
 
               )}
 
-              {!generated && (
-                <div>
-                  <label className="block text-xs font-medium text-gray-600 mb-1">Signature / Podpis *</label>
-                  <SignaturePad onChange={setSignature} />
-                </div>
-              )}
+              <div>
+                <label className="block text-xs font-medium text-gray-600 mb-1">Signature / Podpis *</label>
+                <SignaturePad onChange={setSignature} />
+              </div>
 
               <button
                 onClick={submit}
