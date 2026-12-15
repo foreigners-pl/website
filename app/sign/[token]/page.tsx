@@ -5,6 +5,8 @@ import Container from '@/components/layout/Container';
 import Section from '@/components/layout/Section';
 import SignaturePad from '@/components/signing/SignaturePad';
 import PdfDocument from '@/components/signing/PdfDocument';
+import { GeneratedAgreementDocument } from '@/components/signing/GeneratedAgreementDocument';
+import { renderAgreementHtml, type AgreementDiscountInput, type AgreementInstallmentInput } from '@/lib/agreement-renderer';
 
 interface SigningData {
   status: string;
@@ -14,6 +16,24 @@ interface SigningData {
   totalPrice: number | null;
   steps: string[];
   customDocumentUrl: string | null;
+  templateHtml: string | null;
+  renderedHtml: string | null;
+  generation?: {
+    serviceName?: string | null;
+    totalFee?: number | null;
+    baseFee?: number | null;
+    discounts?: AgreementDiscountInput[];
+    installments?: AgreementInstallmentInput[];
+  };
+  prefill?: {
+    birthDate?: string;
+    nationality?: string;
+    address?: string;
+    purposeOfResidence?: string;
+    caseNumber?: string;
+    authority?: string;
+    selectedPackage?: string;
+  };
   date: string | null;
   company: Record<string, string | null>;
   signed: {
@@ -23,6 +43,11 @@ interface SigningData {
     idNumber: string | null;
     signedAt: string | null;
     signatureData: string | null;
+    birthDate?: string | null;
+    nationality?: string | null;
+    address?: string | null;
+    ip?: string | null;
+    userAgent?: string | null;
   } | null;
 }
 
@@ -63,6 +88,15 @@ export default function SignPage({ params }: { params: Promise<{ token: string }
   const [email, setEmail] = useState('');
   const [pesel, setPesel] = useState('');
   const [idNumber, setIdNumber] = useState('');
+  const [birthDate, setBirthDate] = useState('');
+  const [nationality, setNationality] = useState('');
+  const [address, setAddress] = useState('');
+  const [purposeOfResidence, setPurposeOfResidence] = useState('');
+  const [caseNumber, setCaseNumber] = useState('');
+  const [authority, setAuthority] = useState('');
+  const [selectedPackage, setSelectedPackage] = useState('');
+  const [acceptedAt, setAcceptedAt] = useState<string | null>(null);
+  const [frozenHtml, setFrozenHtml] = useState<string | null>(null);
   const [signature, setSignature] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -78,6 +112,15 @@ export default function SignPage({ params }: { params: Promise<{ token: string }
         setName(d.clientName || '');
         setEmail(d.clientEmail || '');
         setSigned(d.status === 'signed');
+        setBirthDate(d.signed?.birthDate || d.prefill?.birthDate || '');
+        setNationality(d.signed?.nationality || d.prefill?.nationality || '');
+        setAddress(d.signed?.address || d.prefill?.address || '');
+        setPurposeOfResidence(d.prefill?.purposeOfResidence || '');
+        setCaseNumber(d.prefill?.caseNumber || '');
+        setAuthority(d.prefill?.authority || '');
+        setSelectedPackage(d.prefill?.selectedPackage || '');
+        setAcceptedAt(d.signed?.signedAt || null);
+        setFrozenHtml(d.status === 'signed' ? d.renderedHtml : null);
         if (d.status !== 'signed') {
           fetch(`/api/sign/${token}/open`, { method: 'POST' });
         }
@@ -85,20 +128,67 @@ export default function SignPage({ params }: { params: Promise<{ token: string }
       .catch(() => setNotFound(true));
   }, [token]);
 
+  const generated = !!data?.templateHtml;
+  const liveHtml = data?.templateHtml
+    ? renderAgreementHtml(data.templateHtml, {
+        serviceName: data.generation?.serviceName || data.serviceName,
+        totalFee: data.generation?.totalFee ?? data.totalPrice,
+        baseFee: data.generation?.baseFee ?? data.generation?.totalFee ?? data.totalPrice,
+        discounts: data.generation?.discounts || [],
+        installments: data.generation?.installments || [],
+        clientName: name,
+        clientBirthDate: birthDate,
+        clientNationality: nationality,
+        clientAddress: address,
+        clientEmail: email,
+        purposeOfResidence,
+        caseNumber,
+        authority,
+        selectedPackage,
+        signedAt: acceptedAt,
+      })
+    : null;
+  const shownHtml = frozenHtml || liveHtml;
+
   const submit = async () => {
     setError(null);
     if (!name.trim()) return setError('Please enter your full name / Proszę podać imię i nazwisko');
-    if (!signature) return setError('Please add your signature / Proszę złożyć podpis');
+    if (!generated && !signature) return setError('Please add your signature / Proszę złożyć podpis');
+    if (generated) {
+      if (!email.trim()) return setError('Please enter your email');
+      if (!birthDate) return setError('Please enter your date of birth');
+      if (!nationality.trim()) return setError('Please enter your nationality');
+      if (!address.trim()) return setError('Please enter your address');
+      if (!purposeOfResidence.trim()) return setError('Please enter the purpose of residence');
+      if (!selectedPackage.trim()) return setError('Please enter the selected package');
+    }
     setSubmitting(true);
     const res = await fetch(`/api/sign/${token}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name, email, pesel, idNumber, signatureData: signature }),
+      body: JSON.stringify({
+        name,
+        email,
+        pesel,
+        idNumber,
+        birthDate,
+        nationality,
+        address,
+        purposeOfResidence,
+        caseNumber,
+        authority,
+        selectedPackage,
+        signatureData: signature,
+      }),
     });
     setSubmitting(false);
     const json = await res.json().catch(() => ({}));
     if (!res.ok) setError(json.error || 'Something went wrong');
-    else setSigned(true);
+    else {
+      setAcceptedAt(json.signedAt || new Date().toISOString());
+      setFrozenHtml(liveHtml);
+      setSigned(true);
+    }
   };
 
   if (notFound) {
@@ -132,20 +222,39 @@ export default function SignPage({ params }: { params: Promise<{ token: string }
   return (
     <Section className="bg-gray-100">
       <Container className="py-12">
-        <div className="max-w-3xl mx-auto">
+        <div className={`${generated ? 'max-w-6xl' : 'max-w-3xl'} mx-auto`}>
           <div className="text-center mb-8">
             <h1 className="font-display text-3xl md:text-4xl font-semibold text-gray-900 mb-2">
               Service Agreement
             </h1>
             <p className="text-primary font-medium">Umowa o świadczenie usług</p>
             <p className="text-gray-600 mt-2 text-sm">
-              Review the agreement below, complete your details, and sign.
+              Review the agreement below, complete your details, and accept it electronically.
             </p>
           </div>
 
           {/* Document */}
-          <div className="p-8 md:p-12 mb-8" style={{ fontFamily: "'Times New Roman', Times, serif", backgroundColor: '#ffffff', border: '1px solid #d1d5db', color: '#111827', boxShadow: '0 20px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.1)' }}>
-            {data.customDocumentUrl ? (
+          <div
+            className={generated ? 'mb-8' : 'p-8 md:p-12 mb-8'}
+            style={generated ? undefined : { fontFamily: "'Times New Roman', Times, serif", backgroundColor: '#ffffff', border: '1px solid #d1d5db', color: '#111827', boxShadow: '0 20px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.1)' }}
+          >
+            {generated && shownHtml ? (
+              <GeneratedAgreementDocument
+                html={shownHtml}
+                serviceName={data.generation?.serviceName || data.serviceName}
+                showAcceptance={signed}
+                acceptance={{
+                  signerName: name,
+                  signerEmail: email,
+                  birthDate,
+                  nationality,
+                  address,
+                  signedAt: acceptedAt,
+                  ip: data.signed?.ip,
+                  userAgent: data.signed?.userAgent,
+                }}
+              />
+            ) : data.customDocumentUrl ? (
               <>
                 <PdfDocument url={data.customDocumentUrl} />
                 <p className="text-center text-sm mt-3">
@@ -234,7 +343,8 @@ export default function SignPage({ params }: { params: Promise<{ token: string }
               </>
             )}
 
-            {/* Signature block */}
+            {/* Signature block for legacy documents */}
+            {!generated && (
             <div className="mt-8 pt-6" style={{ borderTop: '1px solid #1f2937' }}>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 text-sm">
                 <div>
@@ -256,6 +366,7 @@ export default function SignPage({ params }: { params: Promise<{ token: string }
                 </div>
               </div>
             </div>
+            )}
           </div>
 
           {signed ? (
@@ -271,59 +382,79 @@ export default function SignPage({ params }: { params: Promise<{ token: string }
               <h2 className="font-display text-xl font-semibold text-gray-900">Your details / Twoje dane</h2>
               {error && <p className="text-sm text-red-600">{error}</p>}
 
-              {!data.customDocumentUrl && (
+              {(generated || !data.customDocumentUrl) && (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-medium text-gray-600 mb-1">Full name / Imię i nazwisko *</label>
-                  <input
-                    value={name}
-                    onChange={e => setName(e.target.value)}
-                    className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm outline-none focus:border-primary"
-                  />
+                  <input value={name} onChange={e => setName(e.target.value)} className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 outline-none focus:border-primary" />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-gray-600 mb-1">Email</label>
-                  <input
-                    type="email"
-                    value={email}
-                    onChange={e => setEmail(e.target.value)}
-                    className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm outline-none focus:border-primary"
-                  />
+                  <label className="block text-xs font-medium text-gray-600 mb-1">Email *</label>
+                  <input type="email" value={email} onChange={e => setEmail(e.target.value)} className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 outline-none focus:border-primary" />
                 </div>
-                <div>
-                  <label className="block text-xs font-medium text-gray-600 mb-1">PESEL (optional / opcjonalnie)</label>
-                  <input
-                    value={pesel}
-                    onChange={e => setPesel(e.target.value)}
-                    className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm outline-none focus:border-primary"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-medium text-gray-600 mb-1">ID / passport no. / Nr dokumentu (optional)</label>
-                  <input
-                    value={idNumber}
-                    onChange={e => setIdNumber(e.target.value)}
-                    className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm outline-none focus:border-primary"
-                  />
-                </div>
+                {generated ? (
+                  <>
+                    <div>
+                      <label className="block text-xs font-medium text-gray-600 mb-1">Date of birth / Data urodzenia *</label>
+                      <input type="date" value={birthDate} onChange={e => setBirthDate(e.target.value)} className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 outline-none focus:border-primary" />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-medium text-gray-600 mb-1">Nationality / Obywatelstwo *</label>
+                      <input value={nationality} onChange={e => setNationality(e.target.value)} className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 outline-none focus:border-primary" />
+                    </div>
+                    <div className="md:col-span-2">
+                      <label className="block text-xs font-medium text-gray-600 mb-1">Address / Adres *</label>
+                      <input value={address} onChange={e => setAddress(e.target.value)} className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 outline-none focus:border-primary" />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-medium text-gray-600 mb-1">Purpose of residence / Cel pobytu *</label>
+                      <input value={purposeOfResidence} onChange={e => setPurposeOfResidence(e.target.value)} className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 outline-none focus:border-primary" />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-medium text-gray-600 mb-1">Selected package / Wybrany pakiet *</label>
+                      <input value={selectedPackage} onChange={e => setSelectedPackage(e.target.value)} className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 outline-none focus:border-primary" />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-medium text-gray-600 mb-1">Case number / Numer sprawy</label>
+                      <input value={caseNumber} onChange={e => setCaseNumber(e.target.value)} className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 outline-none focus:border-primary" />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-medium text-gray-600 mb-1">Authority / Organ</label>
+                      <input value={authority} onChange={e => setAuthority(e.target.value)} className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 outline-none focus:border-primary" />
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <div>
+                      <label className="block text-xs font-medium text-gray-600 mb-1">PESEL (optional / opcjonalnie)</label>
+                      <input value={pesel} onChange={e => setPesel(e.target.value)} className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 outline-none focus:border-primary" />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-medium text-gray-600 mb-1">ID / passport no. / Nr dokumentu (optional)</label>
+                      <input value={idNumber} onChange={e => setIdNumber(e.target.value)} className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 outline-none focus:border-primary" />
+                    </div>
+                  </>
+                )}
               </div>
 
               )}
 
-              <div>
-                <label className="block text-xs font-medium text-gray-600 mb-1">Signature / Podpis *</label>
-                <SignaturePad onChange={setSignature} />
-              </div>
+              {!generated && (
+                <div>
+                  <label className="block text-xs font-medium text-gray-600 mb-1">Signature / Podpis *</label>
+                  <SignaturePad onChange={setSignature} />
+                </div>
+              )}
 
               <button
                 onClick={submit}
                 disabled={submitting}
                 className="w-full rounded-xl bg-primary py-3.5 text-sm font-semibold text-white hover:opacity-90 transition-opacity disabled:opacity-50"
               >
-                {submitting ? 'Signing… / Podpisywanie…' : 'Sign agreement / Podpisz umowę'}
+                {submitting ? (generated ? 'Accepting… / Akceptowanie…' : 'Signing… / Podpisywanie…') : (generated ? 'Akceptuję / I agree' : 'Sign agreement / Podpisz umowę')}
               </button>
               <p className="text-[11px] text-gray-400 text-center">
-                By signing you confirm you have read and accept the terms above. / Podpisując potwierdzasz, że przeczytałeś i akceptujesz powyższe warunki.
+                By clicking you conclude the agreement electronically. The system records the date, time and identification details. / Kliknięcie oznacza zawarcie umowy elektronicznie. System zapisuje datę, godzinę i dane identyfikacyjne.
               </p>
             </div>
           )}
