@@ -228,7 +228,7 @@ export default function SignPage({ params }: { params: Promise<{ token: string }
     <Section className="bg-gray-100">
       <Container className="py-12">
         <div className={`${generated ? 'max-w-6xl' : 'max-w-3xl'} mx-auto`}>
-          <div className="text-center mb-8">
+          <div className="text-center mb-8 print:hidden">
             <h1 className="font-display text-3xl md:text-4xl font-semibold text-gray-900 mb-2">
               Service Agreement
             </h1>
@@ -376,7 +376,7 @@ export default function SignPage({ params }: { params: Promise<{ token: string }
           </div>
 
           {signed ? (
-            <div className="rounded-xl border border-green-200 bg-green-50 p-6 text-center">
+            <div className="rounded-xl border border-green-200 bg-green-50 p-6 text-center print:hidden">
               <p className="font-semibold text-green-700">Agreement signed</p>
               <p className="text-sm text-gray-600 mt-1">
                 Thank you — your signed agreement has been sent to your Foreigners.pl team.
