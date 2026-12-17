@@ -129,6 +129,8 @@ export default function SignPage({ params }: { params: Promise<{ token: string }
   }, [token]);
 
   const generated = !!data?.templateHtml;
+  const usesField = (field: string) =>
+    !!data?.templateHtml && new RegExp(`{{\s*${field}\s*}}`, 'i').test(data.templateHtml);
   const liveHtml = data?.templateHtml
     ? renderAgreementHtml(data.templateHtml, {
         serviceName: data.generation?.serviceName || data.serviceName,
@@ -159,8 +161,8 @@ export default function SignPage({ params }: { params: Promise<{ token: string }
       if (!birthDate) return setError('Please enter your date of birth');
       if (!nationality.trim()) return setError('Please enter your nationality');
       if (!address.trim()) return setError('Please enter your address');
-      if (!purposeOfResidence.trim()) return setError('Please enter the purpose of residence');
-      if (!selectedPackage.trim()) return setError('Please enter the selected package');
+      if (usesField('purpose_of_residence') && !purposeOfResidence.trim()) return setError('Please enter the purpose / cel');
+      if (usesField('selected_package') && !selectedPackage.trim()) return setError('Please enter the selected package');
     }
     setSubmitting(true);
     const res = await fetch(`/api/sign/${token}`, {
@@ -433,22 +435,30 @@ export default function SignPage({ params }: { params: Promise<{ token: string }
                       <label className="block text-xs font-medium text-gray-600 mb-1">Address / Adres *</label>
                       <input value={address} onChange={e => setAddress(e.target.value)} className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 outline-none focus:border-primary" />
                     </div>
-                    <div>
-                      <label className="block text-xs font-medium text-gray-600 mb-1">Purpose of residence / Cel pobytu *</label>
-                      <input value={purposeOfResidence} onChange={e => setPurposeOfResidence(e.target.value)} className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 outline-none focus:border-primary" />
-                    </div>
-                    <div>
-                      <label className="block text-xs font-medium text-gray-600 mb-1">Selected package / Wybrany pakiet *</label>
-                      <input value={selectedPackage} onChange={e => setSelectedPackage(e.target.value)} className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 outline-none focus:border-primary" />
-                    </div>
-                    <div>
-                      <label className="block text-xs font-medium text-gray-600 mb-1">Case number / Numer sprawy</label>
-                      <input value={caseNumber} onChange={e => setCaseNumber(e.target.value)} className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 outline-none focus:border-primary" />
-                    </div>
-                    <div>
-                      <label className="block text-xs font-medium text-gray-600 mb-1">Authority / Organ</label>
-                      <input value={authority} onChange={e => setAuthority(e.target.value)} className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 outline-none focus:border-primary" />
-                    </div>
+                    {usesField('purpose_of_residence') && (
+                      <div>
+                        <label className="block text-xs font-medium text-gray-600 mb-1">Purpose / Cel *</label>
+                        <input value={purposeOfResidence} onChange={e => setPurposeOfResidence(e.target.value)} className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 outline-none focus:border-primary" />
+                      </div>
+                    )}
+                    {usesField('selected_package') && (
+                      <div>
+                        <label className="block text-xs font-medium text-gray-600 mb-1">Selected package / Wybrany pakiet *</label>
+                        <input value={selectedPackage} onChange={e => setSelectedPackage(e.target.value)} className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 outline-none focus:border-primary" />
+                      </div>
+                    )}
+                    {usesField('case_number') && (
+                      <div>
+                        <label className="block text-xs font-medium text-gray-600 mb-1">Case number / Numer sprawy</label>
+                        <input value={caseNumber} onChange={e => setCaseNumber(e.target.value)} className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 outline-none focus:border-primary" />
+                      </div>
+                    )}
+                    {usesField('authority') && (
+                      <div>
+                        <label className="block text-xs font-medium text-gray-600 mb-1">Authority / Organ</label>
+                        <input value={authority} onChange={e => setAuthority(e.target.value)} className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 outline-none focus:border-primary" />
+                      </div>
+                    )}
                   </>
                 ) : (
                   <>
