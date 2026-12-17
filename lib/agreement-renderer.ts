@@ -20,6 +20,7 @@ export interface AgreementRenderData {
   clientAddress?: string | null
   clientEmail?: string | null
   purposeOfResidence?: string | null
+  city?: string | null
   caseNumber?: string | null
   authority?: string | null
   selectedPackage?: string | null
@@ -157,6 +158,7 @@ export function renderAgreementHtml(templateHtml: string, data: AgreementRenderD
     client_address: blank(data.clientAddress, 36),
     client_email: blank(data.clientEmail, 24),
     purpose_of_residence: blank(data.purposeOfResidence, 28),
+    city: blank(data.city, 24),
     case_number: blank(data.caseNumber, 24),
     authority: blank(data.authority, 24),
     selected_package: blank(data.selectedPackage, 24),

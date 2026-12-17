@@ -30,6 +30,7 @@ interface SigningData {
     nationality?: string;
     address?: string;
     purposeOfResidence?: string;
+    city?: string;
     caseNumber?: string;
     authority?: string;
     selectedPackage?: string;
@@ -92,6 +93,7 @@ export default function SignPage({ params }: { params: Promise<{ token: string }
   const [nationality, setNationality] = useState('');
   const [address, setAddress] = useState('');
   const [purposeOfResidence, setPurposeOfResidence] = useState('');
+  const [city, setCity] = useState('');
   const [caseNumber, setCaseNumber] = useState('');
   const [authority, setAuthority] = useState('');
   const [selectedPackage, setSelectedPackage] = useState('');
@@ -116,6 +118,7 @@ export default function SignPage({ params }: { params: Promise<{ token: string }
         setNationality(d.signed?.nationality || d.prefill?.nationality || '');
         setAddress(d.signed?.address || d.prefill?.address || '');
         setPurposeOfResidence(d.prefill?.purposeOfResidence || '');
+        setCity(d.prefill?.city || '');
         setCaseNumber(d.prefill?.caseNumber || '');
         setAuthority(d.prefill?.authority || '');
         setSelectedPackage(d.prefill?.selectedPackage || '');
@@ -144,6 +147,7 @@ export default function SignPage({ params }: { params: Promise<{ token: string }
         clientAddress: address,
         clientEmail: email,
         purposeOfResidence,
+        city,
         caseNumber,
         authority,
         selectedPackage,
@@ -177,6 +181,7 @@ export default function SignPage({ params }: { params: Promise<{ token: string }
         nationality,
         address,
         purposeOfResidence,
+        city,
         caseNumber,
         authority,
         selectedPackage,
@@ -445,6 +450,12 @@ export default function SignPage({ params }: { params: Promise<{ token: string }
                       <div>
                         <label className="block text-xs font-medium text-gray-600 mb-1">Selected package / Wybrany pakiet *</label>
                         <input value={selectedPackage} onChange={e => setSelectedPackage(e.target.value)} className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 outline-none focus:border-primary" />
+                      </div>
+                    )}
+                    {usesField('city') && (
+                      <div>
+                        <label className="block text-xs font-medium text-gray-600 mb-1">City / Miasto</label>
+                        <input value={city} onChange={e => setCity(e.target.value)} className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 outline-none focus:border-primary" />
                       </div>
                     )}
                     {usesField('case_number') && (
