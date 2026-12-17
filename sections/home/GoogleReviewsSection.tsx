@@ -5,39 +5,40 @@ import { FadeIn, GlassBlob } from '@/components/ui/animated';
 
 const reviews = [
   {
-    name: 'Mustapha Alao',
-    date: '4 months ago',
-    text: "My experience with your company is top-notch after been refused entry in Spain and thought I won't be able to get Schengen visa again, your company gave me the ...",
+    name: 'Ahnaf Habib',
+    text: "I initially found them through social media and through word of mouth from friends. I had a very particular legal problem that most lawyers did not want to handle, or did not have much of an opinion about. Even though it was novel, Foreigners.pl was willing to try their hand at it. They combed through as many solutions as they could, even those unconventional. They were very accommodating.",
   },
   {
-    name: 'Marina Marashdeh',
-    date: '7 months ago',
-    text: 'I have a very pleasant experience with Foreigners.pl. The customer service is excellent, and communication with the lawyers is outstanding. They are incredibly supportive, patient with inquiries, and always responsive. I highly recommend their services.',
+    name: 'Sebastian',
+    text: "Foreigners.pl helped me with my TRC rejection appeal, my nostrification, and I'm planning to work with them again on my next TRC application. Their team was responsive, clear about each step, and handled the paperwork and deadlines carefully.",
+  },
+  {
+    name: 'Arjun os',
+    text: "I'm really happy with the experience I had with Foreigners.pl. They helped me throughout my TRC process and made everything so much easier than I expected. Everyone was friendly, supportive, and always willing to help whenever I had questions or needed assistance.",
   },
   {
     name: 'Ashique Abuz',
-    date: '3 months ago',
     text: "Fantastic experience! The communication was seamless from start to finish, and they handled everything perfectly. It's rare to find a company this reliable-highly recommended!",
   },
   {
+    name: 'Mustapha Alao',
+    text: "My experience with your company is top-notch after been refused entry in Spain and thought I won't be able to get Schengen visa again, your company gave me the best solution that works. So happy finally got a new visa and able to travel again. You're the best!",
+  },
+  {
+    name: 'Marina Marashdeh',
+    text: 'I have a very pleasant experience with Foreigners.pl. The customer service is excellent, and communication with the lawyers is outstanding. They are incredibly supportive, patient with inquiries, and always responsive. I highly recommend their services.',
+  },
+  {
     name: 'Saurav',
-    date: '1 year ago',
     text: 'Provides a truly exceptional experience. The speed of service is remarkable, ensuring a swift and efficient process. Transparency is clearly valued, making interactions straightforward and understandable. Their quality shines through in every aspect.',
   },
   {
     name: 'Abhay Patil',
-    date: '10 months ago',
     text: 'Really recommend this consulting firm for Migration services as do provide professional and tailored services, especially Damian is proactive and quick reply to each a every concern 😊',
   },
   {
     name: 'DCStudioDev',
-    date: '1 year ago',
     text: "very fast responses, helped me both with trc and driver's license conversion, didnt have to go to any other companies",
-  },
-  {
-    name: 'Sam OS',
-    date: '1 year ago',
-    text: '',
   },
 ];
 
@@ -73,7 +74,7 @@ export default function GoogleReviewsSection() {
                         </svg>
                       ))}
                     </div>
-                    <p className="text-gray-600">Based on <span className="font-semibold text-gray-900">7 reviews</span></p>
+                    <p className="text-gray-600">Based on <span className="font-semibold text-gray-900">{reviews.length} reviews</span></p>
                   </div>
                   <p className="text-4xl tracking-wide" aria-label="Google wordmark">
                     <span className="text-[#4285F4]">G</span>
@@ -105,7 +106,7 @@ export default function GoogleReviewsSection() {
             <div className="flex min-w-max gap-5">
               {reviews.map((review) => (
                 <a
-                  key={`${review.name}-${review.date}`}
+                  key={review.name}
                   href="https://www.google.com/search?sca_esv=8712aa7b0522de6e&sxsrf=ANbL-n4vqz9FwROWTbKKB_hFfhPRzM_qag:1781869379105&si=AL3DRZEsmMGCryMMFSHJ3StBhOdZ2-6yYkXd_doETEE1OR-qOR6Gj5R2VSMrnaJ-20RtCSYqe3OdvUh6gLA1nb3zAn-SwQrJHFChX-626o5uKCYKJbybMcDBPNwqz-h8ntPh6YF-dZmB&q=Foreigners.pl+Reviews&sa=X&ved=2ahUKEwjxsILbnJOVAxUb87sIHXgHKosQ0bkNegQIMhAF&biw=1745&bih=828&dpr=1.1"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -117,7 +118,6 @@ export default function GoogleReviewsSection() {
                     </div>
                     <div>
                       <h3 className="text-xl font-semibold text-gray-900 leading-tight">{review.name}</h3>
-                      <p className="text-sm text-gray-500">{review.date}</p>
                     </div>
                   </div>
 
