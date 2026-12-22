@@ -154,6 +154,7 @@ export default function WorkPermitsForEmployersPage() {
                 <ul className="mt-4 space-y-2 text-sm">
                   <li><Link href="/companies" className="text-primary font-semibold underline">Immigration services for employers in Poland</Link></li>
                   <li><Link href="/blog/poland-work-permit-guide-2027" className="text-primary font-semibold underline">Poland work permit guide for foreign employees (2027)</Link></li>
+                  <li><Link href="/companies/employee-residence-permits" className="text-primary font-semibold underline">Employee residence permit support for employers</Link></li>
                   <li><Link href="/services/immigration/trc" className="text-primary font-semibold underline">Temporary Residence Card assistance</Link></li>
                   <li><Link href="/services/immigration/trc-work-checklist" className="text-primary font-semibold underline">Work-based TRC document checklist</Link></li>
                 </ul>
