@@ -9,6 +9,9 @@ import { theme } from '@/lib/theme';
 import { getSupabaseAdmin } from '@/lib/supabase';
 import { BlogPost } from '@/lib/blog';
 
+// Refresh the article list after content updates in Supabase.
+export const revalidate = 300;
+
 export const metadata: Metadata = {
   alternates: { canonical: '/blog' },
   title: 'Blog | FOREIGNERS.pl',
