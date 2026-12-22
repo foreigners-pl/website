@@ -150,7 +150,7 @@ export default function TrcTakeoverPage() {
                 <ul className="space-y-3 text-gray-700">
                   {['Application date and voivodeship office', 'Case reference number, if available', 'Proof of submission or receipt', 'Most recent office letters and deadlines', 'Information about changes to your address, employment or representative'].map(t => <li key={t} className="flex items-start gap-3"><Check /><span>{t}</span></li>)}
                 </ul>
-                <p className="mt-5 text-sm text-gray-600">Not applied yet? <Link href="/services/immigration/trc" className="font-semibold text-primary underline">Explore our first application and renewal support.</Link></p>
+                <p className="mt-5 text-sm text-gray-600">Not applied yet? <Link href="/services/immigration/trc" className="font-semibold text-primary underline">Explore our first application and renewal support.</Link> For employment-based applications, see our <Link href="/services/immigration/trc-work-checklist" className="font-semibold text-primary underline">MOS document checklist.</Link></p>
               </div>
               <div className="rounded-3xl border border-gray-200 bg-[#faf9f7] p-6 md:p-8">
                 <p className="mb-2 text-eyebrow font-semibold text-primary">Examples of next steps</p>

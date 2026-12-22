@@ -76,6 +76,10 @@ export default function ServicesSection() {
           <a href="/services/immigration/trc" className="inline-flex items-center gap-2 font-semibold text-primary hover:underline">
             Looking for Temporary Residence Card (TRC) assistance? <span aria-hidden="true">→</span>
           </a>
+          <div className="mt-2 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm font-semibold text-primary">
+            <a href="/services/immigration/trc-takeover" className="hover:underline">TRC takeover and delayed-case support <span aria-hidden="true">→</span></a>
+            <a href="/services/immigration/trc-work-checklist" className="hover:underline">Work-based TRC document checklist <span aria-hidden="true">→</span></a>
+          </div>
         </div>
       </Container>
     </Section>
