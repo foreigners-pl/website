@@ -4,7 +4,7 @@ import { getSupabaseAdmin } from '@/lib/supabase';
 const SITE = 'https://foreigners.pl';
 const publicPaths = [
   '/', '/services/immigration', '/services/driving', '/services/business',
-  '/services/language', '/services/studies', '/services/immigration/trc', '/services/immigration/trc-takeover', '/services/immigration/trc-work-checklist', '/services/immigration/trc-katowice', '/services/immigration/trc-warsaw', '/companies', '/companies/work-permits', '/companies/employee-residence-permits',
+  '/services/language', '/services/studies', '/services/immigration/trc', '/services/immigration/trc-takeover', '/services/immigration/trc-work-checklist', '/services/immigration/trc-katowice', '/services/immigration/trc-warsaw', '/companies', '/companies/work-permits', '/companies/employee-residence-permits', '/companies/visa-support', '/companies/immigration-compliance',
   '/blog', '/documents', '/faq', '/license-exchange', '/privacy-policy',
   '/terms-of-service',
 ];

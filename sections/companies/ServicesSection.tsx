@@ -36,6 +36,8 @@ export default function ServicesSection() {
                 </ul>
                 {service.title === 'Employee Residence Cards (TRC)' && <a href="/companies/employee-residence-permits" className="mt-5 inline-block text-sm font-semibold text-primary underline underline-offset-2 hover:no-underline">Explore employee residence permit support →</a>}
                 {service.title === 'Work Permit Assistance' && <a href="/companies/work-permits" className="mt-5 inline-block text-sm font-semibold text-primary underline underline-offset-2 hover:no-underline">Explore work permit support for employers →</a>}
+                {service.title === 'Employment-Related Visa Support' && <a href="/companies/visa-support" className="mt-5 inline-block text-sm font-semibold text-primary underline underline-offset-2 hover:no-underline">Explore employment visa support →</a>}
+                {(service.title === 'Onboarding and Document Checks' || service.title === 'Ongoing Immigration Support') && <a href="/companies/immigration-compliance" className="mt-5 inline-block text-sm font-semibold text-primary underline underline-offset-2 hover:no-underline">Explore immigration compliance support →</a>}
               </Card>
             </FadeIn>
           ))}

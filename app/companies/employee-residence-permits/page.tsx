@@ -155,6 +155,8 @@ export default function EmployeeResidencePermitsPage() {
                   <li><Link href="/companies/work-permits" className="text-primary font-semibold underline">Work permit support for employers</Link></li>
                   <li><Link href="/blog/poland-trc-after-application-2027" className="text-primary font-semibold underline">2027 guide: what happens after a TRC application?</Link></li>
                   <li><Link href="/services/immigration/trc-work-checklist" className="text-primary font-semibold underline">Work-based TRC document checklist</Link></li>
+                <li><Link href="/companies/visa-support" className="text-primary font-semibold underline">Employment visa support</Link></li>
+                  <li><Link href="/companies/immigration-compliance" className="text-primary font-semibold underline">Immigration compliance support for employers</Link></li>
                 </ul>
               </div>
               <p className="mt-6 text-xs leading-relaxed text-gray-500">General information checked against official sources in December 2026. Individual requirements depend on the circumstances; authorities determine eligibility and timing. We do not provide candidates or guarantee jobs or approvals.</p>

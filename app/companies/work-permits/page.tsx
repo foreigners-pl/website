@@ -157,6 +157,8 @@ export default function WorkPermitsForEmployersPage() {
                   <li><Link href="/companies/employee-residence-permits" className="text-primary font-semibold underline">Employee residence permit support for employers</Link></li>
                   <li><Link href="/services/immigration/trc" className="text-primary font-semibold underline">Temporary Residence Card assistance</Link></li>
                   <li><Link href="/services/immigration/trc-work-checklist" className="text-primary font-semibold underline">Work-based TRC document checklist</Link></li>
+                <li><Link href="/companies/visa-support" className="text-primary font-semibold underline">Employment visa support</Link></li>
+                  <li><Link href="/companies/immigration-compliance" className="text-primary font-semibold underline">Immigration compliance support for employers</Link></li>
                 </ul>
               </div>
               <p className="mt-6 text-xs leading-relaxed text-gray-500">General information checked against official sources in December 2026. Individual requirements depend on the circumstances; authorities determine eligibility and timing. We do not provide candidates or guarantee jobs or approvals.</p>
