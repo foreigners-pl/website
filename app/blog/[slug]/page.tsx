@@ -9,6 +9,7 @@ import CategoryCTA from '@/components/blog/CategoryCTA';
 import { BlogPostContent, RelatedPostsSection } from '@/sections/blog';
 import { getSupabaseAdmin } from '@/lib/supabase';
 import { BlogPost } from '@/lib/blog';
+import { SITE, organizationReference, jsonLd, breadcrumbs, publicDate, publicImage } from '@/lib/structured-data';
 
 interface BlogPostPageProps {
   params: Promise<{ slug: string }>;
@@ -118,9 +119,34 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     getCategories()
   ]);
 
+  const pageUrl = SITE + '/blog/' + encodeURIComponent(post.slug);
+  const image = publicImage(post.featured_image);
+  const published = publicDate(post.published_at);
+  // These two guides received verified editorial corrections on 22 December 2026.
+  const revised = ['poland-trc-processing-time', 'how-to-get-permanent-residency-in-poland-step-by-step'].includes(post.slug);
+  const article = {
+    '@type': 'BlogPosting',
+    '@id': pageUrl + '#article',
+    url: pageUrl,
+    mainEntityOfPage: pageUrl,
+    headline: post.title,
+    description: post.excerpt || post.meta_description || undefined,
+    author: organizationReference,
+    publisher: organizationReference,
+    datePublished: published,
+    ...(revised ? { dateModified: publicDate(post.updated_at) } : {}),
+    ...(image ? { image } : {}),
+    inLanguage: 'en',
+  };
+  const structured = { '@context': 'https://schema.org', '@graph': [
+    article,
+    breadcrumbs([{ name: 'Home', item: SITE + '/' }, { name: 'Blog', item: SITE + '/blog' }, { name: post.title, item: pageUrl }]),
+  ] };
+
   return (
     <>
       <Navbar />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structured) }} />
       <div className="bg-gray-50 min-h-screen">
         <Section className="py-12">
           <Container>

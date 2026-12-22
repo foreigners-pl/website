@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { organizationReference } from '@/lib/structured-data';
 import Link from 'next/link';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
@@ -49,7 +50,7 @@ const faq = [
 const structured = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'Service', '@id': PAGE + '#service', name: title, description, serviceType: 'Pending temporary residence permit assistance', url: PAGE, provider: { '@type': 'Organization', name: 'Foreigners.pl', url: 'https://foreigners.pl/' }, areaServed: { '@type': 'Country', name: 'Poland' } },
+    { '@type': 'Service', '@id': PAGE + '#service', name: title, description, serviceType: 'Pending temporary residence permit assistance', url: PAGE, provider: organizationReference, areaServed: { '@type': 'Country', name: 'Poland' } },
     { '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://foreigners.pl/' },
       { '@type': 'ListItem', position: 2, name: 'Immigration', item: 'https://foreigners.pl/services/immigration' },

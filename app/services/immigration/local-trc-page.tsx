@@ -3,6 +3,7 @@ import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import Container from '@/components/layout/Container';
 import type { Location } from './local-content';
+import { organizationReference } from '@/lib/structured-data';
 
 const btn = 'inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3.5 font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary';
 function Arrow() {
@@ -31,7 +32,7 @@ export default function LocalTrcPage({ location: l }: { location: Location }) {
   const schema = {
     '@context': 'https://schema.org',
     '@graph': [
-      { '@type': 'Service', '@id': page + '#service', name: 'TRC assistance in ' + l.city, description: l.description, url: page, provider: { '@type': 'Organization', name: 'Foreigners.pl', url: 'https://foreigners.pl/' }, areaServed: { '@type': 'City', name: l.city } },
+      { '@type': 'Service', '@id': page + '#service', name: 'TRC assistance in ' + l.city, description: l.description, url: page, provider: organizationReference, areaServed: { '@type': 'City', name: l.city } },
       { '@type': 'BreadcrumbList', itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://foreigners.pl/' },
         { '@type': 'ListItem', position: 2, name: 'Immigration', item: 'https://foreigners.pl/services/immigration' },

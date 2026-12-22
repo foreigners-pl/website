@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { organizationReference } from '@/lib/structured-data';
 import Link from 'next/link';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
@@ -58,7 +59,7 @@ const structured = {
       description,
       serviceType: 'Temporary residence permit assistance',
       url: PAGE,
-      provider: { '@type': 'Organization', name: 'Foreigners.pl', url: 'https://foreigners.pl/' },
+      provider: organizationReference,
       areaServed: { '@type': 'Country', name: 'Poland' },
     },
     {

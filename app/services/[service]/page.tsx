@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation';
+import { SITE, organizationReference, jsonLd, breadcrumbs } from '@/lib/structured-data';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import { ServiceHeroSection, TrustSection, QASection, OtherServicesSection } from '@/sections/service';
@@ -56,10 +57,16 @@ export default async function ServicePage({ params }: { params: Promise<{ servic
   }
 
   const content = serviceContent[service as ServiceSlug];
+  const pageUrl = SITE + '/services/' + service;
+  const structured = { '@context': 'https://schema.org', '@graph': [
+    { '@type': 'Service', '@id': pageUrl + '#service', name: content.hero.title + ' services', description: content.hero.subtitle, url: pageUrl, provider: organizationReference, areaServed: { '@type': 'Country', name: 'Poland' } },
+    breadcrumbs([{ name: 'Home', item: SITE + '/' }, { name: content.hero.title, item: pageUrl }]),
+  ] };
 
   return (
     <>
       <Navbar />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structured) }} />
       <main>
         <ServiceHeroSection
           title={content.hero.title}

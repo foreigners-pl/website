@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { organizationReference } from '@/lib/structured-data';
 import Link from 'next/link';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
@@ -55,7 +56,7 @@ const faqs = [
 const structured = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'Article', '@id': PAGE + '#article', headline: title, description, mainEntityOfPage: PAGE, author: { '@type': 'Organization', name: 'Foreigners.pl', url: 'https://foreigners.pl/' }, publisher: { '@type': 'Organization', name: 'Foreigners.pl', url: 'https://foreigners.pl/' }, inLanguage: 'en' },
+    { '@type': 'Article', '@id': PAGE + '#article', headline: title, description, mainEntityOfPage: PAGE, author: organizationReference, publisher: organizationReference, inLanguage: 'en' },
     { '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://foreigners.pl/' },
       { '@type': 'ListItem', position: 2, name: 'Immigration', item: 'https://foreigners.pl/services/immigration' },

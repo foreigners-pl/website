@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Home from './HomePageContent';
+import { jsonLd, organization, website } from '@/lib/structured-data';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/' },
@@ -7,5 +8,5 @@ export const metadata: Metadata = {
 };
 
 export default function HomePage() {
-  return <Home />;
+  return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd({ '@context': 'https://schema.org', '@graph': [organization, website] }) }} /><Home /></>;
 }
