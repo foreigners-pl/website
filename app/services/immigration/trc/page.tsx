@@ -141,7 +141,7 @@ export default function TrcServicePage() {
             </div>
             <div className="mt-7 grid gap-5 rounded-2xl border border-gray-200 bg-[#f7f7f7] p-6 md:grid-cols-[1fr_auto] md:items-center">
               <div><h3 className="font-display text-2xl text-navy">Already waiting for a decision?</h3><p className="mt-2 max-w-2xl text-gray-600">We can assess your existing file and discuss whether case takeover or other support makes sense.</p></div>
-              <a href={wa(options[2].message)} target="_blank" rel="noopener noreferrer" className={btn + ' border border-gray-300 bg-white text-navy hover:border-primary hover:text-primary'}>Discuss my pending case <Arrow /></a>
+              <Link href="/services/immigration/trc-takeover" className={btn + ' border border-gray-300 bg-white text-navy hover:border-primary hover:text-primary'}>Explore TRC takeover support <Arrow /></Link>
             </div>
           </Container>
         </section>

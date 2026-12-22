@@ -137,6 +137,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                   <h2 className="font-display text-2xl text-navy">Need help with your TRC application?</h2>
                   <p className="mt-2 text-gray-600">Learn about Foreigners.pl's residence permit assistance and get a quote for your situation.</p>
                   <a href="/services/immigration/trc" className="mt-4 inline-block font-semibold text-primary hover:underline">Explore TRC assistance in Poland →</a>
+                  {slug === 'poland-trc-processing-time' && <a href="/services/immigration/trc-takeover" className="mt-3 block font-semibold text-primary hover:underline">Already applied? Explore TRC takeover and delayed-case support →</a>}
                 </div>
               )}
               <RelatedPostsSection posts={relatedPosts} />

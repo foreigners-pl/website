@@ -87,6 +87,13 @@ export default async function ServicePage({ params }: { params: Promise<{ servic
               </div>
               <span className="font-semibold text-primary">Explore TRC support →</span>
             </a>
+            <a href="/services/immigration/trc-takeover" className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-gray-200 bg-white p-5 transition-colors hover:border-primary sm:p-6">
+              <div>
+                <h2 className="font-display text-2xl text-navy">TRC takeover and delayed cases</h2>
+                <p className="mt-1 text-gray-600">Already applied? Get help reviewing your pending application and next steps.</p>
+              </div>
+              <span className="font-semibold text-primary">Explore takeover support →</span>
+            </a>
           </div>
         )}
 
