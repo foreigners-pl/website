@@ -168,6 +168,7 @@ export default function TrcServicePage() {
                   {['Valid passport and copies', 'Evidence of the purpose of your stay', 'Digital biometric photograph', 'Relevant employer, study or family documents', 'Any earlier decisions or letters from the immigration office'].map(t => <li key={t} className="flex items-start gap-3"><Check /><span>{t}</span></li>)}
                 </ul>
                 <p className="mt-5 text-sm text-gray-600">We recommend checking your eligibility and documentation before filing. <Link href="/documents" className="font-semibold text-primary underline">Explore our document resources.</Link></p>
+                <p className="mt-3 text-sm text-gray-600">Applying for residence based on employment? <Link href="/services/immigration/trc-work-checklist" className="font-semibold text-primary underline">Use our work-based MOS application checklist.</Link></p>
               </div>
               <div className="rounded-3xl border border-gray-200 bg-[#faf9f7] p-6 md:p-8">
                 <p className="mb-2 text-eyebrow font-semibold text-primary">Pricing &amp; fees</p>
