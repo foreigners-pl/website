@@ -82,7 +82,6 @@ export default async function ServicePage({ params }: { params: Promise<{ servic
           heading={content.trust.heading}
           subheading={content.trust.subheading}
           description={content.trust.description}
-          stats={content.trust.stats}
         />
         
         {service === 'immigration' && (

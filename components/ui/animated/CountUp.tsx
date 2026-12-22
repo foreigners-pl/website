@@ -9,6 +9,7 @@ interface CountUpProps {
   suffix?: string;
   grouping?: boolean;
   duration?: number;
+  delay?: number;
 }
 
 /** Keep the final value server-rendered and readable; animate only when visible. */
@@ -16,7 +17,8 @@ export default function CountUp({
   value,
   suffix = '',
   grouping = true,
-  duration = 1150,
+  duration = 2600,
+  delay = 0,
 }: CountUpProps) {
   const elementRef = useRef<HTMLSpanElement>(null);
   const [count, setCount] = useState(value);
@@ -29,6 +31,7 @@ export default function CountUp({
     if (preference.matches || typeof IntersectionObserver === 'undefined') return;
 
     let frame = 0;
+    let timer = 0;
     let start: number | undefined;
     let finished = false;
 
@@ -41,18 +44,21 @@ export default function CountUp({
         if (finished) return;
         start ??= now;
         const progress = Math.min((now - start) / duration, 1);
-        const eased = 1 - Math.pow(1 - progress, 3);
+        const eased = 1 - Math.pow(1 - progress, 2);
         setCount(progress === 1 ? value : Math.round(value * eased));
         if (progress < 1) frame = requestAnimationFrame(tick);
         else finished = true;
       };
-      frame = requestAnimationFrame(tick);
+      timer = window.setTimeout(() => {
+        if (!finished) frame = requestAnimationFrame(tick);
+      }, delay);
     }, { threshold: 0.25 });
 
     const onPreferenceChange = (event: MediaQueryListEvent) => {
       if (!event.matches) return;
       finished = true;
       observer.disconnect();
+      clearTimeout(timer);
       cancelAnimationFrame(frame);
       setCount(value);
     };
@@ -61,10 +67,11 @@ export default function CountUp({
     preference.addEventListener('change', onPreferenceChange);
     return () => {
       observer.disconnect();
+      clearTimeout(timer);
       cancelAnimationFrame(frame);
       preference.removeEventListener('change', onPreferenceChange);
     };
-  }, [duration, value]);
+  }, [delay, duration, value]);
 
   const formatted = (number: number) =>
     (grouping ? numberFormatter.format(number) : String(number)) + suffix;

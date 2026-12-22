@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Container from '@/components/layout/Container';
 import { FadeIn } from '@/components/ui/animated';
 import CountUp from '@/components/ui/animated/CountUp';
+import { CLIENT_COUNT } from '@/lib/content/shared/client-stats';
 
 const team = [
   {
@@ -79,22 +80,22 @@ export default function TeamSection() {
         <FadeIn direction="up" delay={0.2}>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 pb-16">
             <div className="bg-white border border-gray-100 rounded-2xl p-6 text-center shadow-sm">
-              <p className="font-display text-[42px] leading-none text-gray-900 mb-2"><CountUp value={15} suffix="+" /></p>
+              <p className="font-display text-[42px] leading-none text-gray-900 mb-2"><CountUp value={15} suffix="+" delay={0} /></p>
               <div className="w-8 h-px bg-primary/30 mx-auto mb-2" />
               <p className="text-sm text-gray-500">Team members</p>
             </div>
             <div className="bg-white border border-gray-100 rounded-2xl p-6 text-center shadow-sm">
-              <p className="font-display text-[42px] leading-none text-gray-900 mb-2"><CountUp value={30} suffix="+" /></p>
+              <p className="font-display text-[42px] leading-none text-gray-900 mb-2"><CountUp value={30} suffix="+" delay={180} /></p>
               <div className="w-8 h-px bg-primary/30 mx-auto mb-2" />
               <p className="text-sm text-gray-500">Services</p>
             </div>
             <div className="bg-white border border-gray-100 rounded-2xl p-6 text-center shadow-sm">
-              <p className="font-display text-[42px] leading-none text-gray-900 mb-2"><CountUp value={3000} suffix="+" /></p>
+              <p className="font-display text-[42px] leading-none text-gray-900 mb-2"><CountUp value={CLIENT_COUNT} delay={360} /></p>
               <div className="w-8 h-px bg-primary/30 mx-auto mb-2" />
               <p className="text-sm text-gray-500">Foreigners trusted us</p>
             </div>
             <div className="bg-white border border-gray-100 rounded-2xl p-6 text-center shadow-sm">
-              <p className="font-display text-[42px] leading-none text-gray-900 mb-2"><CountUp value={100} suffix="%" /></p>
+              <p className="font-display text-[42px] leading-none text-gray-900 mb-2"><CountUp value={100} suffix="%" delay={540} /></p>
               <div className="w-8 h-px bg-primary/30 mx-auto mb-2" />
               <p className="text-sm text-gray-500">Dedication</p>
             </div>

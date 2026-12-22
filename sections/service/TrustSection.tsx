@@ -2,19 +2,16 @@ import Section from '@/components/layout/Section';
 import Container from '@/components/layout/Container';
 import { FadeIn } from '@/components/ui/animated';
 import { theme } from '@/lib/theme';
+import CountUp from '@/components/ui/animated/CountUp';
+import { CLIENT_COUNT } from '@/lib/content/shared/client-stats';
 
 interface TrustSectionProps {
   heading: string;
   subheading: string;
   description: string;
-  stats: {
-    period: string;
-    count: string;
-    text: string;
-  };
 }
 
-export default function TrustSection({ heading, subheading, description, stats }: TrustSectionProps) {
+export default function TrustSection({ heading, subheading, description }: TrustSectionProps) {
   return (
     <Section>
       <Container>
@@ -43,7 +40,7 @@ export default function TrustSection({ heading, subheading, description, stats }
           <FadeIn direction="up" delay={0.3}>
             <div className="py-12">
               <p className={`${theme.fontSize['2xl']} md:${theme.fontSize['3xl']} ${theme.fontWeight.bold} text-white`}>
-                In the past {stats.period}, <span className={`${theme.fontSize['3xl']} md:${theme.fontSize['4xl']}`}>{stats.count}</span> {stats.text}
+                Trusted by <span className={`${theme.fontSize['3xl']} md:${theme.fontSize['4xl']}`}><CountUp value={CLIENT_COUNT} duration={3000} delay={250} /></span> clients across all our services.
               </p>
             </div>
           </FadeIn>

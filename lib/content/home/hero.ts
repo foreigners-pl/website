@@ -1,4 +1,5 @@
 ﻿// Hero Section Content
+import { CLIENT_COUNT } from '../shared/client-stats';
 
 export const heroContent = {
   title: {
@@ -12,7 +13,7 @@ export const heroContent = {
     secondary: 'Our Services',
   },
   socialProof: {
-    count: '1000+',
-    text: 'clients trusted us this year',
+    count: CLIENT_COUNT.toLocaleString('en-US'),
+    text: 'clients trusted us',
   },
 } as const;

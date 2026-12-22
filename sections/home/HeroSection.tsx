@@ -6,6 +6,7 @@ import { theme } from '@/lib/theme';
 import { heroContent } from '@/lib/content';
 import HeroQuestionnaire from '@/components/ui/HeroQuestionnaire';
 import CountUp from '@/components/ui/animated/CountUp';
+import { CLIENT_COUNT } from '@/lib/content/shared/client-stats';
 
 export default function HeroSection() {
   return (
@@ -63,7 +64,7 @@ export default function HeroSection() {
                 <div className={`w-10 h-10 ${theme.radius.full} bg-gray-500 border-2 border-white flex items-center justify-center ${theme.fontSize.sm} ${theme.fontWeight.semibold} text-white`}>AS</div>
               </div>
               <div className="text-gray-700">
-                <p className={`${theme.fontSize.sm} ${theme.fontWeight.semibold}`}>Trusted by <CountUp value={3000} suffix="+" grouping={false} /> clients</p>
+                <p className={`${theme.fontSize.sm} ${theme.fontWeight.semibold}`}>Trusted by <span className="text-primary font-bold"><CountUp value={CLIENT_COUNT} duration={3200} delay={450} /></span> clients</p>
               </div>
             </div>
           </FadeIn>
