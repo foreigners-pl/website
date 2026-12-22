@@ -4,7 +4,7 @@ import { getSupabaseAdmin } from '@/lib/supabase';
 const SITE = 'https://foreigners.pl';
 const publicPaths = [
   '/', '/services/immigration', '/services/driving', '/services/business',
-  '/services/language', '/services/studies', '/services/trc', '/companies',
+  '/services/language', '/services/studies', '/services/trc', '/services/immigration/trc', '/companies',
   '/blog', '/documents', '/faq', '/license-exchange', '/privacy-policy',
   '/terms-of-service',
 ];

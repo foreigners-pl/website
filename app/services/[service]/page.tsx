@@ -78,6 +78,18 @@ export default async function ServicePage({ params }: { params: Promise<{ servic
           stats={content.trust.stats}
         />
         
+        {service === 'immigration' && (
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <a href="/services/immigration/trc" className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-gray-200 bg-white p-5 transition-colors hover:border-primary sm:p-6">
+              <div>
+                <h2 className="font-display text-2xl text-navy">Temporary Residence Card (TRC) assistance</h2>
+                <p className="mt-1 text-gray-600">First application, renewal or assistance with a pending case.</p>
+              </div>
+              <span className="font-semibold text-primary">Explore TRC support →</span>
+            </a>
+          </div>
+        )}
+
         <QASection
           title={content.qa.title}
           searchPlaceholder={content.qa.searchPlaceholder}

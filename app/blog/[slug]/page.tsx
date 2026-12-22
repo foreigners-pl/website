@@ -132,6 +132,13 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             {/* Main Content - Centered, unaffected by sidebar */}
             <div className="max-w-4xl mx-auto relative">
               <BlogPostContent post={post} />
+              {(slug === 'poland-trc-processing-time' || slug === 'poland-work-permit-guide-foreign-employees-2025' || slug === 'poland-family-reunification-requirements-bring-your-family-to-poland') && (
+                <div className="my-8 rounded-2xl border border-gray-200 bg-white p-6">
+                  <h2 className="font-display text-2xl text-navy">Need help with your TRC application?</h2>
+                  <p className="mt-2 text-gray-600">Learn about Foreigners.pl's residence permit assistance and get a quote for your situation.</p>
+                  <a href="/services/immigration/trc" className="mt-4 inline-block font-semibold text-primary hover:underline">Explore TRC assistance in Poland →</a>
+                </div>
+              )}
               <RelatedPostsSection posts={relatedPosts} />
               
               {/* Sticky Sidebar - Absolute positioned to the right of content */}

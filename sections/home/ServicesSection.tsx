@@ -72,6 +72,11 @@ export default function ServicesSection() {
             </FadeIn>
           ))}
         </div>
+        <div className="mt-6 text-center">
+          <a href="/services/immigration/trc" className="inline-flex items-center gap-2 font-semibold text-primary hover:underline">
+            Looking for Temporary Residence Card (TRC) assistance? <span aria-hidden="true">→</span>
+          </a>
+        </div>
       </Container>
     </Section>
   );
