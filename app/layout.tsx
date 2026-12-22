@@ -5,7 +5,7 @@ import "flag-icons/css/flag-icons.min.css";
 // import CustomCursor from "@/components/ui/CustomCursor";
 import CookieConsent from "@/components/CookieConsent";
 import SessionTracker from "@/components/SessionTracker";
-import { Analytics } from "@vercel/analytics/next";
+import WebsiteAnalytics from "@/components/WebsiteAnalytics";
 
 
 
@@ -55,7 +55,7 @@ export default function RootLayout({
         <SessionTracker />
         {children}
         <CookieConsent />
-        <Analytics />
+        <WebsiteAnalytics />
       </body>
     </html>
   );

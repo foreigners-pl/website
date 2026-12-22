@@ -19,11 +19,14 @@ export default function CookieConsent() {
   const acceptCookies = () => {
     localStorage.setItem('cookie-consent', 'accepted');
     localStorage.setItem('cookie-consent-date', new Date().toISOString());
+    window.dispatchEvent(new Event('fpl-analytics-consent-changed'));
     setShowBanner(false);
   };
 
   const rejectCookies = () => {
     localStorage.setItem('cookie-consent', 'rejected');
+    ['landing-page','returning-visitor','has-visited'].forEach(k=>localStorage.removeItem(k));
+    ['session-start','pages-viewed'].forEach(k=>sessionStorage.removeItem(k));
     localStorage.setItem('cookie-consent-date', new Date().toISOString());
     setShowBanner(false);
   };
