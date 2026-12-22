@@ -377,10 +377,10 @@ export default function HeroQuestionnaire() {
         initial={{ opacity: 0, y: 40 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: [0.25, 0.46, 0.45, 0.94] }}
-        className="bg-white rounded-2xl shadow-[0_12px_50px_rgba(0,0,0,0.18)] border border-gray-100 overflow-hidden"
+        className="bg-white rounded-2xl shadow-[0_12px_50px_rgba(0,0,0,0.18)] border border-gray-100 overflow-hidden flex flex-col h-[660px] sm:h-[680px]"
       >
-          <div className="h-1 w-full bg-primary" />
-          <div className="p-8 text-center">
+          <div className="h-1 w-full bg-primary shrink-0" />
+          <div className="p-8 text-center min-h-0 flex-1 overflow-y-auto">
         <div className="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">
           <svg viewBox="0 0 24 24" fill="none" stroke="#AB1604" strokeWidth={2} className="w-7 h-7">
             <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -410,10 +410,10 @@ export default function HeroQuestionnaire() {
           duration: 0.5,
           ease: [0.25, 0.46, 0.45, 0.94]
         }}
-        className="bg-white rounded-2xl shadow-[0_12px_50px_rgba(0,0,0,0.18)] border border-gray-100 overflow-hidden"
+        className="bg-white rounded-2xl shadow-[0_12px_50px_rgba(0,0,0,0.18)] border border-gray-100 overflow-hidden flex flex-col h-[660px] sm:h-[680px]"
       >
-        <div className="h-1 w-full bg-primary" />
-        <div className="p-6">
+        <div className="h-1 w-full bg-primary shrink-0" />
+        <div className="p-6 min-h-0 flex-1 overflow-y-auto">
       <ProgressDots current={step} total={6} />
 
       {/* ── Step 1 ── */}
