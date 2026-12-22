@@ -7,8 +7,10 @@ const empty = { name: '', company: '', location: '', employeeCount: '', assistan
 const fieldClass = 'w-full px-4 py-3 rounded-xl border border-gray-200 bg-white text-sm text-gray-800 placeholder-gray-400 outline-none focus:border-primary';
 const labelClass = 'block text-xs font-semibold text-gray-700 mb-1.5';
 
-export default function CompanyEnquiryForm() {
-  const [fields, setFields] = useState(empty);
+type CompanyEnquiryFormProps = { initialAssistance?: (typeof companyAssistanceOptions)[number] };
+
+export default function CompanyEnquiryForm({ initialAssistance }: CompanyEnquiryFormProps) {
+  const [fields, setFields] = useState<typeof empty>(() => ({ ...empty, assistance: initialAssistance ?? '' }));
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
@@ -70,7 +72,7 @@ export default function CompanyEnquiryForm() {
     }
   };
 
-  const reset = () => { setFields(empty); setError(''); setSent(false); setWhatsAppUrl(null); };
+  const reset = () => { setFields({ ...empty, assistance: initialAssistance ?? '' }); setError(''); setSent(false); setWhatsAppUrl(null); };
 
   if (sent || whatsAppUrl) {
     return (

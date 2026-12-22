@@ -34,6 +34,7 @@ export default function ServicesSection() {
                     </li>
                   ))}
                 </ul>
+                {service.title === 'Work Permit Assistance' && <a href="/companies/work-permits" className="mt-5 inline-block text-sm font-semibold text-primary underline underline-offset-2 hover:no-underline">Explore work permit support for employers →</a>}
               </Card>
             </FadeIn>
           ))}
