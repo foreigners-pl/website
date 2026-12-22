@@ -4,7 +4,12 @@ const nextConfig: NextConfig = {
   /* config options here */
   reactCompiler: true,
   async redirects() {
-    return [{ source: '/immigration', destination: '/services/immigration', statusCode: 301 }];
+    return [
+      { source: '/immigration', destination: '/services/immigration', statusCode: 301 },
+      { source: '/services/trc', destination: '/services/immigration/trc', statusCode: 301 },
+      { source: '/documents/documents-list.pdf', destination: '/documents', statusCode: 301 },
+      { source: '/documents/business-registration.pdf', destination: 'https://biznes.gov.pl/pl/portal/03155', statusCode: 301 },
+    ];
   },
   async rewrites() {
     return [

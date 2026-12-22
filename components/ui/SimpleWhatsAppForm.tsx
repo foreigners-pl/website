@@ -19,6 +19,7 @@ export default function SimpleWhatsAppForm({
   const [message, setMessage] = useState(prefillMessage);
   const [nameError, setNameError] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [whatsAppUrl, setWhatsAppUrl] = useState<string | null>(null);
   const [emailOpened, setEmailOpened] = useState(false);
 
   const handleWhatsApp = useCallback(() => {
@@ -35,8 +36,8 @@ export default function SimpleWhatsAppForm({
 
     const url = `https://wa.me/48736286264?text=${encodeURIComponent(text)}`;
 
-    setSubmitted(true);
-    window.open(url, '_blank');
+    setWhatsAppUrl(url);
+    window.open(url, '_blank', 'noopener,noreferrer');
   }, [name, message]);
 
   const handleEmail = useCallback(async () => {
@@ -83,7 +84,7 @@ export default function SimpleWhatsAppForm({
   }, [name, email, message, source]);
 
   const handleReset = () => {
-    setSubmitted(false);
+    setSubmitted(false); setWhatsAppUrl(null);
     setName('');
     setNameError('');
     setEmail('');
@@ -91,7 +92,7 @@ export default function SimpleWhatsAppForm({
     setMessage(prefillMessage);
   };
 
-  if (submitted) {
+  if (submitted || whatsAppUrl) {
     return (
       <div className="bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden">
         <div className="h-1 w-full bg-primary" />
@@ -101,8 +102,11 @@ export default function SimpleWhatsAppForm({
               <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
           </div>
-          <p className="text-base font-semibold text-gray-800 mb-1">Message sent successfully</p>
-          <p className="text-sm text-gray-500">A specialist will reply in under an hour.</p>
+          <p className="text-base font-semibold text-gray-800 mb-1">{whatsAppUrl ? 'Complete your enquiry in WhatsApp' : 'Message sent successfully'}</p>
+          <p className="text-sm text-gray-500">{whatsAppUrl ? 'Your draft is ready. Press Send in WhatsApp to complete your enquiry.' : 'A specialist will reply in under an hour.'}</p>
+          {whatsAppUrl && (
+            <a href={whatsAppUrl} target="_blank" rel="noopener noreferrer" className="block mt-4 text-sm font-semibold text-primary underline">Open WhatsApp</a>
+          )}
           <button
             onClick={handleReset}
             className="mt-6 text-xs text-gray-400 hover:text-gray-600 underline"

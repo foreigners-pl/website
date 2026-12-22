@@ -9,7 +9,15 @@ import CategoryCTA from '@/components/blog/CategoryCTA';
 import { BlogPostContent, RelatedPostsSection } from '@/sections/blog';
 import { getSupabaseAdmin } from '@/lib/supabase';
 import { BlogPost } from '@/lib/blog';
+import { getActiveBlogCategories } from '@/lib/blog-categories';
 import { SITE, organizationReference, jsonLd, breadcrumbs, publicDate, publicImage } from '@/lib/structured-data';
+
+const updatedGuideSlugs: Record<string, string> = {
+  "poland-work-permit-guide-foreign-employees-2025": "poland-work-permit-guide-2027",
+  "poland-family-reunification-requirements-bring-your-family-to-poland": "poland-family-reunification-guide-2027",
+  "poland-trc-processing-time": "poland-trc-after-application-2027",
+  "how-to-get-permanent-residency-in-poland-step-by-step": "poland-permanent-residence-eligibility-2027"
+};
 
 interface BlogPostPageProps {
   params: Promise<{ slug: string }>;
@@ -71,14 +79,7 @@ async function getRelatedPosts(categoryId: string | null, currentSlug: string): 
 }
 
 async function getCategories() {
-  const supabase = getSupabaseAdmin();
-  
-  const { data } = await supabase
-    .from('blog_categories')
-    .select('*')
-    .order('sort_order');
-
-  return data || [];
+  return (await getActiveBlogCategories()).categories;
 }
 
 export async function generateMetadata({ params }: BlogPostPageProps): Promise<Metadata> {
@@ -114,9 +115,10 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     notFound();
   }
 
-  const [relatedPosts, categories] = await Promise.all([
+  const [relatedPosts, categories, newerGuide] = await Promise.all([
     getRelatedPosts(post.category?.id || null, slug),
-    getCategories()
+    getCategories(),
+    updatedGuideSlugs[slug] ? getBlogPost(updatedGuideSlugs[slug]) : Promise.resolve(null)
   ]);
 
   const pageUrl = SITE + '/blog/' + encodeURIComponent(post.slug);
@@ -147,7 +149,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     <>
       <Navbar />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structured) }} />
-      <div className="bg-gray-50 min-h-screen">
+      <main className="bg-gray-50 min-h-screen">
         <Section className="py-12">
           <Container>
             <CategoryNav 
@@ -157,6 +159,12 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
             {/* Main Content - Centered, unaffected by sidebar */}
             <div className="max-w-4xl mx-auto relative">
+              {newerGuide && (
+                <div className="mb-6 rounded-xl border border-gray-200 bg-white p-5">
+                  <p className="font-semibold text-gray-900 mb-2">Looking for the current guidance?</p>
+                  <a href={`/blog/${encodeURIComponent(newerGuide.slug)}`} className="font-semibold text-primary hover:underline">Read the 2027 guide: {newerGuide.title} →</a>
+                </div>
+              )}
               <BlogPostContent post={post} />
               {(slug === 'poland-trc-processing-time' || slug === 'poland-work-permit-guide-foreign-employees-2025' || slug === 'poland-family-reunification-requirements-bring-your-family-to-poland') && (
                 <div className="my-8 rounded-2xl border border-gray-200 bg-white p-6">
@@ -186,7 +194,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             </div>
           </Container>
         </Section>
-      </div>
+      </main>
       <Footer />
     </>
   );

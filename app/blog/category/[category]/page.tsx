@@ -8,6 +8,7 @@ import CategoryNav from '@/components/blog/CategoryNav';
 import { BlogGridSection } from '@/sections/blog';
 import { getSupabaseAdmin } from '@/lib/supabase';
 import { BlogPost } from '@/lib/blog';
+import { getActiveBlogCategories } from '@/lib/blog-categories';
 
 interface CategoryPageProps {
   params: Promise<{ category: string }>;
@@ -37,17 +38,18 @@ async function getBlogPostsByCategory(categorySlug: string): Promise<BlogPost[]>
 }
 
 async function getAllCategories() {
-  const supabase = getSupabaseAdmin();
-  const { data } = await supabase.from('blog_categories').select('*').order('sort_order');
-  return data || [];
+  return (await getActiveBlogCategories()).categories;
 }
 
 export async function generateMetadata({ params }: CategoryPageProps): Promise<Metadata> {
   const { category } = await params;
   const categoryData = await getCategory(category);
   if (!categoryData) return { title: 'Category Not Found' };
+  const active = await getActiveBlogCategories();
   return {
     title: `${categoryData.name} | FOREIGNERS.pl Blog`,
+    description: categoryData.description || undefined,
+    ...(active.verified && !active.categories.some((cat) => cat.id === categoryData.id) ? { robots: { index: false, follow: true } } : {}),
     alternates: { canonical: `/blog/category/${encodeURIComponent(categoryData.slug)}` },
   };
 }
@@ -65,7 +67,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
   return (
     <>
       <Navbar />
-      <div className="bg-gray-50 min-h-screen">
+      <main className="bg-gray-50 min-h-screen">
         <Section className="py-12">
           <Container>
             <div className="text-center mb-12">
@@ -85,7 +87,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
             <BlogGridSection posts={posts} />
           </Container>
         </Section>
-      </div>
+      </main>
       <Footer />
     </>
   );

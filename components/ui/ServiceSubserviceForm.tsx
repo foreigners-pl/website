@@ -237,6 +237,7 @@ export default function ServiceSubserviceForm({ service, title }: ServiceSubserv
   const [emailError, setEmailError] = useState('');
   const [comments, setComments] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [whatsAppUrl, setWhatsAppUrl] = useState<string | null>(null);
   const [emailOpened, setEmailOpened] = useState(false);
 
   const goTo = useCallback((step: 1 | 2 | 3 | 4 | 5) => {
@@ -287,8 +288,8 @@ export default function ServiceSubserviceForm({ service, title }: ServiceSubserv
       timeline: state.timeline,
     });
 
-    setSubmitted(true);
-    window.open(url, '_blank');
+    setWhatsAppUrl(url);
+    window.open(url, '_blank', 'noopener,noreferrer');
   }, [name, comments, state]);
 
   const handleEmail = useCallback(async () => {
@@ -336,7 +337,7 @@ export default function ServiceSubserviceForm({ service, title }: ServiceSubserv
 
   const { step } = state;
 
-  if (submitted) {
+  if (submitted || whatsAppUrl) {
     return (
       <div className="bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden">
         <div className="h-1 w-full bg-primary" />
@@ -346,8 +347,11 @@ export default function ServiceSubserviceForm({ service, title }: ServiceSubserv
             <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
         </div>
-        <p className="text-base font-semibold text-gray-800 mb-1">Message sent successfully</p>
-        <p className="text-sm text-gray-500">A specialist will reply in under an hour.</p>
+        <p className="text-base font-semibold text-gray-800 mb-1">{whatsAppUrl ? 'Complete your enquiry in WhatsApp' : 'Message sent successfully'}</p>
+        <p className="text-sm text-gray-500">{whatsAppUrl ? 'Your draft is ready. Press Send in WhatsApp to complete your enquiry.' : 'A specialist will reply in under an hour.'}</p>
+          {whatsAppUrl && (
+            <a href={whatsAppUrl} target="_blank" rel="noopener noreferrer" className="block mt-4 text-sm font-semibold text-primary underline">Open WhatsApp</a>
+          )}
         <button
           onClick={() => { 
             setState({ 
@@ -363,7 +367,7 @@ export default function ServiceSubserviceForm({ service, title }: ServiceSubserv
               timeline: '', 
               timelineLabel: '' 
             }); 
-            setSubmitted(false); 
+            setSubmitted(false); setWhatsAppUrl(null); 
             setName(''); 
             setNameError('');
             setEmail(''); 

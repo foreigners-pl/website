@@ -12,35 +12,15 @@ export default function BlogCard({ post }: BlogCardProps) {
   const imageUrl = post.featured_image || extractFirstImage(post.content);
 
   return (
-    <Link href={`/blog/${post.slug}`} className="group block h-full">
-      <style dangerouslySetInnerHTML={{__html: `
-        @keyframes growSpin {
-          0% {
-            transform: scale(0.1) rotate(0deg);
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-          }
-          100% {
-            transform: scale(1) rotate(720deg);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
-          }
-        }
-        
-        .newspaper-card {
-          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-        }
-        
-        .group:hover .newspaper-card {
-          animation: growSpin 0.5s cubic-bezier(0.5, 0.5, 0.5, 1) forwards;
-        }
-      `}} />
-      <article className="h-full bg-white rounded-lg overflow-hidden border border-gray-200 hover:shadow-2xl flex flex-col newspaper-card">
+    <Link href={`/blog/${post.slug}`} aria-label={post.title} className="group block h-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
+      <article className="h-full bg-white rounded-lg overflow-hidden border border-gray-200 shadow-sm flex flex-col transition-shadow duration-200 motion-safe:group-hover:shadow-md">
         {/* Featured Image with 5:3 aspect ratio */}
         {imageUrl ? (
           <div className="relative w-full aspect-[5/3] overflow-hidden bg-gray-100">
             <img
               src={imageUrl}
               alt={post.title}
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.04]"
             />
           </div>
         ) : (

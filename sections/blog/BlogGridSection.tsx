@@ -11,8 +11,9 @@ export default function BlogGridSection({ posts }: BlogGridSectionProps) {
     return (
       <div className="text-center py-12">
         <p className="text-lg text-gray-500">
-          No blog posts yet. Check back soon!
+          No articles in this category yet.
         </p>
+        <Link href="/blog" className="mt-4 inline-flex font-semibold text-primary hover:underline">Browse all articles</Link>
       </div>
     );
   }

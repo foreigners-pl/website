@@ -54,7 +54,7 @@ export default function CategoryCTA({ category }: CategoryCTAProps) {
     title: 'Need Assistance?',
     description: 'Contact us for expert help with your immigration needs in Poland.',
     buttonText: 'Get in Touch',
-    link: '/#consultation',
+    link: '/services/immigration',
   };
 
   return (

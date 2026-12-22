@@ -8,6 +8,7 @@ import { BlogGridSection } from '@/sections/blog';
 import { theme } from '@/lib/theme';
 import { getSupabaseAdmin } from '@/lib/supabase';
 import { BlogPost } from '@/lib/blog';
+import { getActiveBlogCategories } from '@/lib/blog-categories';
 
 // Refresh the article list after content updates in Supabase.
 export const revalidate = 300;
@@ -43,14 +44,7 @@ async function getBlogPosts(): Promise<BlogPost[]> {
 }
 
 async function getCategories() {
-  const supabase = getSupabaseAdmin();
-  
-  const { data } = await supabase
-    .from('blog_categories')
-    .select('*')
-    .order('sort_order');
-
-  return data || [];
+  return (await getActiveBlogCategories()).categories;
 }
 
 export default async function BlogPage() {
@@ -62,7 +56,7 @@ export default async function BlogPage() {
   return (
     <>
       <Navbar />
-      <div className="bg-gray-50 min-h-screen">
+      <main className="bg-gray-50 min-h-screen">
         <Section className="py-12">
           <Container>
             <div className="text-center mb-12">
@@ -78,7 +72,7 @@ export default async function BlogPage() {
             <BlogGridSection posts={posts} />
           </Container>
         </Section>
-      </div>
+      </main>
       <Footer />
     </>
   );
