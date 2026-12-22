@@ -5,7 +5,7 @@ import { motion } from 'motion/react';
 export default function AnimatedTagline() {
   return (
     <div className="text-left mb-8">
-      <motion.div
+      <motion.h2
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
@@ -13,16 +13,16 @@ export default function AnimatedTagline() {
         className="font-display text-section-title text-gray-900"
       >
         {/* Row 1 */}
-        <div>
+        <span className="block">
           The only{' '}
           <span className="text-primary italic">one-stop-shop</span>
           {' '}for
-        </div>
+        </span>
         {/* Row 2 */}
-        <div>
+        <span className="block">
           foreigners in Poland.
-        </div>
-      </motion.div>
+        </span>
+      </motion.h2>
     </div>
   );
 }

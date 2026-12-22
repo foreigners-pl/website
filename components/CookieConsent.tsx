@@ -43,7 +43,7 @@ export default function CookieConsent() {
               By clicking "Accept", you consent to our use of cookies for analytics and tracking purposes.
               {' '}
               <a href="/privacy-policy" className="text-primary hover:underline">
-                Learn more
+                Privacy policy
               </a>
             </p>
           </div>

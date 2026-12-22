@@ -1,8 +1,7 @@
-'use client';
-
 import Section from '@/components/layout/Section';
 import Container from '@/components/layout/Container';
-import { FadeIn, SlideIn, GlassBlob } from '@/components/ui/animated';
+import GlassBlob from '@/components/ui/animated/GlassBlob';
+import { FadeIn } from '@/components/ui/animated/FadeIn';
 import { theme } from '@/lib/theme';
 import { heroContent } from '@/lib/content';
 import HeroQuestionnaire from '@/components/ui/HeroQuestionnaire';
@@ -26,7 +25,7 @@ export default function HeroSection() {
       <Container className="relative z-10">
         {/* Shared responsive layout: mobile stacks title, subtitle, form, details; desktop places form at right. */}
         <div className="grid grid-cols-1 gap-y-6 lg:grid-cols-2 lg:grid-rows-[auto_auto_auto_1fr] lg:gap-x-12 items-start">
-          <FadeIn direction="up" delay={0.1} className="lg:col-start-1 lg:row-start-1">
+          <div className="lg:col-start-1 lg:row-start-1">
             <h1
               className="font-display text-hero-display text-gray-900"
               style={{ fontFamily: "'Fraunces'", fontWeight: 400 }}
@@ -34,7 +33,7 @@ export default function HeroSection() {
               {heroContent.title.line1}<br />
               <span className="text-primary italic">partner</span> in Poland
             </h1>
-          </FadeIn>
+          </div>
 
           <FadeIn direction="up" delay={0.2} className="lg:col-start-1 lg:row-start-2">
             <h2 className={`text-left ${theme.fontSize.xl} lg:text-2xl ${theme.fontWeight.semibold}`}>

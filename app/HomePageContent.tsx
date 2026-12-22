@@ -1,5 +1,3 @@
-'use client';
-
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import HeroSection from '@/sections/home/HeroSection';
@@ -51,14 +49,14 @@ export default function Home() {
     <>
       <Navbar />
 
-      <div className="relative min-h-screen">
+      <main className="relative min-h-screen">
         <HeroSection />
         <ServicesSection />
         <MidCtaSection />
         <OfficesSection />
         <TrustSection />
         <PartnersSection />
-      </div>
+      </main>
       <Footer />
     </>
   );

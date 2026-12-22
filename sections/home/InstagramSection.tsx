@@ -1,5 +1,3 @@
-'use client';
-
 import Container from '@/components/layout/Container';
 import { FadeIn, GlassBlob } from '@/components/ui/animated';
 

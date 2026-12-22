@@ -68,12 +68,12 @@ export default function OfficesSection() {
 
                 <div className="space-y-4 pt-4">
                   <div>
-                    <h4 className={`${theme.fontWeight.semibold} text-gray-900 mb-1`}>Location</h4>
+                    <p className={`${theme.fontWeight.semibold} text-gray-900 mb-1`}>Location</p>
                     <p className="text-gray-600">{currentOffice.address}</p>
                   </div>
 
                   <div>
-                    <h4 className={`${theme.fontWeight.semibold} text-gray-900 mb-1`}>Number (WhatsApp)</h4>
+                    <p className={`${theme.fontWeight.semibold} text-gray-900 mb-1`}>Number (WhatsApp)</p>
                     <a
                       href={`https://wa.me/${currentOffice.phone.replace(/\D/g, '')}`}
                       className="text-primary hover:underline"
@@ -83,7 +83,7 @@ export default function OfficesSection() {
                   </div>
 
                   <div>
-                    <h4 className={`${theme.fontWeight.semibold} text-gray-900 mb-1`}>Email</h4>
+                    <p className={`${theme.fontWeight.semibold} text-gray-900 mb-1`}>Email</p>
                     <a
                       href={`mailto:${currentOffice.email}`}
                       className="text-primary hover:underline"

@@ -33,6 +33,7 @@ export default function ServiceCard({ icon, title, subtitle, description, link }
 
         <a
           href={link}
+          aria-label={`View ${title} services`}
           className={`mt-auto inline-flex items-center gap-2 text-primary ${theme.fontWeight.semibold} hover:gap-3 ${theme.transition.all}`}
         >
           View Services

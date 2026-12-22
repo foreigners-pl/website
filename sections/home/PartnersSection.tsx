@@ -1,5 +1,3 @@
-﻿'use client';
-
 import Section from '@/components/layout/Section';
 import Container from '@/components/layout/Container';
 import { FadeIn } from '@/components/ui/animated';
