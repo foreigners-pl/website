@@ -16,7 +16,7 @@ export const officesContent = {
     heading: 'Our Katowice Office',
     description: 'The office is available only for scheduled appointments.',
     appointmentPrompt: 'Want to meet us but don\'t have an appointment?',
-    address: '3 Maja 31, 40-097 Katowice, Poland',
+    address: '3 Maja 31/4, 40-097 Katowice, Poland',
     phone: '+48 736 286 264',
     email: 'connect@foreigners.pl',
     mapEmbed: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2562.3044857194!2d19.02087831588089!3d50.26255197944674!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4716ce354e5e5e5e%3A0x5e0e5c1a1f7c8f0!2s3%20Maja%2031%2C%2040-097%20Katowice%2C%20Poland!5e0!3m2!1sen!2sus!4v1234567890123!5m2!1sen!2sus',

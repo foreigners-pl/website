@@ -58,7 +58,7 @@ export default function OfficesSection() {
                     {currentOffice.appointmentPrompt}
                   </p>
                   <a 
-                    href={officesContent.appointmentLink} 
+                    href={'https://wa.me/48736286264?text=' + encodeURIComponent(activeTab === 'other' ? 'Hello Foreigners.pl, I would like to arrange a remote consultation.' : 'Hello Foreigners.pl, I would like to arrange an appointment in ' + currentOffice.name + '.')} 
                     className={`inline-block ${theme.fontSize.base} ${theme.fontWeight.semibold} text-primary relative group transition-all`}
                   >
                     {officesContent.appointmentLinkText}
@@ -75,7 +75,7 @@ export default function OfficesSection() {
                   <div>
                     <h4 className={`${theme.fontWeight.semibold} text-gray-900 mb-1`}>Number (WhatsApp)</h4>
                     <a
-                      href={`https://wa.me/${currentOffice.phone.replace(/\s/g, '')}`}
+                      href={`https://wa.me/${currentOffice.phone.replace(/\D/g, '')}`}
                       className="text-primary hover:underline"
                     >
                       {currentOffice.phone}
@@ -111,6 +111,10 @@ export default function OfficesSection() {
               </div>
             </SlideIn>
           </div>
+        </div>
+        <div className="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm font-semibold text-primary">
+          <a href="/services/immigration/trc-katowice" className="hover:underline">TRC assistance in Katowice →</a>
+          <a href="/services/immigration/trc-warsaw" className="hover:underline">TRC assistance in Warsaw →</a>
         </div>
       </Container>
     </Section>
