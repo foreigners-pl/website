@@ -9,6 +9,7 @@ import CategoryCTA from '@/components/blog/CategoryCTA';
 import { BlogPostContent, RelatedPostsSection } from '@/sections/blog';
 import { getSupabaseAdmin } from '@/lib/supabase';
 import { BlogPost } from '@/lib/blog';
+import { previewArticles } from '@/lib/preview-2027-articles';
 import { getActiveBlogCategories } from '@/lib/blog-categories';
 import { SITE, organizationReference, jsonLd, breadcrumbs, publicDate, publicImage } from '@/lib/structured-data';
 
@@ -24,6 +25,8 @@ interface BlogPostPageProps {
 }
 
 async function getBlogPost(slug: string): Promise<BlogPost | null> {
+  const preview = previewArticles.find(p => p.slug === slug);
+  if (preview) return preview;
   const supabase = getSupabaseAdmin();
   
   const { data, error } = await supabase
@@ -75,7 +78,7 @@ async function getRelatedPosts(categoryId: string | null, currentSlug: string): 
     return [];
   }
 
-  return data || [];
+  return [...previewArticles.filter(p => p.slug !== currentSlug), ...(data || [])].slice(0, 3);
 }
 
 async function getCategories() {

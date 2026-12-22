@@ -8,6 +8,7 @@ import CategoryNav from '@/components/blog/CategoryNav';
 import { BlogGridSection } from '@/sections/blog';
 import { getSupabaseAdmin } from '@/lib/supabase';
 import { BlogPost } from '@/lib/blog';
+import { previewArticles } from '@/lib/preview-2027-articles';
 import { getActiveBlogCategories } from '@/lib/blog-categories';
 
 interface CategoryPageProps {
@@ -34,7 +35,7 @@ async function getBlogPostsByCategory(categorySlug: string): Promise<BlogPost[]>
     .eq('status', 'published')
     .eq('categories.category.slug', categorySlug)
     .order('published_at', { ascending: false });
-  return data || [];
+  return categorySlug === 'immigration' ? [...previewArticles, ...(data || [])] : data || [];
 }
 
 async function getAllCategories() {

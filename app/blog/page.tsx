@@ -8,6 +8,7 @@ import { BlogGridSection } from '@/sections/blog';
 import { theme } from '@/lib/theme';
 import { getSupabaseAdmin } from '@/lib/supabase';
 import { BlogPost } from '@/lib/blog';
+import { previewArticles } from '@/lib/preview-2027-articles';
 import { getActiveBlogCategories } from '@/lib/blog-categories';
 
 // Refresh the article list after content updates in Supabase.
@@ -40,7 +41,7 @@ async function getBlogPosts(): Promise<BlogPost[]> {
     return [];
   }
 
-  return data || [];
+  return [...previewArticles, ...(data || [])];
 }
 
 async function getCategories() {
