@@ -21,7 +21,7 @@ export async function POST(request:Request) {
     const mail=await new Resend(process.env.RESEND_API_KEY).emails.send({
       from:'Foreigners.pl Admin <noreply@foreigners.pl>',to:ADMIN_EMAIL,
       subject:'Foreigners.pl admin sign-in code',
-      text:'Your Foreigners.pl admin sign-in code is: '+code+'\n\nEnter it only on https://foreigners.pl/admin/login. Do not forward it. If you did not request it, disregard this email.'
+      text:'Your Foreigners.pl admin sign-in code is: '+code+'\n\nEnter it only on https://foreigners.pl/workspace-8df75bdc2a/login. Do not forward it. If you did not request it, disregard this email.'
     });
     if(mail.error) return reply({error:'Email could not be sent. Please retry later.'},503);
     return reply({ok:true});

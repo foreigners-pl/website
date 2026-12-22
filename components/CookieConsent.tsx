@@ -33,7 +33,7 @@ export default function CookieConsent() {
     setShowBanner(false);
   };
 
-  if (!showBanner || pathname?.startsWith('/admin')) return null;
+  if (!showBanner || (pathname?.startsWith('/admin') || pathname?.startsWith('/workspace-8df75bdc2a'))) return null;
 
   return (
     <div className="fixed bottom-0 left-0 right-0 z-50 p-4 bg-white border-t-2 border-gray-200 shadow-2xl animate-slide-up">
