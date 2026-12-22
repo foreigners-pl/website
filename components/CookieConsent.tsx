@@ -1,11 +1,13 @@
 ﻿'use client';
 
 import { useState, useEffect } from 'react';
+import { usePathname } from 'next/navigation';
 import { Button } from '@/components/ui/buttons';
 import { theme } from '@/lib/theme';
 
 export default function CookieConsent() {
   const [showBanner, setShowBanner] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     // Check if user has already accepted/rejected cookies
@@ -31,7 +33,7 @@ export default function CookieConsent() {
     setShowBanner(false);
   };
 
-  if (!showBanner) return null;
+  if (!showBanner || pathname?.startsWith('/admin')) return null;
 
   return (
     <div className="fixed bottom-0 left-0 right-0 z-50 p-4 bg-white border-t-2 border-gray-200 shadow-2xl animate-slide-up">
