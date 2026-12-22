@@ -178,7 +178,6 @@ export default function TrcServicePage() {
                   <div className="flex items-start justify-between gap-3 text-sm"><span className="text-gray-600">Government charges</span><span className="text-right font-semibold text-navy">Separate from service fee</span></div>
                 </div>
                 <a href={generalContact} target="_blank" rel="noopener noreferrer" className={btn + ' w-full bg-navy text-white hover:bg-navy-hover'}>Ask for your TRC quote <Arrow /></a>
-                <Link href="/services/trc" className="mt-4 block text-center text-sm font-semibold text-primary hover:underline">Open existing TRC quote calculator</Link>
                 <p className="mt-3 text-center text-xs text-gray-500">Confirm the final quote with our team before proceeding.</p>
               </div>
             </div>
