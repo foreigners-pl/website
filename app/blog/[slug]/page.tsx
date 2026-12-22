@@ -175,6 +175,21 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                   {slug === 'poland-trc-processing-time' && <a href="/services/immigration/trc-takeover" className="mt-3 block font-semibold text-primary hover:underline">Already applied? Explore TRC takeover and delayed-case support →</a>}
                 </div>
               )}
+              {['poland-work-permit-guide-foreign-employees-2025','poland-work-permit-guide-2027','poland-trc-processing-time','poland-trc-after-application-2027'].includes(slug) && (
+                <aside className="my-8 rounded-2xl border border-gray-200 bg-white p-6" aria-label="Employer resources">
+                  <h2 className="font-display text-2xl text-navy">Hiring or supporting foreign employees?</h2>
+                  <p className="mt-2 text-gray-600">For employers and HR teams rather than individual applicants, we have a separate guide and company assistance for immigration paperwork.</p>
+                  <a href="/companies" className="mt-4 block font-semibold text-primary hover:underline">Immigration services for employers →</a>
+                  <a href="/blog/hiring-foreign-employees-poland-2027-hr-checklist" className="mt-3 block font-semibold text-primary hover:underline">2027 hiring checklist for HR →</a>
+                  {slug.startsWith('poland-work-permit-') ? <a href="/companies/work-permits" className="mt-3 block font-semibold text-primary hover:underline">Employer work permit assistance →</a> : <a href="/companies/employee-residence-permits" className="mt-3 block font-semibold text-primary hover:underline">Employee residence permit assistance →</a>}
+                </aside>
+              )}
+              {slug === 'hiring-foreign-employees-poland-2027-hr-checklist' && (
+                <aside className="my-8 rounded-2xl border border-gray-200 bg-white p-6" aria-label="Related HR checklists">
+                  <h2 className="font-display text-2xl text-navy">More employer guides</h2>
+                  <ul className="mt-4 space-y-3"><li><a href="/blog/work-permit-vs-trc-poland-employer-guide-2027" className="font-semibold text-primary hover:underline">Work permit vs. TRC →</a></li><li><a href="/blog/foreign-employee-job-changes-poland-2027" className="font-semibold text-primary hover:underline">Changes to jobs and contracts →</a></li><li><a href="/blog/employee-work-visa-poland-hr-prearrival-2027" className="font-semibold text-primary hover:underline">Employee visa: pre-arrival checklist →</a></li><li><a href="/blog/foreign-employee-permit-renewal-calendar-hr-2027" className="font-semibold text-primary hover:underline">HR renewal calendar →</a></li><li><a href="/blog/employer-documents-foreign-workers-poland-2027" className="font-semibold text-primary hover:underline">Employer documentation checklist →</a></li></ul>
+                </aside>
+              )}
               <RelatedPostsSection posts={relatedPosts} />
               
               {/* Sticky Sidebar - Absolute positioned to the right of content */}

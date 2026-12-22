@@ -178,6 +178,9 @@ export default function EmployerImmigrationCompliancePage() {
                   <li><Link href="/companies/work-permits" className="text-primary font-semibold underline">Work permit support for employers</Link></li>
                   <li><Link href="/companies/employee-residence-permits" className="text-primary font-semibold underline">Employee residence permit assistance</Link></li>
                   <li><Link href="/companies/visa-support" className="text-primary font-semibold underline">Employment visa support</Link></li>
+                <li><Link href="/blog/foreign-employee-job-changes-poland-2027" className="text-primary font-semibold underline">Changes to jobs and contracts</Link></li>
+                  <li><Link href="/blog/foreign-employee-permit-renewal-calendar-hr-2027" className="text-primary font-semibold underline">HR renewal calendar</Link></li>
+                  <li><Link href="/blog/employer-documents-foreign-workers-poland-2027" className="text-primary font-semibold underline">Employer documentation checklist</Link></li>
                 </ul>
               </div>
               <p className="mt-6 text-xs leading-relaxed text-gray-500">General information checked against official sources in December 2026. Individual requirements depend on the circumstances; authorities determine eligibility and timing. We do not provide candidates or guarantee jobs or approvals.</p>

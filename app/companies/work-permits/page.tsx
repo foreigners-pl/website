@@ -159,6 +159,9 @@ export default function WorkPermitsForEmployersPage() {
                   <li><Link href="/services/immigration/trc-work-checklist" className="text-primary font-semibold underline">Work-based TRC document checklist</Link></li>
                 <li><Link href="/companies/visa-support" className="text-primary font-semibold underline">Employment visa support</Link></li>
                   <li><Link href="/companies/immigration-compliance" className="text-primary font-semibold underline">Immigration compliance support for employers</Link></li>
+                <li><Link href="/blog/hiring-foreign-employees-poland-2027-hr-checklist" className="text-primary font-semibold underline">Hiring foreign employees in Poland: HR checklist</Link></li>
+                  <li><Link href="/blog/work-permit-vs-trc-poland-employer-guide-2027" className="text-primary font-semibold underline">Work permit vs. TRC</Link></li>
+                  <li><Link href="/blog/employer-documents-foreign-workers-poland-2027" className="text-primary font-semibold underline">Employer documentation checklist</Link></li>
                 </ul>
               </div>
               <p className="mt-6 text-xs leading-relaxed text-gray-500">General information checked against official sources in December 2026. Individual requirements depend on the circumstances; authorities determine eligibility and timing. We do not provide candidates or guarantee jobs or approvals.</p>
