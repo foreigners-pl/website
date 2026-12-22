@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from 'react';
 import Container from '@/components/layout/Container';
 import Section from '@/components/layout/Section';
-import SimpleWhatsAppForm from '@/components/ui/SimpleWhatsAppForm';
+import CompanyEnquiryForm from '@/components/ui/CompanyEnquiryForm';
 import { FadeIn } from '@/components/ui/animated';
 import { companiesContent } from '@/lib/content/companies';
 import { theme } from '@/lib/theme';
@@ -62,8 +62,8 @@ export default function CompaniesFormSection() {
                     </svg>
                   </div>
                   <div>
-                    <p className={`${theme.fontWeight.semibold}`}>Free Initial Consultation</p>
-                    <p className={`${theme.fontSize.sm} text-white/80`}>No obligation assessment of your needs</p>
+                    <p className={`${theme.fontWeight.semibold}`}>Initial Needs Discussion</p>
+                    <p className={`${theme.fontSize.sm} text-white/80`}>Tell us what assistance your workforce needs</p>
                   </div>
                 </div>
                 
@@ -104,8 +104,8 @@ export default function CompaniesFormSection() {
                     </svg>
                   </div>
                   <div>
-                    <p className={`${theme.fontWeight.semibold}`}>Fast Response</p>
-                    <p className={`${theme.fontSize.sm} text-white/80`}>We'll contact you within 24 hours</p>
+                    <p className={`${theme.fontWeight.semibold}`}>Clear Next Steps</p>
+                    <p className={`${theme.fontSize.sm} text-white/80`}>Discuss responsibilities and the appropriate next steps</p>
                   </div>
                 </div>
               </div>
@@ -114,11 +114,7 @@ export default function CompaniesFormSection() {
 
           <FadeIn delay={0.2}>
             <div className="w-full max-w-md mx-auto lg:mx-0 lg:ml-auto">
-              <SimpleWhatsAppForm
-                title="Get Started Today"
-                prefillMessage="I need legal support for foreign employees in my company — work permits, residence cards, and compliance. I'd like to discuss a tailored solution."
-                source="Companies Page"
-              />
+              <CompanyEnquiryForm />
             </div>
           </FadeIn>
         </div>

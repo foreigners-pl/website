@@ -2,7 +2,7 @@
 
 import Container from '@/components/layout/Container';
 import Section from '@/components/layout/Section';
-import SectionHeading from '@/components/ui/SectionHeading';
+import CountUp from '@/components/ui/animated/CountUp';
 import { Button } from '@/components/ui/buttons';
 import { FadeIn, GlassBlob } from '@/components/ui/animated';
 import { companiesContent } from '@/lib/content/companies';
@@ -26,11 +26,11 @@ export default function CompaniesHeroSection() {
       
       <Container className="relative z-10">
         <div className="text-center max-w-4xl mx-auto">
-          <FadeIn>
+          <div>
             <h1 className={`${theme.fontSize['5xl']} md:${theme.fontSize['6xl']} ${theme.fontWeight.bold} text-gray-900 mb-4`}>
               {companiesContent.hero.title}
             </h1>
-          </FadeIn>
+          </div>
           
           <FadeIn delay={0.1}>
             <p className={`${theme.fontSize['2xl']} md:${theme.fontSize['3xl']} ${theme.fontWeight.semibold} text-primary mb-6`}>
@@ -50,7 +50,7 @@ export default function CompaniesHeroSection() {
               {companiesContent.stats.map((stat, index) => (
                 <div key={index} className="text-center">
                   <div className={`${theme.fontSize['3xl']} ${theme.fontWeight.bold} text-primary mb-2`}>
-                    {stat.number}
+                    <CountUp value={stat.number} suffix={stat.suffix} duration={2600} delay={index * 180} />
                   </div>
                   <div className={`${theme.fontSize.sm} text-gray-600`}>
                     {stat.label}
@@ -70,7 +70,7 @@ export default function CompaniesHeroSection() {
                   formSection?.scrollIntoView({ behavior: 'smooth' });
                 }}
               >
-                Free Consultation
+                Request a Company Quote
               </Button>
             </div>
           </FadeIn>

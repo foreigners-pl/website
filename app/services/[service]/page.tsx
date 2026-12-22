@@ -102,6 +102,7 @@ export default async function ServicePage({ params }: { params: Promise<{ servic
             </a>
             <a href="/services/immigration/trc-work-checklist" className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-gray-200 bg-white p-5 transition-colors hover:border-primary sm:p-6"><div><h2 className="font-display text-2xl text-navy">Work-based TRC document checklist</h2><p className="mt-1 text-gray-600">Prepare your MOS application, employer Annex 1 and supporting documents.</p></div><span className="font-semibold text-primary">View checklist →</span></a>
             <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-primary">
+              <a href="/companies" className="hover:underline">Immigration support for employers and HR teams →</a>
               <a href="/services/immigration/trc-katowice" className="hover:underline">TRC assistance in Katowice →</a>
               <a href="/services/immigration/trc-warsaw" className="hover:underline">TRC assistance in Warsaw →</a>
             </div>

@@ -1,148 +1,145 @@
-﻿export const companiesContent = {
+import { CLIENT_COUNT } from './shared/client-stats';
+
+export const companiesContent = {
   hero: {
-    title: 'Legal Support for Your Foreign Workforce',
-    subtitle: 'Without the Legal Headaches',
-    description: 'We handle all work permits, residence cards, and compliance requirements so you can focus on growing your business with the best international talent.',
-  },
-  
+  "title": "Immigration Services for Employers in Poland",
+  "subtitle": "Work permits, visas and residence cards for foreign employees",
+  "description": "Foreigners.pl supports employers and HR teams with immigration paperwork for hiring and retaining foreign nationals in Poland. From assessing a candidate’s right to work to preparing applications and coordinating residence matters, we help you understand the next steps and responsibilities."
+},
   stats: [
-    { number: '#1', label: 'One-Stop Shop for Foreigners in Poland' },
-    { number: '100%', label: 'Dedicated Support' },
-    { number: '100%', label: 'Client Satisfaction' },
-    { number: '24/7', label: 'Business Support' },
+    { number: CLIENT_COUNT, suffix: '', label: 'Clients across all services' },
+    { number: 15, suffix: '+', label: 'Team members' },
+    { number: 30, suffix: '+', label: 'Services' },
+    { number: 2, suffix: '', label: 'Appointment office locations' },
   ],
-
   benefits: {
-    title: 'Why Companies Choose Us',
-    subtitle: 'End-to-End Immigration Solutions for Businesses',
-    items: [
-      {
-        number: 1,
-        title: 'Save Time & Resources',
-        description: 'We handle all documentation, applications, and government communications. Your HR team stays focused on core responsibilities.',
-      },
-      {
-        number: 2,
-        title: 'Compliance Guaranteed',
-        description: 'Stay compliant with Polish labor laws and immigration regulations. We monitor changes and keep your company protected.',
-      },
-      {
-        number: 3,
-        title: 'Fast Processing',
-        description: 'Our expertise and relationships with authorities mean faster approvals and shorter waiting times for your employees.',
-      },
-      {
-        number: 4,
-        title: 'Dedicated Account Manager',
-        description: 'One point of contact who understands your business needs and manages all your cases from start to finish.',
-      },
-      {
-        number: 5,
-        title: 'Scalable Solutions',
-        description: 'Whether you need help with one employee or managing 100+ foreign workers, our systems scale with your growth.',
-      },
-      {
-        number: 6,
-        title: 'Transparent Pricing',
-        description: 'Clear, upfront pricing with no hidden fees. Volume discounts available for companies with multiple employees.',
-      },
-    ],
-  },
-
+  "title": "Why Employers Work With Foreigners.pl",
+  "subtitle": "Practical immigration support for your HR team",
+  "items": [
+    {
+      "number": 1,
+      "title": "Less Administrative Work",
+      "description": "We help organise documents and applications, identify missing information and coordinate the paperwork agreed for each case."
+    },
+    {
+      "number": 2,
+      "title": "Clear Compliance Guidance",
+      "description": "Understand the employee’s basis for lawful stay and work, relevant documents and employer responsibilities before hiring or continuing employment."
+    },
+    {
+      "number": 3,
+      "title": "Better Prepared Applications",
+      "description": "We prepare and review paperwork to reduce avoidable errors. Government authorities determine processing times and decisions."
+    },
+    {
+      "number": 4,
+      "title": "Clear Responsibilities",
+      "description": "Agree who provides documents, who submits each application and what information your HR team receives. The employer and employee retain their legal responsibilities."
+    },
+    {
+      "number": 5,
+      "title": "Single Cases or Ongoing Support",
+      "description": "Whether you hire one employee or regularly employ foreign nationals, we can discuss a cooperation model suited to your needs."
+    },
+    {
+      "number": 6,
+      "title": "Tailored Company Quotes",
+      "description": "We agree on the scope and fee before work begins. Government charges, translations and additional services are identified separately."
+    }
+  ]
+},
   services: {
-    title: 'Our Corporate Services',
-    subtitle: 'Complete Immigration Management',
-    items: [
-      {
-        title: 'Work Permits & Visas',
-        description: 'All types of work permits including Type A, B, C, D, and EU Blue Card applications.',
-        features: [
-          'Market test exemptions',
-          'Seasonal work permits',
-          'Intra-corporate transfers',
-          'Fast-track applications',
-        ],
-      },
-      {
-        title: 'Residence Cards',
-        description: 'Temporary and permanent residence cards for your employees and their families.',
-        features: [
-          'Temporary residence permits',
-          'Permanent residence cards',
-          'Long-term EU resident status',
-          'Family reunification support',
-        ],
-      },
-      {
-        title: 'Recruitment Support',
-        description: 'Partner with us to find and legally onboard foreign talent.',
-        features: [
-          'Labor market analysis',
-          'International recruitment assistance',
-          'Pre-employment compliance checks',
-          'Onboarding documentation',
-        ],
-      },
-      {
-        title: 'Compliance & Audit',
-        description: 'Regular compliance reviews and audit preparation for your foreign workforce.',
-        features: [
-          'Immigration compliance audits',
-          'Document management systems',
-          'Reporting and analytics',
-          'Risk assessment & mitigation',
-        ],
-      },
-      {
-        title: 'Employee Relocation',
-        description: 'Comprehensive relocation services for international hires.',
-        features: [
-          'Housing assistance',
-          'Bank account setup',
-          'PESEL & tax number registration',
-          'Integration support',
-        ],
-      },
-      {
-        title: 'Legal Consulting',
-        description: 'Expert advice on Polish labor law and immigration policy.',
-        features: [
-          'Policy development',
-          'Contract review',
-          'Government liaison',
-          'Regulatory updates',
-        ],
-      },
-    ],
-  },
-
+  "title": "Immigration and Work Authorisation Services",
+  "subtitle": "What we can help employers and their foreign employees with",
+  "items": [
+    {
+      "title": "Work Permit Assistance",
+      "description": "We help assess the relevant work authorisation route and prepare documents for employer-side applications in Poland.",
+      "features": [
+        "Work permits for employment by a Polish entity",
+        "Declarations or exemptions where applicable",
+        "Document preparation and employer-side guidance",
+        "Support with questions from authorities"
+      ]
+    },
+    {
+      "title": "Employment-Related Visa Support",
+      "description": "For overseas hires, we assist with the employment-related paperwork and appropriate visa procedure. The Polish consulate makes the visa decision.",
+      "features": [
+        "Visa route assessment",
+        "Employer and candidate document checklist",
+        "Application preparation support",
+        "Coordination before the planned start date"
+      ]
+    },
+    {
+      "title": "Employee Residence Cards (TRC)",
+      "description": "Support for foreign employees applying for or renewing temporary residence and work permits, including MOS-related preparation.",
+      "features": [
+        "Temporary residence and work permits",
+        "Employer Annex 1 and supporting evidence",
+        "Pending applications and document requests",
+        "EU Blue Card and other routes where appropriate"
+      ]
+    },
+    {
+      "title": "Onboarding and Document Checks",
+      "description": "We support legal and administrative onboarding once your company has identified a candidate or employee. Our role is immigration support, not finding jobs or workers.",
+      "features": [
+        "Review of residence and work documents",
+        "Assessment of proposed employment conditions",
+        "Checklist of next steps before work starts",
+        "Guidance on changes requiring further review"
+      ]
+    },
+    {
+      "title": "Ongoing Immigration Support",
+      "description": "Discuss support for your existing foreign workforce and recurring employer needs, including renewals and document queries.",
+      "features": [
+        "Review of upcoming permit expiries",
+        "Renewal and pending-case assistance",
+        "Updates on agreed active cases",
+        "Individual or recurring cooperation models"
+      ]
+    },
+    {
+      "title": "Employee and Family Assistance",
+      "description": "Where needed, our wider service catalogue can support employees and their families settling in Poland.",
+      "features": [
+        "Family reunification and residence guidance",
+        "PESEL and document assistance",
+        "Sworn translations and accommodation documentation",
+        "Individual immigration consultations"
+      ]
+    }
+  ]
+},
   process: {
-    title: 'How We Work With You',
-    subtitle: 'Simple, Streamlined Process',
-    steps: [
-      {
-        number: 1,
-        title: 'Initial Consultation',
-        description: 'We learn about your business, current workforce, and hiring plans. Free assessment of your immigration needs.',
-      },
-      {
-        number: 2,
-        title: 'Custom Plan',
-        description: 'Receive a tailored proposal with timelines, pricing, and recommended approach for your specific situation.',
-      },
-      {
-        number: 3,
-        title: 'Onboarding',
-        description: 'We set up your account, assign your dedicated manager, and integrate with your HR systems.',
-      },
-      {
-        number: 4,
-        title: 'Ongoing Management',
-        description: 'We handle all applications, renewals, and compliance requirements. You receive regular updates and reports.',
-      },
-    ],
-  },
-
+  "title": "How Employer Cooperation Works",
+  "subtitle": "A practical workflow for HR and business owners",
+  "steps": [
+    {
+      "number": 1,
+      "title": "Tell Us About Your Workforce",
+      "description": "Share the company’s location, number of employees needing support and hiring or renewal needs. We do not need passports or personal documents in the first enquiry."
+    },
+    {
+      "number": 2,
+      "title": "Agree the Scope and Quote",
+      "description": "We assess the relevant immigration pathways and propose the work, pricing and division of responsibilities. Government timelines cannot be guaranteed."
+    },
+    {
+      "number": 3,
+      "title": "Prepare and Coordinate Documents",
+      "description": "Your company provides accurate employment details and employer documents; employees provide their required personal documents and complete signatures or appointments. We assist with the agreed preparation and coordination."
+    },
+    {
+      "number": 4,
+      "title": "Follow Up on Agreed Cases",
+      "description": "We communicate about progress, document requests and possible next steps. Additional renewals or ongoing support can be agreed separately."
+    }
+  ]
+},
   testimonials: [
     {
       quote: 'FOREIGNERS.pl transformed our hiring process. We went from avoiding international candidates to actively recruiting them. The team handles everything seamlessly.',
@@ -164,45 +161,45 @@
     },
   ],
 
-  cta: {
-    title: 'Ready to Expand Your Team Globally?',
-    subtitle: 'Let us handle the paperwork while you focus on building your business',
-    primaryButton: 'Schedule Consultation',
-    secondaryButton: 'Download Company Guide',
-  },
 
+  cta: {
+  "title": "Need Immigration Support for Your Employees?",
+  "subtitle": "Tell us about your company and workforce. We will discuss the right scope of assistance and prepare a tailored quote.",
+  "primaryButton": "Request a Company Quote",
+  "secondaryButton": "Explore Our Employer Services"
+},
   faq: [
-    {
-      question: 'What types of work permits can you help us obtain?',
-      answer: 'We handle all types of work permits in Poland including Type A (standard work permit), Type B (management positions), Type C (delegation), Type D (seasonal work), EU Blue Card (highly skilled), and exemptions from work permits. Our team determines the best option based on your employee\'s role, nationality, and qualifications.',
-    },
-    {
-      question: 'How long does the work permit process take?',
-      answer: 'Processing times vary by permit type and nationality. Standard work permits typically take 1-3 months. EU Blue Cards can be processed in 30-60 days. We expedite applications where possible and keep you informed throughout the process.\n\nWith our expertise and preparation, we often achieve faster-than-average processing times.',
-    },
-    {
-      question: 'What are your fees for corporate services?',
-      answer: 'We offer transparent pricing based on service type and volume. Individual work permit applications start from competitive rates, with significant discounts for companies processing multiple employees. Contact us for a custom quote based on your needs.\n\nAll fees are discussed upfront with no hidden costs.',
-    },
-    {
-      question: 'Can you help us recruit foreign workers?',
-      answer: 'Yes! We partner with recruitment agencies and can guide you through the entire process - from finding candidates to legal onboarding. We advise on labor market requirements, help with job posting compliance, and ensure candidates meet immigration criteria before you invest in hiring.',
-    },
-    {
-      question: 'What happens if an application is rejected?',
-      answer: 'Rejections are rare with proper preparation (our success rate is 98%). If a rejection occurs, we immediately analyze the reasons, advise on next steps, and handle appeals at no additional cost for the appeal service. We stand behind our work.',
-    },
-    {
-      question: 'Do you provide ongoing compliance support?',
-      answer: 'Absolutely. We offer compliance packages including regular audits, document management, renewal reminders, and regulatory updates. Your dedicated account manager monitors all deadlines and ensures your company stays compliant with changing immigration laws.',
-    },
-    {
-      question: 'Can you handle family members of our employees?',
-      answer: 'Yes, we provide comprehensive family reunification services including residence permits for spouses and children, school enrollment assistance, and complete relocation support. We handle the entire family\'s legal needs.',
-    },
-    {
-      question: 'What information do you need from us to start?',
-      answer: 'Initially, just basic company information and details about the role and candidate. We\'ll guide you through exactly what documents are needed. Our process is designed to minimize the burden on your HR team - we handle the heavy lifting.',
-    },
-  ],
+  {
+    "question": "Which work permits do employers need for foreign employees in Poland?",
+    "answer": "The answer depends on the employee’s nationality, residence status, role and proposed employment. A work permit, a registered declaration or an exemption may apply. The employer generally applies for the relevant work authorisation where required. The employee also needs a lawful basis for staying in Poland that permits work."
+  },
+  {
+    "question": "What is the difference between a work permit, a visa and a TRC?",
+    "answer": "A work permit authorises specified employment, while a visa or residence permit concerns lawful stay. A temporary residence and work permit (often called a TRC) can cover both, subject to its conditions. Which route is appropriate must be assessed for each employee."
+  },
+  {
+    "question": "Can you help employees apply through the MOS system?",
+    "answer": "Yes, we can assist with preparation of residence applications and employer documents. Since 27 April 2026, most new temporary, permanent and EU long-term residence applications use MOS; exceptions remain. The applicant generally signs and submits their own online application and must attend required appointments."
+  },
+  {
+    "question": "Can you help if our employee is already working in Poland?",
+    "answer": "Yes, we can review the current immigration situation, help identify possible next steps and assist with pending applications or renewals. A change of employer, role or work conditions may require further authorisation; we recommend checking before making changes."
+  },
+  {
+    "question": "Do you recruit or find employees for our company?",
+    "answer": "Our immigration support begins once your company has identified a candidate or employee. We assist with legal and administrative paperwork for hiring and retaining foreign nationals rather than supplying candidates or placing people into jobs."
+  },
+  {
+    "question": "Can we arrange ongoing immigration support for multiple employees?",
+    "answer": "We can discuss recurring cooperation as well as individual cases. The agreed scope, number of employees, communication and pricing depend on the needs of your HR team."
+  },
+  {
+    "question": "How long will applications take and what will the service cost?",
+    "answer": "Government processing times vary by procedure, circumstances and office. We do not promise an approval or a particular decision date. Service fees are quoted based on the agreed work; government fees and other eligible costs are separate."
+  },
+  {
+    "question": "What information should we include in the first enquiry?",
+    "answer": "Tell us your company name, location, approximate number of employees and type of support needed. Avoid sending passports, personal identification documents or detailed employee records in the first message. We can agree on an appropriate document-sharing process if needed."
+  }
+],
 } as const;

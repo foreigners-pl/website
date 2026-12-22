@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { Resend } from 'resend';
 import { readFileSync } from 'fs';
 import { join } from 'path';
+import { employeeCountOptions, companyAssistanceOptions } from '@/lib/content/company-enquiry';
 
 let RESEND_API_KEY_CACHED: string | undefined;
 
@@ -22,6 +23,40 @@ function getResendApiKey(): string | undefined {
   return RESEND_API_KEY_CACHED;
 }
 
+
+// Company-specific validation, escaping and delivery confirmation.
+// The existing individual enquiry contract stays unchanged.
+const escapedEntities: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+const escapeHtml = (s: string) => s.replace(/[&<>"']/g, ch => escapedEntities[ch] ?? ch);
+function field(value: unknown, max: number) {
+  return typeof value === 'string' && value.length <= max ? value.trim() : '';
+}
+async function sendCompanyEnquiry(resend: Resend, input: unknown) {
+  if (!input || typeof input !== 'object' || Array.isArray(input)) {
+    return NextResponse.json({ error: 'Invalid company enquiry' }, { status: 400 });
+  }
+  const f = input as Record<string, unknown>;
+  const name = field(f.name, 100), company = field(f.company, 160), location = field(f.location, 100);
+  const count = field(f.employeeCount, 30), assistance = field(f.assistance, 100);
+  const email = field(f.email, 254), comments = field(f.comments, 1000);
+  const validCount = (employeeCountOptions as readonly string[]).includes(count);
+  const validAssistance = (companyAssistanceOptions as readonly string[]).includes(assistance);
+  if (!name || !company || !location || !validCount || !validAssistance || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return NextResponse.json({ error: 'Invalid or missing company enquiry details' }, { status: 400 });
+  }
+  const details = [['Contact name', name], ['Company', company], ['Company location', location], ['Employees needing help', count], ['Type of assistance', assistance], ['Work email', email], ['Additional details', comments || 'Not provided']];
+  const html = '<h2>New company immigration enquiry</h2>' + details.map(([label,value]) => '<p><strong>' + escapeHtml(label) + ':</strong> ' + escapeHtml(value).replace(/\n/g,'<br />') + '</p>').join('');
+  const result = await resend.emails.send({
+    from: 'Website Questionnaire <noreply@foreigners.pl>',
+    to: 'connect@foreigners.pl',
+    replyTo: email,
+    subject: 'Company enquiry: ' + company.replace(/[\r\n]+/g,' ') + ' — ' + assistance,
+    html,
+  });
+  if (result.error || !result.data?.id) return NextResponse.json({ error: 'Email provider did not accept the enquiry' }, { status: 502 });
+  return NextResponse.json({ success: true, id: result.data.id });
+}
+
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
@@ -33,6 +68,7 @@ export async function POST(request: NextRequest) {
     }
 
     const resend = new Resend(resendKey);
+    if (body.companyEnquiry !== undefined) return await sendCompanyEnquiry(resend, body.companyEnquiry);
 
     const serviceLine = subservice && subservice !== 'Other'
       ? `${service} — ${subservice}`
