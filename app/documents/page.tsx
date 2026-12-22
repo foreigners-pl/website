@@ -4,6 +4,7 @@ import Footer from '@/components/layout/Footer';
 import { DocumentsHeroSection, DocumentsContentSection } from '@/sections/documents';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/documents' },
   title: 'Documents | FOREIGNERS.pl',
   description: 'Essential documents and forms for immigration services in Poland.',
 };

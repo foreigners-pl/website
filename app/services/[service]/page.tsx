@@ -32,7 +32,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ service: string }> }) {
   const { service } = await params;
   
-  if (!(service in serviceContent)) {
+  if (!service in serviceContent) {
     return {
       title: 'Service Not Found',
     };
@@ -43,6 +43,7 @@ export async function generateMetadata({ params }: { params: Promise<{ service: 
   return {
     title: `${content.hero.title} Services | Foreigners in Poland`,
     description: content.hero.subtitle,
+    alternates: { canonical: `/services/${service}` },
   };
 }
 
@@ -50,7 +51,7 @@ export default async function ServicePage({ params }: { params: Promise<{ servic
   const { service } = await params;
 
   // Check if service exists
-  if (!(service in serviceContent)) {
+  if (!service in serviceContent) {
     notFound();
   }
 

@@ -93,6 +93,7 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
   return {
     title: post.meta_title || `${post.title} | FOREIGNERS.pl Blog`,
     description: post.meta_description || post.excerpt || undefined,
+    alternates: { canonical: `/blog/${encodeURIComponent(post.slug)}` },
     keywords: post.focus_keyword ? [post.focus_keyword] : undefined,
     openGraph: {
       title: post.meta_title || post.title,

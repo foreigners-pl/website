@@ -8,6 +8,7 @@ import { faqContent } from '@/lib/content/faq';
 import { theme } from '@/lib/theme';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/faq' },
   title: 'FAQ | FOREIGNERS.pl',
   description: 'Frequently asked questions about our immigration, driving, business, language, and student services in Poland.',
 };

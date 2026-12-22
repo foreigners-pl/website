@@ -10,6 +10,7 @@ import { Analytics } from "@vercel/analytics/next";
 
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://foreigners.pl'),
   title: "FOREIGNERS.pl - Your Trusted Partner in Poland",
   description: "Professional immigration and legal services for foreigners in Poland. Work permits, residence cards, business setup, and more.",
   icons: [

@@ -46,7 +46,10 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
   const { category } = await params;
   const categoryData = await getCategory(category);
   if (!categoryData) return { title: 'Category Not Found' };
-  return { title: `${categoryData.name} | FOREIGNERS.pl Blog` };
+  return {
+    title: `${categoryData.name} | FOREIGNERS.pl Blog`,
+    alternates: { canonical: `/blog/category/${encodeURIComponent(categoryData.slug)}` },
+  };
 }
 
 export default async function CategoryPage({ params }: CategoryPageProps) {

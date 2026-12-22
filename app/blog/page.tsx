@@ -10,6 +10,7 @@ import { getSupabaseAdmin } from '@/lib/supabase';
 import { BlogPost } from '@/lib/blog';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/blog' },
   title: 'Blog | FOREIGNERS.pl',
   description: 'Articles, guides, and news about immigration, business, and living in Poland for foreigners.',
 };
