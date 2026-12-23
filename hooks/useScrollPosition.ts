@@ -3,28 +3,23 @@
 import { useState, useEffect } from 'react';
 
 /**
- * Hook to track scroll position
- * Useful for sticky headers, scroll animations, etc.
+ * Track whether the page has scrolled, without re-rendering on every frame.
  */
 export function useScrollPosition() {
-  const [scrollY, setScrollY] = useState(0);
-  const [scrollDirection, setScrollDirection] = useState<'up' | 'down'>('up');
+  const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
-    let lastScrollY = window.scrollY;
     let frame = 0;
-
+    const update = () => {
+      frame = 0;
+      const next = window.scrollY > 0;
+      setIsScrolled((current) => (current === next ? current : next));
+    };
     const handleScroll = () => {
       if (frame) return;
-      frame = window.requestAnimationFrame(() => {
-        frame = 0;
-        const currentScrollY = window.scrollY;
-        setScrollY(currentScrollY);
-        setScrollDirection(currentScrollY > lastScrollY ? 'down' : 'up');
-        lastScrollY = currentScrollY;
-      });
+      frame = window.requestAnimationFrame(update);
     };
-
+    update();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => {
       window.removeEventListener('scroll', handleScroll);
@@ -32,5 +27,5 @@ export function useScrollPosition() {
     };
   }, []);
 
-  return { scrollY, scrollDirection, isScrolled: scrollY > 0 };
+  return { scrollY: 0, scrollDirection: 'up' as const, isScrolled };
 }

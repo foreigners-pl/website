@@ -207,7 +207,22 @@ h3 {
 
 /* Keep scroll reveals static before hydration for reduced-motion users. */
 @media (prefers-reduced-motion: reduce) {
-  .fpl-scroll-reveal { opacity: 1 !important; transform: none !important; }
+  .fpl-scroll-reveal,
+  .fpl-reveal-pending,
+  .fpl-reveal-in { opacity: 1 !important; transform: none !important; transition: none !important; }
+}
+
+.fpl-reveal-pending {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+}
+.fpl-reveal-in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .glass-blob.animate-float { animation: none !important; }
 }
 
 /* Fully visible from first paint; only the text's paint position moves. */

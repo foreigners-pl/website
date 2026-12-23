@@ -1,13 +1,11 @@
-import dynamic from 'next/dynamic';
 import HeroSection from '@/sections/home/HeroSection';
 import ServicesSection from '@/sections/home/ServicesSection';
 import MidCtaSection from '@/sections/home/MidCtaSection';
-
-const OfficesSection = dynamic(() => import('@/sections/home/OfficesSection'));
-const GoogleReviewsSection = dynamic(() => import('@/sections/home/GoogleReviewsSection'));
-const InstagramSection = dynamic(() => import('@/sections/home/InstagramSection'));
-const PartnersSection = dynamic(() => import('@/sections/home/PartnersSection'));
-const TeamSection = dynamic(() => import('@/sections/home/TeamSection'));
+import OfficesSection from '@/sections/home/OfficesSection';
+import GoogleReviewsSection from '@/sections/home/GoogleReviewsSection';
+import InstagramSection from '@/sections/home/InstagramSection';
+import PartnersSection from '@/sections/home/PartnersSection';
+import TeamSection from '@/sections/home/TeamSection';
 import Section from '@/components/layout/Section';
 import Container from '@/components/layout/Container';
 import { HomeReveal } from '@/components/ui/animated/HomeReveal';

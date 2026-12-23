@@ -35,10 +35,15 @@ export default function CountUp({
     let start: number | undefined;
     let finished = false;
 
+    const rect = element.getBoundingClientRect();
+    const alreadyVisible = rect.top < window.innerHeight && rect.bottom > 0;
+    if (alreadyVisible) return;
+
+    setCount(0);
+
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting || finished) return;
       observer.disconnect();
-      setCount(0);
 
       const tick = (now: number) => {
         if (finished) return;

@@ -38,7 +38,7 @@ export function FadeIn({
       transition={{
         duration: reducedMotion ? 0 : Math.max(0.15, Math.min(duration, 0.25)),
         delay: reducedMotion ? 0 : Math.min(delay, 0.035),
-        ease: [0.4, 0, 0.2, 1],
+        ease: [0.22, 1, 0.36, 1],
       }}
       className={`fpl-scroll-reveal ${className}`}
     >

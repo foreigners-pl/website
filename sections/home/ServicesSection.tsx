@@ -51,9 +51,8 @@ export default function ServicesSection() {
       <FloatingBlob color="#DC2626" size={130} bottom="10%" left="5%" delay={3} duration={30} />
 
       <Container>
-        <AnimatedTagline />
-        
         <HomeReveal>
+          <AnimatedTagline />
           <SectionHeading
             description={servicesContent.sectionDescription}
           />
