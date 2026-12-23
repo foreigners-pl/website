@@ -117,7 +117,7 @@ export default function GoogleReviewsSection() {
             <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
               <div>
                 <h3 className="font-display text-2xl md:text-3xl font-semibold text-gray-900 mb-6">
-                  Verified by <span className="text-primary italic">Google.</span>
+                  Our <span className="text-primary italic">Google reviews</span>
                 </h3>
 
                 <div className="flex items-center gap-4">
