@@ -1,7 +1,7 @@
 ﻿// Services Section Content
 
 export const servicesContent = {
-  sectionDescription: 'Solution in every aspect of your life as a foreigner in Poland. From A to Z.',
+  sectionDescription: 'Help with every part of life in Poland, from A to Z.',
   items: [
     {
       title: 'Immigration',
