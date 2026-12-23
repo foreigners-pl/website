@@ -4,7 +4,8 @@ import { TAG, toFeedPosts, type FeedPost } from './core';
 export async function getInstagramPosts(): Promise<FeedPost[]> {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  if (!url || !key || (process.env.VERCEL_ENV && process.env.VERCEL_ENV !== 'production')) return [];
+  // Explicit, branch-scoped preview opt-in for public read-only feed visualization.
+  if (!url || !key || (process.env.VERCEL_ENV && process.env.VERCEL_ENV !== 'production' && process.env.INSTAGRAM_PREVIEW_PUBLIC_FEED !== 'true')) return [];
   try {
     const origin = new URL(url).origin;
     const endpoint = new URL('/rest/v1/instagram_posts',origin);
