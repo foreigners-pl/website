@@ -408,7 +408,7 @@ export default function HeroQuestionnaire({ headingLevel = 3, enquiryNavigation 
   if (state.processStatusLabel) crumbs.push({ label: state.processStatusLabel, step: 4 });
   if (state.timelineLabel) crumbs.push({ label: state.timelineLabel, step: 5 });
 
-  const cardClass = "fpl-enquiry bg-white rounded-[14px] shadow-[0_10px_30px_rgba(15,23,42,0.08)] border border-[#E2E8F0] overflow-hidden flex flex-col sm:max-h-[680px]";
+  const cardClass = "fpl-enquiry bg-white rounded-[14px] shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] border border-[#E2E8F0] overflow-hidden flex flex-col sm:max-h-[680px]";
   const enquirySummary = (
     <div className="mt-4 rounded-[12px] border border-[#E2E8F0] bg-slate-50 p-3 text-left space-y-1">
       <p className="mb-2 text-xs font-semibold text-navy">Your enquiry summary</p>

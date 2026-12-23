@@ -115,10 +115,8 @@ export default function HeroSection() {
           </div>
 
           <div id="consultation" className="scroll-mt-24">
-            <div id="individual-enquiry" tabIndex={-1} className="relative mx-auto w-full max-w-[548px] rounded-[18px] bg-[#eef1f4] p-2 focus-visible:outline-2 focus-visible:outline-navy sm:p-4 lg:p-5">
-              <div className="relative mx-auto w-full max-w-md">
-                <HeroQuestionnaire enquiryNavigation={<EnquiryNavigation />} />
-              </div>
+            <div id="individual-enquiry" tabIndex={-1} className="relative mx-auto w-full max-w-md focus-visible:outline-2 focus-visible:outline-navy">
+              <HeroQuestionnaire enquiryNavigation={<EnquiryNavigation />} />
             </div>
           </div>
         </div>
