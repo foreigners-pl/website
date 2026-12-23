@@ -53,6 +53,8 @@ export function calculateReadingTime(content: string): number {
 export function formatDate(dateString: string): string {
   const date = new Date(dateString);
   return date.toLocaleDateString('en-US', {
+    // Preserve the published UTC calendar day on both server and browser.
+    timeZone: 'UTC',
     year: 'numeric',
     month: 'long',
     day: 'numeric'

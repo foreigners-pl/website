@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import "./fonts.css";
-import "./globals.css";
+import "../fonts.css";
+import "../globals.css";
 import "flag-icons/css/flag-icons.min.css";
 // import CustomCursor from "@/components/ui/CustomCursor";
 import CookieConsent from "@/components/CookieConsent";

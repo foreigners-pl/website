@@ -1,4 +1,5 @@
-﻿import { Metadata } from 'next';
+import { pageSocialMetadata } from '@/lib/page-social-metadata';
+import { Metadata } from 'next';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import Container from '@/components/layout/Container';
@@ -11,6 +12,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/faq' },
   title: 'FAQ | FOREIGNERS.pl',
   description: 'Frequently asked questions about our immigration, driving, business, language, and student services in Poland.',
+  ...pageSocialMetadata('/faq', 'FAQ | FOREIGNERS.pl', 'Frequently asked questions about our immigration, driving, business, language, and student services in Poland.'),
 };
 
 export default function FAQPage() {

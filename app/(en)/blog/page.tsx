@@ -1,3 +1,4 @@
+import { pageSocialMetadata } from '@/lib/page-social-metadata';
 import { Metadata } from 'next';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
@@ -17,6 +18,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/blog' },
   title: 'Blog | FOREIGNERS.pl',
   description: 'Articles, guides, and news about immigration, business, and living in Poland for foreigners.',
+  ...pageSocialMetadata('/blog', 'Blog | FOREIGNERS.pl', 'Articles, guides, and news about immigration, business, and living in Poland for foreigners.'),
 };
 
 async function getBlogPosts(): Promise<BlogPost[]> {

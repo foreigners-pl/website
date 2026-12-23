@@ -1,3 +1,4 @@
+import { pageSocialMetadata } from '@/lib/page-social-metadata';
 import { notFound } from 'next/navigation';
 import { SITE, organizationReference, jsonLd, breadcrumbs } from '@/lib/structured-data';
 import Navbar from '@/components/layout/Navbar';
@@ -45,6 +46,7 @@ export async function generateMetadata({ params }: { params: Promise<{ service: 
     title: `${content.hero.title} Services | Foreigners in Poland`,
     description: content.hero.subtitle,
     alternates: { canonical: `/services/${service}` },
+    ...pageSocialMetadata(`/services/${service}`, `${content.hero.title} Services | Foreigners in Poland`, content.hero.subtitle),
   };
 }
 

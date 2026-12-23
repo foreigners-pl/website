@@ -1,0 +1,24 @@
+import '../fonts.css';
+import '../globals.css';
+import 'flag-icons/css/flag-icons.min.css';
+import CookieConsent from '@/components/CookieConsent';
+import SessionTracker from '@/components/SessionTracker';
+import WebsiteAnalytics from '@/components/WebsiteAnalytics';
+
+export const metadata = {
+  metadataBase: new URL('https://foreigners.pl'),
+  icons: [{ rel: 'icon', url: '/branding/icon.png', type: 'image/png' }, { rel: 'shortcut icon', url: '/branding/icon.png' }],
+};
+
+export default function PolishLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="pl" className="scroll-smooth">
+      <body className="font-sans antialiased bg-[#f7f7f7]">
+        <SessionTracker />
+        {children}
+        <CookieConsent />
+        <WebsiteAnalytics />
+      </body>
+    </html>
+  );
+}

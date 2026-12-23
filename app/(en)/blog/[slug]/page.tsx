@@ -92,7 +92,7 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
     };
   }
 
-  const image = post.featured_image || employerEditorialCover(post.slug);
+  const image = post.featured_image || employerEditorialCover(post.slug) || '/branding/logo.png';
 
   return {
     title: post.meta_title || `${post.title} | FOREIGNERS.pl Blog`,
@@ -102,7 +102,8 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
     openGraph: {
       title: post.meta_title || post.title,
       description: post.meta_description || post.excerpt || undefined,
-      images: image ? [image] : undefined,
+      url: SITE + '/blog/' + encodeURIComponent(post.slug),
+      images: [image],
       type: 'article',
       publishedTime: post.published_at || undefined,
     },
@@ -175,7 +176,9 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                   <a href={`/blog/${encodeURIComponent(newerGuide.slug)}`} className="font-semibold text-primary hover:underline">Read the 2027 guide: {newerGuide.title} →</a>
                 </div>
               )}
-              <BlogPostContent post={post} />
+              <BlogPostContent post={slug === 'poland-trc-processing-time' && typeof post.content === 'string'
+                ? { ...post, content: post.content.replaceAll('https://eli.sejm.gov.pl/eli/DU/2025/1794/ogl', 'https://eli.gov.pl/eli/DU/2025/1794') }
+                : post} />
               {(slug === 'poland-trc-processing-time' || slug === 'poland-work-permit-guide-foreign-employees-2025' || slug === 'poland-family-reunification-requirements-bring-your-family-to-poland') && (
                 <div className="my-8 rounded-2xl border border-gray-200 bg-white p-6">
                   <h2 className="font-display text-2xl text-navy">Need help with your TRC application?</h2>
