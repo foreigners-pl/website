@@ -1,11 +1,11 @@
 'use client';
-import { trackWhatsAppHandoff } from '@/lib/track-traffic';
 
 import { useState, useCallback, useRef, useLayoutEffect } from 'react';
 import { SUB_SERVICES } from '@/lib/data/serviceOptions';
 import { MobileEnquiryDialog } from './MobileEnquiryDialog';
 import { EnquiryTouchFeedback } from './EnquiryTouchFeedback';
 import { EnquiryProgress } from './EnquiryProgress';
+import { EnquiryPreparation, EnquiryQuestionLoader, useEnquiryPreparation, useEnquiryQuestionTransition } from './EnquiryPreparation';
 
 // Types from HeroQuestionnaire
 interface Option {
@@ -226,36 +226,46 @@ export default function ServiceSubserviceForm({ service, title }: ServiceSubserv
   const [emailError, setEmailError] = useState('');
   const [comments, setComments] = useState('');
   const [submitted, setSubmitted] = useState(false);
-  const [whatsAppUrl, setWhatsAppUrl] = useState<string | null>(null);
+  const preparation = useEnquiryPreparation();
+  const { line, advance, cancel } = useEnquiryQuestionTransition();
   const [emailOpened, setEmailOpened] = useState(false);
   const emailPending = useRef(false);
   const [emailDeliveryError, setEmailDeliveryError] = useState('');
 
   const goTo = useCallback((step: 1 | 2 | 3 | 4 | 5) => {
+    cancel();
     setState((s) => ({ ...s, step }));
-  }, []);
+  }, [cancel]);
 
   const selectSubservice = useCallback((option: Option) => {
+    advance([service === 'immigration' ? 'Noting your immigration choice…' : service === 'driving' ? 'Noting your driving choice…' : service === 'language' ? 'Noting your language choice…' : service === 'business' ? 'Noting your business choice…' : 'Noting your study choice…', 'Tailoring your next question…'], () => {
     setState((s) => ({ ...s, subservice: option.id, subserviceLabel: option.label, step: 2 }));
     fireGA4('service_questionnaire_step', { step_number: 1, service: service, subservice: option.id });
-  }, [service]);
+    });
+  }, [service, advance]);
 
   const selectLocation = useCallback((option: Option) => {
+    advance(['Noting your location…', 'Preparing your next step…'], () => {
     setState((s) => ({ ...s, location: option.id, locationLabel: option.label, step: 3 }));
     fireGA4('service_questionnaire_step', { step_number: 2, service: service, subservice: state.subservice });
-  }, [service, state.subservice]);
+    });
+  }, [service, state.subservice, advance]);
 
   const selectProcessStatus = useCallback((option: Option) => {
+    advance(['Putting your answers together…', 'Noting your current situation…'], () => {
     setState((s) => ({ ...s, processStatus: option.id, processStatusLabel: option.label, step: 4 }));
     fireGA4('service_questionnaire_step', { step_number: 3, service: service, subservice: state.subservice });
-  }, [service, state.subservice]);
+    });
+  }, [service, state.subservice, advance]);
 
   const selectTimeline = useCallback((option: Option) => {
+    advance(['Almost there…', 'Building your summary…', 'Getting the contact details ready…'], () => {
     setState((s) => ({ ...s, timeline: option.id, timelineLabel: option.label, step: 5 }));
     fireGA4('service_questionnaire_step', { step_number: 4, service: service, subservice: state.subservice });
-  }, [service, state.subservice]);
+    });
+  }, [service, state.subservice, advance]);
 
-  const handleWhatsApp = useCallback((event: React.MouseEvent<HTMLButtonElement>) => {
+  const handleWhatsApp = useCallback(() => {
     if (emailPending.current) return;
     if (!name.trim()) {
       setNameError('Please enter your name.');
@@ -274,16 +284,12 @@ export default function ServiceSubserviceForm({ service, title }: ServiceSubserv
 
     const url = `https://wa.me/48736286264?text=${encodeURIComponent(message)}`;
 
-    fireGA4('service_questionnaire_submitted', {
-      service: state.service,
-      subservice: state.subservice,
-      timeline: state.timeline,
-    });
-
-    setWhatsAppUrl(url);
-    window.open(url, '_blank', 'noopener,noreferrer');
-    trackWhatsAppHandoff(event.nativeEvent.isTrusted);
-  }, [name, comments, state]);
+    preparation.begin(url);
+  }, [name, comments, state, preparation]);
+  const continueWhatsApp = () => {
+    fireGA4('service_questionnaire_submitted', { service: state.service, subservice: state.subservice, timeline: state.timeline });
+    // The global consent-aware link listener records the actual handoff once.
+  };
 
   const handleEmail = useCallback(async () => {
     if (emailPending.current) return;
@@ -335,8 +341,10 @@ export default function ServiceSubserviceForm({ service, title }: ServiceSubserv
   const { step } = state;
   const desktopRoot = useRef<HTMLDivElement>(null);
   const previousStep = useRef(step);
+  const previousStage = useRef(preparation.stage);
   useLayoutEffect(() => {
-    const changed = step !== previousStep.current;
+    const changed = step !== previousStep.current || preparation.stage !== previousStage.current;
+    previousStage.current = preparation.stage;
     previousStep.current = step;
     if (!changed || mobileOpen || !window.matchMedia('(min-width: 640px)').matches) return;
     const heading = desktopRoot.current?.querySelector<HTMLElement>('.fpl-enquiry-step h2, .fpl-enquiry-step h3');
@@ -345,16 +353,24 @@ export default function ServiceSubserviceForm({ service, title }: ServiceSubserv
       heading.focus({ preventScroll: true });
     }
     desktopRoot.current?.querySelector<HTMLElement>('.overflow-y-auto')?.scrollTo({ top: 0, behavior: 'instant' });
-  }, [step, mobileOpen]);
+  }, [step, mobileOpen, preparation.stage]);
 
   const compact = (
     <div ref={returnRoot} className="fpl-enquiry sm:hidden rounded-2xl border border-gray-100 bg-white p-4 shadow-xl">
       <h3 className="mb-2 text-base font-semibold text-navy">How can we help with {SERVICE_LABELS[service] || service}?</h3>
       <p className="mb-3 text-xs font-semibold text-primary">Free initial enquiry</p>
-      <button type="button" onClick={openMobile} className="min-h-12 w-full rounded-xl bg-navy px-4 py-3 text-sm font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">{step > 1 || submitted || whatsAppUrl ? 'Continue your enquiry' : 'Choose a service'}</button>
+      <button type="button" onClick={openMobile} className="min-h-12 w-full rounded-xl bg-navy px-4 py-3 text-sm font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">{step > 1 || submitted || preparation.stage !== 'idle' ? 'Continue your enquiry' : 'Choose a service'}</button>
     </div>
   );
-  const content = submitted || whatsAppUrl ? (
+  const cardClass = 'fpl-enquiry bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden flex flex-col ' + (mobileOpen ? 'min-h-[min(640px,80svh)]' : 'h-[640px]');
+  const scrollClass = mobileOpen ? 'p-6' : 'p-6 min-h-0 flex-1 overflow-y-auto';
+  const content = preparation.stage !== 'idle' ? (
+    <div className={cardClass}><div className="h-1 w-full bg-primary shrink-0" /><div className={scrollClass}>
+      <EnquiryPreparation preparation={preparation} lines={['Service selected: '+state.serviceLabel+' — '+state.subserviceLabel, 'Preparing your WhatsApp message', 'Ready to send to our team']} onContinue={continueWhatsApp}>
+        <p><strong>Name:</strong> {name.trim()}</p><p><strong>Service:</strong> {state.serviceLabel} — {state.subserviceLabel}</p><p><strong>Location:</strong> {state.locationLabel}</p><p><strong>Status:</strong> {state.processStatusLabel}</p><p><strong>Timeline:</strong> {state.timelineLabel}</p>{comments.trim() && <p className="whitespace-pre-wrap"><strong>Comments:</strong> {comments.trim()}</p>}
+      </EnquiryPreparation>
+    </div></div>
+  ) : submitted ? (
       <div className="fpl-enquiry bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden">
         <div className="h-1 w-full bg-primary" />
         <div className="p-8 text-center">
@@ -363,11 +379,9 @@ export default function ServiceSubserviceForm({ service, title }: ServiceSubserv
             <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
         </div>
-        <p className="text-base font-semibold text-gray-800 mb-1">{whatsAppUrl ? 'Complete your enquiry in WhatsApp' : 'Message sent successfully'}</p>
-        <p className="text-sm text-gray-500">{whatsAppUrl ? 'Your draft is ready. Press Send in WhatsApp to complete your enquiry.' : 'A specialist will reply in under an hour.'}</p>
-          {whatsAppUrl && (
-            <a href={whatsAppUrl} target="_blank" rel="noopener noreferrer" className="block mt-4 text-sm font-semibold text-primary underline">Open WhatsApp</a>
-          )}
+        <p className="text-base font-semibold text-gray-800 mb-1">Message sent successfully</p>
+        <p className="text-sm text-gray-500">Our team will reply to your enquiry.</p>
+
         <button
           onClick={() => { 
             setState({ 
@@ -383,7 +397,7 @@ export default function ServiceSubserviceForm({ service, title }: ServiceSubserv
               timeline: '', 
               timelineLabel: '' 
             }); 
-            setSubmitted(false); setWhatsAppUrl(null); 
+            setSubmitted(false); preparation.edit();
             setName(''); 
             setNameError('');
             setEmail(''); 
@@ -397,9 +411,9 @@ export default function ServiceSubserviceForm({ service, title }: ServiceSubserv
         </div>
       </div>
     ) : (
-    <div className="fpl-enquiry bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden">
-      <div className="h-1 w-full bg-primary" />
-      <div className="p-6">
+    <div className={cardClass}>
+      <div className="h-1 w-full bg-primary shrink-0" />
+      <div className={scrollClass}>
       <EnquiryProgress
         current={step}
         total={5}
@@ -407,6 +421,7 @@ export default function ServiceSubserviceForm({ service, title }: ServiceSubserv
         selected={step === 2 ? state.subserviceLabel : step === 3 ? state.locationLabel : step === 4 ? state.processStatusLabel : step === 5 ? state.timelineLabel : undefined}
       />
       <div key={step} className="fpl-enquiry-step">
+      {line !== null ? <EnquiryQuestionLoader line={line} /> : <>
 
       {/* Step 1 - Subservice Selection */}
       {step === 1 && (
@@ -553,7 +568,7 @@ export default function ServiceSubserviceForm({ service, title }: ServiceSubserv
             disabled={emailOpened}
             className="w-full py-3.5 rounded-xl bg-[#25d366] text-navy text-sm font-bold tracking-wide disabled:cursor-wait disabled:opacity-60 hover:-translate-y-px hover:shadow-[0_4px_20px_rgba(37,211,102,0.4)] transition-all duration-150"
           >
-            Message us on WhatsApp
+            Prepare WhatsApp message
           </button>
 
           <button
@@ -566,6 +581,7 @@ export default function ServiceSubserviceForm({ service, title }: ServiceSubserv
           </button>
         </div>
       )}
+      </>}
       </div>
       </div>
     </div>
@@ -574,7 +590,7 @@ export default function ServiceSubserviceForm({ service, title }: ServiceSubserv
     <EnquiryTouchFeedback>
       {compact}
       {mobileOpen ? (
-        <MobileEnquiryDialog onClose={closeMobile} step={step} returnRoot={returnRoot} origin={origin}>{content}</MobileEnquiryDialog>
+        <MobileEnquiryDialog onClose={closeMobile} step={preparation.stage === 'idle' ? step : preparation.stage === 'preparing' ? 6 : 7} returnRoot={returnRoot} origin={origin}>{content}</MobileEnquiryDialog>
       ) : (
         <div ref={desktopRoot} className="hidden sm:block">{content}</div>
       )}
