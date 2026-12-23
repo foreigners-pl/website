@@ -19,7 +19,7 @@ export default function FAQPage() {
   return (
     <>
       <Navbar />
-      <div className="bg-gray-50 min-h-screen">
+      <main className="bg-gray-50 min-h-screen">
         <Section className="py-16">
           <Container>
             <div className="text-center mb-12">
@@ -34,9 +34,9 @@ export default function FAQPage() {
             <FAQTabs categories={faqContent.categories as any} />
 
             <div className="max-w-4xl mx-auto mt-16 p-8 bg-white border border-gray-200 rounded-xl text-center">
-              <h3 className={`${theme.fontSize['2xl']} ${theme.fontWeight.bold} text-gray-900 mb-3`}>
+              <h2 className={`${theme.fontSize['2xl']} ${theme.fontWeight.bold} text-gray-900 mb-3`}>
                 Still have questions?
-              </h3>
+              </h2>
               <p className={`${theme.fontSize.base} text-gray-600 mb-6`}>
                 Can't find the answer you're looking for? Our team is here to help.
               </p>
@@ -49,7 +49,7 @@ export default function FAQPage() {
             </div>
           </Container>
         </Section>
-      </div>
+      </main>
       <Footer />
     </>
   );
