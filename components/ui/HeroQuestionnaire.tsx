@@ -285,7 +285,7 @@ export default function HeroQuestionnaire({ headingLevel = 3, enquiryNavigation,
   const confirmTimer = useRef<number | null>(null);
   const unlockTimer = useRef<number | null>(null);
   const stepLocked = useRef(false);
-  const [pendingChoice, setPendingChoice] = useState<string | null>(null);
+  const [pendingStepMessage, setPendingStepMessage] = useState<string | null>(null);
   const [name, setName] = useState('');
   const [nameError, setNameError] = useState('');
   const [email, setEmail] = useState('');
@@ -313,7 +313,7 @@ export default function HeroQuestionnaire({ headingLevel = 3, enquiryNavigation,
       confirmTimer.current = null;
       unlockTimer.current = null;
       stepLocked.current = false;
-      setPendingChoice(null);
+      setPendingStepMessage(null);
     }
     setDirection(nextDirection);
     setPendingId(null);
@@ -339,7 +339,7 @@ export default function HeroQuestionnaire({ headingLevel = 3, enquiryNavigation,
       confirmTimer.current = null;
       setDirection(1);
       action();
-      setPendingChoice(null);
+      setPendingStepMessage(null);
       setPendingId(null);
       if (skip) stepLocked.current = false;
       else unlockTimer.current = window.setTimeout(() => {
@@ -351,10 +351,10 @@ export default function HeroQuestionnaire({ headingLevel = 3, enquiryNavigation,
       finish();
     } else {
       setPendingId(option.id);
-      setPendingChoice(option.label);
-      confirmTimer.current = window.setTimeout(finish, 600);
+      setPendingStepMessage(state.step === 1 ? 'Tailoring your options…' : 'Preparing your next step…');
+      confirmTimer.current = window.setTimeout(finish, 1200);
     }
-  }, [pendingId, reducedMotion, reviewBeforeWhatsApp]);
+  }, [pendingId, reducedMotion, reviewBeforeWhatsApp, state.step]);
 
   const selectService = useCallback((option: Option) => {
     confirmThen(option, () => {
@@ -489,14 +489,14 @@ export default function HeroQuestionnaire({ headingLevel = 3, enquiryNavigation,
   }, [step, reviewBeforeWhatsApp]);
 
   useLayoutEffect(() => {
-    if (!pendingChoice || !reviewBeforeWhatsApp) return;
+    if (!pendingStepMessage || !reviewBeforeWhatsApp) return;
     desktopRoot.current?.querySelector<HTMLElement>('[data-enquiry-scroll]')?.scrollTo({ top: 0, behavior: 'instant' });
     const feedback = desktopRoot.current?.querySelector<HTMLElement>('[data-question-transition]');
     if (feedback && window.matchMedia('(max-width: 639px)').matches) {
       const top = feedback.getBoundingClientRect().top;
       if (top < 88 || top > window.innerHeight - 180) window.scrollTo({ top: Math.max(0, window.scrollY + top - 88), behavior: 'instant' });
     }
-  }, [pendingChoice, reviewBeforeWhatsApp]);
+  }, [pendingStepMessage, reviewBeforeWhatsApp]);
 
   useLayoutEffect(() => {
     if (previousReviewStage.current === reviewStage) return;
@@ -652,10 +652,10 @@ export default function HeroQuestionnaire({ headingLevel = 3, enquiryNavigation,
         transition={{ duration: reducedMotion ? 0 : 0.19, ease: [0.22, 1, 0.36, 1] }}
       >
 
-      {pendingChoice && reviewBeforeWhatsApp ? (
-        <div data-question-transition className="flex items-center justify-center gap-2.5 py-12 px-3 text-center text-sm font-semibold text-navy">
-          <span aria-hidden="true" className="fpl-enquiry-spinner size-5 shrink-0 rounded-full border-2 border-primary/20 border-t-primary" />
-          <span className="min-w-0 break-words">Selected: {pendingChoice}</span>
+      {pendingStepMessage && reviewBeforeWhatsApp ? (
+        <div data-question-transition className="flex min-h-[300px] flex-col items-center justify-center gap-4 px-3 text-center text-sm font-semibold text-navy">
+          <span aria-hidden="true" className="fpl-enquiry-spinner size-12 shrink-0 rounded-full border-[3px] border-primary/20 border-t-primary" />
+          <span className="min-w-0 break-words">{pendingStepMessage}</span>
         </div>
       ) : (<>
       {/* ── Step 1 ── */}
@@ -890,7 +890,7 @@ export default function HeroQuestionnaire({ headingLevel = 3, enquiryNavigation,
   return (
     <EnquiryTouchFeedback>
       <div ref={desktopRoot}>
-        <span className="sr-only" role="status" aria-live="polite" aria-atomic="true">{reviewStage === 'preparing' ? reviewLines[reviewProgress - 1] : reviewStage === 'summary' ? 'Your enquiry summary is ready. Continue on WhatsApp or edit answers.' : pendingChoice ? 'Selected: ' + pendingChoice : ''}</span>
+        <span className="sr-only" role="status" aria-live="polite" aria-atomic="true">{reviewStage === 'preparing' ? reviewLines[reviewProgress - 1] : reviewStage === 'summary' ? 'Your enquiry summary is ready. Continue on WhatsApp or edit answers.' : pendingStepMessage || ''}</span>
         {content}
       </div>
     </EnquiryTouchFeedback>
