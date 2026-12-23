@@ -85,6 +85,8 @@ export default function AdminDashboard({preview=false,previewCreate,summary,camp
  const [showCreate,setShowCreate]=useState(false);
  const [query,setQuery]=useState('');
  const [refreshing,setRefreshing]=useState(false);
+ const [signingOut,setSigningOut]=useState(false);
+ const [signOutError,setSignOutError]=useState('');
  const start=rangeStart(range,today);
  const since=traffic.since?new Date(traffic.since):null;
  const launchDay=since&&Number.isFinite(since.getTime())?warsawDay(since):null;
@@ -137,13 +139,22 @@ export default function AdminDashboard({preview=false,previewCreate,summary,camp
   }catch(e){setError(e instanceof Error?e.message:'Unable to save campaign')}finally{setBusy(false)}
  }
  async function copy(c:Campaign){try{await navigator.clipboard.writeText(campaignUrl(c));setCopied(c.id);setTimeout(()=>setCopied(''),1800)}catch{setError('Clipboard access unavailable. Select and copy the displayed link.')}}
- async function signOut(){await fetch('/api/admin/sign-out',{method:'POST'});window.location.assign('/workspace-8df75bdc2a/login')}
+ async function signOut(){
+  setSigningOut(true);setSignOutError('');
+  try{
+    const response=await fetch('/api/admin/sign-out',{method:'POST'});
+    const result=await response.json();
+    if(result.cleared){window.location.assign('/workspace-8df75bdc2a/login'+(result.ok?'':'?signout=local-only'));return}
+    setSignOutError('Could not sign out. Please try again.');
+  }catch{setSignOutError('Could not reach the sign-out service. Please try again.')}
+  finally{setSigningOut(false)}
+ }
  const rangeButtons=<div className="inline-flex max-w-full flex-wrap gap-1 rounded-2xl bg-slate-100 p-1" role="group" aria-label="Analytics date range">{ranges.map(r=><button type="button" key={r.key} aria-pressed={range===r.key} onClick={()=>chooseRange(r.key)} className={'rounded-xl px-3 py-2 text-xs font-bold focus-visible:outline-2 focus-visible:outline-[#1544d8] sm:px-4 sm:text-sm '+(range===r.key?'bg-[#1544d8] text-white shadow-sm':'text-slate-600 hover:bg-white')}>{r.label}</button>)}</div>;
  return <div className="min-h-screen bg-[#f4f6f9]">
   <header className="border-b border-slate-200 bg-white">
    <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6">
     <div className="flex min-w-0 items-center gap-3"><img src="/branding/logo.svg" alt="Foreigners.pl" className="h-10 max-w-[145px] object-contain"/><span className="hidden h-7 w-px bg-slate-200 sm:block"/><span className="hidden text-xs font-semibold text-slate-500 sm:block">Private workspace</span></div>
-    <div className="flex items-center gap-2"><span className={'rounded-full px-3 py-1.5 text-xs font-semibold '+(preview?'bg-amber-100 text-amber-800':'bg-emerald-50 text-emerald-800')}>{preview?'Sample data':'Private admin'}</span>{!preview&&<button type="button" onClick={signOut} className="rounded-lg px-3 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-100">Sign out</button>}</div>
+    <div className="flex items-center gap-2"><span className={'rounded-full px-3 py-1.5 text-xs font-semibold '+(preview?'bg-amber-100 text-amber-800':'bg-emerald-50 text-emerald-800')}>{preview?'Sample data':'Private admin'}</span>{!preview&&<button type="button" disabled={signingOut} onClick={signOut} className="rounded-lg px-3 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-100 disabled:opacity-50">{signingOut?'Signing out…':'Sign out'}</button>}</div>
    </div>
    <nav aria-label="Analytics navigation" className="mx-auto flex max-w-6xl flex-wrap gap-1 px-4 pb-3 sm:px-6">
     {nav.map(n=><button key={n.id} aria-current={tab===n.id?'page':undefined} type="button" onClick={()=>chooseTab(n.id)} className={'rounded-full px-4 py-2 text-xs font-bold sm:text-sm '+(tab===n.id?'bg-[#0b1f33] text-white':'text-slate-600 hover:bg-slate-100')}>{n.label}</button>)}
@@ -152,6 +163,7 @@ export default function AdminDashboard({preview=false,previewCreate,summary,camp
   <main className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
    <div className="mb-5 flex flex-wrap items-end justify-between gap-3"><div><p className="text-xs font-bold uppercase tracking-[.15em] text-[#1544d8]">Foreigners.pl / Analytics</p><h1 className="mt-1 text-3xl font-bold tracking-tight sm:text-4xl">{nav.find(n=>n.id===tab)?.label}</h1><p className="mt-1 text-sm text-slate-500">{tab==='overview'?'Website performance at a glance.':tab==='campaigns'?'Create and compare UTM links.':tab==='enquiries'?'Recorded forms, channels and history.':'Understand coverage and monitoring.'}</p></div>
     <button disabled={refreshing} onClick={()=>{setRefreshing(true);window.location.reload()}} type="button" className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:border-slate-400 disabled:opacity-60">{refreshing?'Refreshing…':'Refresh ↻'}</button></div>
+   {signOutError&&<div role="alert" className="mb-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-900">{signOutError}</div>}
    {preview&&<div role="status" className="mb-5 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900"><strong>Private preview.</strong> All figures and links are fictional sample data. Nothing is written to production.</div>}
    {(tab==='overview'||tab==='enquiries')&&<div className="mb-5 flex flex-wrap items-center justify-between gap-3">{rangeButtons}<p className="text-xs font-medium text-slate-500">{formatDay(start)} – {formatDay(today,true)} · Poland time</p></div>}
    {tab==='overview'&&<div className="space-y-5">
