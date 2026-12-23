@@ -52,7 +52,7 @@ export default function RootLayout({
         className={`font-sans antialiased bg-[#f7f7f7]`}
       >
         {/* <CustomCursor /> */}
-        <SessionTracker />
+        <SessionTracker campaignTracking={process.env.VERCEL_ENV === 'production' && process.env.FPL_CAMPAIGN_ARRIVALS === 'enabled'} />
         {children}
         <CookieConsent />
         <WebsiteAnalytics />

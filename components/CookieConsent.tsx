@@ -1,6 +1,7 @@
 ﻿'use client';
 
 import { useState, useEffect } from 'react';
+import { clearCampaignArrivalState } from '@/lib/track-campaign-arrival';
 import { usePathname } from 'next/navigation';
 import { Button } from '@/components/ui/buttons';
 import { theme } from '@/lib/theme';
@@ -27,6 +28,7 @@ export default function CookieConsent() {
 
   const rejectCookies = () => {
     localStorage.setItem('cookie-consent', 'rejected');
+    clearCampaignArrivalState();
     ['landing-page','returning-visitor','has-visited'].forEach(k=>localStorage.removeItem(k));
     ['session-start','pages-viewed'].forEach(k=>sessionStorage.removeItem(k));
     localStorage.setItem('cookie-consent-date', new Date().toISOString());

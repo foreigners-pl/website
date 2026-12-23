@@ -14,7 +14,7 @@ export default function PolishLayout({ children }: { children: React.ReactNode }
   return (
     <html lang="pl" className="scroll-smooth">
       <body className="font-sans antialiased bg-[#f7f7f7]">
-        <SessionTracker />
+        <SessionTracker campaignTracking={process.env.VERCEL_ENV === 'production' && process.env.FPL_CAMPAIGN_ARRIVALS === 'enabled'} />
         {children}
         <CookieConsent />
         <WebsiteAnalytics />

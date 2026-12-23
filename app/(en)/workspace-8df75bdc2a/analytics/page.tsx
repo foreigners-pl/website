@@ -1,3 +1,4 @@
+import { arrivalReport } from '@/lib/campaign-arrivals-server';
 import { redirect } from 'next/navigation';
 import { authorizedAdmin } from '@/lib/admin-auth';
 import { getSupabaseAdmin } from '@/lib/supabase';
@@ -23,5 +24,6 @@ export default async function AnalyticsPage(){
  let first:string|null=null,last:string|null=null;
  for(const row of rows){const m=row.created_at?.slice(0,7);if(!m||!/^\d{4}-\d\d$/.test(m))continue;months[m]??={total:0,attributed:0};months[m].total++;if(row.utm_source)months[m].attributed++;const day=dayFmt.format(new Date(row.created_at));days[day]??={total:0,attributed:0};days[day].total++;if(row.utm_source)days[day].attributed++;const source=row.utm_source?.toLowerCase().slice(0,80) || 'Unattributed';sources[source]=(sources[source]||0)+1;first??=row.created_at;last=row.created_at;}
  const {data:campaigns,error:campaignError}=await db.from('fpl_utm_campaigns').select('id,created_at,name,landing_path,utm_source,utm_medium,utm_campaign,utm_content,utm_term').order('created_at',{ascending:false}).limit(500);
- return <AdminDashboard preview={false} summary={{days:Object.entries(days).map(([day,x])=>({day,...x})),months:Object.entries(months).map(([month,x])=>({month,...x})),sources:Object.entries(sources).map(([name,total])=>({name,total})).sort((a,b)=>b.total-a.total),first,last,leadError}} campaigns={(campaigns||[]) as Campaign[]} campaignError={!!campaignError}/>;
+ const arrivals=await arrivalReport();
+ return <AdminDashboard preview={false} arrivals={arrivals} summary={{days:Object.entries(days).map(([day,x])=>({day,...x})),months:Object.entries(months).map(([month,x])=>({month,...x})),sources:Object.entries(sources).map(([name,total])=>({name,total})).sort((a,b)=>b.total-a.total),first,last,leadError}} campaigns={(campaigns||[]) as Campaign[]} campaignError={!!campaignError}/>;
 }
