@@ -216,6 +216,44 @@ function fireGA4(eventName: string, params: Record<string, string | number | boo
   }
 }
 
+// The messages describe navigation, not a legal assessment. A line is consumed
+// only when it is displayed, and the collection lives for the page visit.
+const SERVICE_TRANSITION_LINES: Record<string, readonly string[]> = {
+  immigration: ['Opening immigration options…', 'Narrowing down your permit type…'],
+  driving: ['Loading licence options…', 'Getting the driving steps ready…'],
+  language: ['Loading language services…', 'Setting up course and translation choices…'],
+  business: ['Opening business services…', 'Lining up company options…'],
+  studies: ['Loading study options…', 'Getting student services ready…'],
+  other: ['Opening a space for your question…'],
+};
+const PERMIT_CHOICES = new Set(['trc', 'permanent', 'blue-card', 'trc-takeover', 'trc-submission']);
+
+function nextTransitionLine(step: Step, service: string, answer: Option, used: Set<string>): string {
+  const serviceLines = SERVICE_TRANSITION_LINES[step === 1 ? answer.id : service] || [];
+  const candidates: string[] = [];
+  if (step === 1) {
+    if (serviceLines[0]) candidates.push(serviceLines[0]);
+    // The language choices are actually shown on the following screen.
+    if (answer.id === 'language' && serviceLines[1]) candidates.push(serviceLines[1]);
+    candidates.push('Tailoring your options…', 'Noting your choice…', 'Preparing your next step…');
+  } else if (step === 2) {
+    if (service === 'immigration' && PERMIT_CHOICES.has(answer.id)) candidates.push(serviceLines[1]);
+    else if (service === 'driving' || service === 'business' || service === 'studies') {
+      if (serviceLines[1]) candidates.push(serviceLines[1]);
+    }
+    candidates.push('Noting your choice…', 'Preparing your next step…', 'Putting your answers together…');
+  } else if (step === 5) {
+    // The next screen is the last contact question and displays the chosen answers.
+    candidates.push('Almost there…', 'Building your summary…', 'Putting your answers together…', 'Noting your choice…', 'Preparing your next step…');
+  } else {
+    if (step === 3) candidates.push('Noting your choice…', 'Preparing your next step…', 'Putting your answers together…');
+    else candidates.push('Preparing your next step…', 'Putting your answers together…', 'Noting your choice…');
+  }
+  const line = candidates.find(candidate => candidate && !used.has(candidate)) || '';
+  if (line) used.add(line);
+  return line;
+}
+
 // ─── Sub-components ───────────────────────────────────────────────────────────
 
 function OptionButton({
@@ -286,6 +324,7 @@ export default function HeroQuestionnaire({ headingLevel = 3, enquiryNavigation,
   const unlockTimer = useRef<number | null>(null);
   const stepLocked = useRef(false);
   const [pendingStepMessage, setPendingStepMessage] = useState<string | null>(null);
+  const usedTransitionLines = useRef<Set<string>>(new Set());
   const [name, setName] = useState('');
   const [nameError, setNameError] = useState('');
   const [email, setEmail] = useState('');
@@ -351,10 +390,10 @@ export default function HeroQuestionnaire({ headingLevel = 3, enquiryNavigation,
       finish();
     } else {
       setPendingId(option.id);
-      setPendingStepMessage(state.step === 1 ? 'Tailoring your options…' : 'Preparing your next step…');
+      setPendingStepMessage(nextTransitionLine(state.step, state.service, option, usedTransitionLines.current));
       confirmTimer.current = window.setTimeout(finish, 1200);
     }
-  }, [pendingId, reducedMotion, reviewBeforeWhatsApp, state.step]);
+  }, [pendingId, reducedMotion, reviewBeforeWhatsApp, state.step, state.service]);
 
   const selectService = useCallback((option: Option) => {
     confirmThen(option, () => {
@@ -489,7 +528,7 @@ export default function HeroQuestionnaire({ headingLevel = 3, enquiryNavigation,
   }, [step, reviewBeforeWhatsApp]);
 
   useLayoutEffect(() => {
-    if (!pendingStepMessage || !reviewBeforeWhatsApp) return;
+    if (pendingStepMessage === null || !reviewBeforeWhatsApp) return;
     desktopRoot.current?.querySelector<HTMLElement>('[data-enquiry-scroll]')?.scrollTo({ top: 0, behavior: 'instant' });
     const feedback = desktopRoot.current?.querySelector<HTMLElement>('[data-question-transition]');
     if (feedback && window.matchMedia('(max-width: 639px)').matches) {
@@ -652,10 +691,10 @@ export default function HeroQuestionnaire({ headingLevel = 3, enquiryNavigation,
         transition={{ duration: reducedMotion ? 0 : 0.19, ease: [0.22, 1, 0.36, 1] }}
       >
 
-      {pendingStepMessage && reviewBeforeWhatsApp ? (
+      {pendingStepMessage !== null && reviewBeforeWhatsApp ? (
         <div data-question-transition className="flex min-h-[300px] flex-col items-center justify-center gap-4 px-3 text-center text-sm font-semibold text-navy">
           <span aria-hidden="true" className="fpl-enquiry-spinner size-12 shrink-0 rounded-full border-[3px] border-primary/20 border-t-primary" />
-          <span className="min-w-0 break-words">{pendingStepMessage}</span>
+          {pendingStepMessage && <span className="min-w-0 break-words">{pendingStepMessage}</span>}
         </div>
       ) : (<>
       {/* ── Step 1 ── */}
@@ -890,7 +929,7 @@ export default function HeroQuestionnaire({ headingLevel = 3, enquiryNavigation,
   return (
     <EnquiryTouchFeedback>
       <div ref={desktopRoot}>
-        <span className="sr-only" role="status" aria-live="polite" aria-atomic="true">{reviewStage === 'preparing' ? reviewLines[reviewProgress - 1] : reviewStage === 'summary' ? 'Your enquiry summary is ready. Continue on WhatsApp or edit answers.' : pendingStepMessage || ''}</span>
+        <span className="sr-only" role="status" aria-live="polite" aria-atomic="true">{reviewStage === 'preparing' ? reviewLines[reviewProgress - 1] : reviewStage === 'summary' ? 'Your enquiry summary is ready. Continue on WhatsApp or edit answers.' : pendingStepMessage === null ? '' : pendingStepMessage || 'Next question loading.'}</span>
         {content}
       </div>
     </EnquiryTouchFeedback>
