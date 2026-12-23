@@ -327,6 +327,54 @@ h3 {
   .fpl-route-progress { transition: none; }
 }
 
+/* Homepage hero: muted Warsaw skyline, washed to #f7f7f7 on the left and at the base. */
+.fpl-hero-skyline {
+  object-position: 68% 32%;
+  opacity: 0.82;
+  filter: brightness(1.08) contrast(0.9) saturate(0.72);
+}
+
+.fpl-hero-skyline-wash {
+  background:
+    linear-gradient(
+      90deg,
+      #f7f7f7 0%,
+      #f7f7f7 36%,
+      rgba(247, 247, 247, 0.96) 46%,
+      rgba(247, 247, 247, 0.7) 54%,
+      rgba(247, 247, 247, 0.28) 68%,
+      rgba(247, 247, 247, 0.1) 84%,
+      rgba(247, 247, 247, 0.22) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(247, 247, 247, 0.34) 0%,
+      rgba(247, 247, 247, 0.08) 22%,
+      rgba(247, 247, 247, 0.12) 56%,
+      rgba(247, 247, 247, 0.68) 84%,
+      #f7f7f7 100%
+    );
+}
+
+@media (max-width: 1023px) {
+  .fpl-hero-skyline {
+    object-position: 74% 24%;
+    opacity: 0.46;
+    filter: brightness(1.12) contrast(0.88) saturate(0.6);
+  }
+
+  .fpl-hero-skyline-wash {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(247, 247, 247, 0.72) 0%,
+        rgba(247, 247, 247, 0.58) 28%,
+        rgba(247, 247, 247, 0.78) 68%,
+        #f7f7f7 100%
+      );
+  }
+}
+
 /* Indeterminate movement only while the auto-mounted map awaits a load event. */
 @keyframes fpl-map-loading {
   from { transform: translateX(-100%); }

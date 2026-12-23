@@ -1,6 +1,6 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import Container from '@/components/layout/Container';
-import GlassBlob from '@/components/ui/animated/GlassBlob';
 import { heroContent } from '@/lib/content';
 import HeroQuestionnaire from '@/components/ui/HeroQuestionnaire';
 import CountUp from '@/components/ui/animated/CountUp';
@@ -31,15 +31,19 @@ export default function HeroSection() {
   const disclosure = disclosureStart < 0 ? '' : heroContent.description.slice(disclosureStart + 1);
 
   return (
-    <section className="relative overflow-hidden bg-[#f6f5f4] py-5 sm:py-12 xl:py-14">
-      <GlassBlob color="#fdeee7" size={480} top="8%" left="-8%" delay={0} duration={27} blur={20} opacity={0.25} />
-      <GlassBlob color="#fce4d6" size={420} top="15%" right="-5%" delay={1.5} duration={31} blur={18} opacity={0.22} />
-      <GlassBlob color="#fdd5c4" size={350} bottom="10%" right="5%" delay={3} duration={25} blur={16} opacity={0.20} />
-      <GlassBlob color="#fcc9b3" size={300} bottom="20%" left="8%" delay={2} duration={28} blur={16} opacity={0.18} />
-      <GlassBlob color="#fbd4c0" size={220} top="50%" left="30%" delay={4} duration={24} blur={14} opacity={0.15} />
-      <GlassBlob color="#fdeee7" size={180} bottom="35%" right="28%" delay={3.5} duration={26} blur={12} opacity={0.12} />
-
-      <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-white/95 via-white/50 to-transparent pointer-events-none z-0" />
+    <section className="relative overflow-hidden bg-[#f7f7f7] py-5 sm:py-12 xl:py-14">
+      <div className="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
+        <Image
+          src="/hero/warsaw-skyline.webp"
+          alt=""
+          fill
+          priority
+          quality={70}
+          sizes="100vw"
+          className="fpl-hero-skyline object-cover"
+        />
+        <div className="fpl-hero-skyline-wash absolute inset-0" />
+      </div>
 
       <Container className="relative z-10">
         <div className="grid items-start gap-y-5 lg:grid-cols-[minmax(0,1.16fr)_minmax(0,1fr)] lg:gap-x-8 xl:gap-x-12">
