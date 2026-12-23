@@ -37,7 +37,8 @@ export default function HeroSection() {
           src="/hero/warsaw-skyline.webp"
           alt=""
           fill
-          priority
+          preload
+          fetchPriority="high"
           quality={70}
           sizes="100vw"
           className="fpl-hero-skyline object-cover"
