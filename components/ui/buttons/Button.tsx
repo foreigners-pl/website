@@ -1,6 +1,6 @@
 'use client';
 
-import { motion } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 import { theme } from '@/lib/theme';
 import { useState, MouseEvent } from 'react';
 
@@ -34,6 +34,7 @@ export default function Button({
   disabled = false,
 }: ButtonProps) {
   const [ripples, setRipples] = useState<Ripple[]>([]);
+  const reducedMotion = useReducedMotion();
 
   const baseClasses = `inline-flex items-center justify-center gap-2 ${theme.fontWeight.semibold} ${theme.transition.default} relative overflow-hidden ${disabled ? 'opacity-50 cursor-not-allowed' : ''}`;
   
@@ -103,8 +104,8 @@ export default function Button({
         href={href}
         className={classes}
         onClick={handleClick}
-        whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.95 }}
+        whileHover={reducedMotion ? undefined : { scale: 1.02 }}
+        whileTap={reducedMotion ? undefined : { scale: 0.98 }}
         transition={theme.animation.spring.default}
       >
         {children}
@@ -119,8 +120,8 @@ export default function Button({
       onClick={handleClick}
       className={classes}
       disabled={disabled}
-      whileHover={{ scale: disabled ? 1 : 1.05 }}
-      whileTap={{ scale: disabled ? 1 : 0.95 }}
+      whileHover={reducedMotion || disabled ? undefined : { scale: 1.02 }}
+      whileTap={reducedMotion || disabled ? undefined : { scale: 0.98 }}
       transition={theme.animation.spring.default}
     >
       {children}

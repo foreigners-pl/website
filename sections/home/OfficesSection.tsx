@@ -87,7 +87,7 @@ export default function OfficesSection() {
   }, []);
 
   return (
-    <Section id="offices" className="relative overflow-hidden">
+    <Section id="offices" className="relative overflow-hidden border-t border-[#E2E8F0]">
 
       <Container className="relative z-10">
         {/* Tabs */}

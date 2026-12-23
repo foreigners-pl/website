@@ -24,7 +24,7 @@ export default function FAQItem({ answerId, question, answer, isOpen, onToggle }
           {question}
         </span>
         <svg
-          className={`w-5 h-5 text-gray-500 flex-shrink-0 transition-transform ${isOpen ? 'rotate-180' : ''}`}
+          className={`w-5 h-5 text-gray-500 flex-shrink-0 transition-transform duration-200 motion-reduce:transition-none ${isOpen ? 'rotate-180' : ''}`}
           aria-hidden="true"
           fill="none"
           stroke="currentColor"
@@ -33,11 +33,17 @@ export default function FAQItem({ answerId, question, answer, isOpen, onToggle }
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
         </svg>
       </button>
-      <div id={answerId} hidden={!isOpen} className="px-6 pb-4">
-          <div className={`text-gray-600 ${theme.fontSize.sm} whitespace-pre-line leading-relaxed`}>
+      <div
+        id={answerId}
+        aria-hidden={!isOpen}
+        className={`grid transition-[grid-template-rows] duration-200 ease-out motion-reduce:transition-none ${isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}
+      >
+        <div className="overflow-hidden">
+          <div className={`px-6 pb-4 text-gray-600 ${theme.fontSize.sm} whitespace-pre-line leading-relaxed`}>
             {answer}
           </div>
         </div>
+      </div>
     </div>
   );
 }

@@ -43,15 +43,16 @@ export function HomeScrollMotion() {
           armed.set(element, false);
           if (!moved || element.contains(document.activeElement)) continue;
           playing.get(element)?.cancel();
-          const offset = window.innerWidth < 768 ? 16 : 22;
+          const offset = 16;
           const order = Number(element.dataset.homeReveal) || 0;
           const animation = element.animate([
-            { transform: `translate3d(0,${offset}px,0)` },
-            { transform: 'translate3d(0,0,0)' },
+            { opacity: 0, transform: `translate3d(0,${offset}px,0)` },
+            { opacity: 1, transform: 'translate3d(0,0,0)' },
           ], {
-            duration: 560,
-            delay: Math.min(order * 45, 135),
+            duration: 300,
+            delay: Math.min(order * 40, 120),
             easing: 'cubic-bezier(.18,.72,.27,1)',
+            fill: 'both',
           });
           playing.set(element, animation);
           const clear = () => { if (playing.get(element) === animation) playing.delete(element); };

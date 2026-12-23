@@ -1,66 +1,62 @@
 ﻿'use client';
 
-import { useState, useEffect } from 'react';
+import { useSyncExternalStore } from 'react';
 import { resetTrafficConsent } from '@/lib/track-traffic';
 import { clearCampaignArrivalState } from '@/lib/track-campaign-arrival';
 import { usePathname } from 'next/navigation';
-import { Button } from '@/components/ui/buttons';
-import { theme } from '@/lib/theme';
+
+function subscribe(onStoreChange: () => void) {
+  window.addEventListener('storage', onStoreChange);
+  window.addEventListener('fpl-analytics-consent-changed', onStoreChange);
+  return () => {
+    window.removeEventListener('storage', onStoreChange);
+    window.removeEventListener('fpl-analytics-consent-changed', onStoreChange);
+  };
+}
+
+function getShowBanner() {
+  return !localStorage.getItem('cookie-consent');
+}
 
 export default function CookieConsent() {
-  const [showBanner, setShowBanner] = useState(false);
   const pathname = usePathname();
+  const showBanner = useSyncExternalStore(subscribe, getShowBanner, () => false);
 
-  useEffect(() => {
-    // Check if user has already accepted/rejected cookies
-    const consent = localStorage.getItem('cookie-consent');
-    if (!consent) setShowBanner(true);
-  }, []);
-
-  const acceptCookies = () => { setAnalyticsConsent('accepted');setShowBanner(false); };
-  const rejectCookies = () => { setAnalyticsConsent('rejected');setShowBanner(false); };
+  const acceptCookies = () => { setAnalyticsConsent('accepted'); };
+  const rejectCookies = () => { setAnalyticsConsent('rejected'); };
 
   if (!showBanner || (pathname?.startsWith('/admin') || pathname?.startsWith('/workspace-8df75bdc2a'))) return null;
 
   return (
-    <section aria-labelledby="cookie-consent-heading" className="fixed bottom-0 left-0 right-0 z-50 max-h-[65dvh] overflow-auto border-t-2 border-gray-200 bg-white p-3 shadow-2xl md:p-4">
-      <div className="max-w-7xl mx-auto">
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-          <div className="flex-1">
-            <h3 id="cookie-consent-heading" className={`${theme.fontSize.lg} ${theme.fontWeight.bold} text-gray-900 mb-2`}>
-               We use cookies
-            </h3>
-            <p className={`${theme.fontSize.sm} text-gray-600 leading-relaxed`}>
-              Optional analytics help us understand how people use this site. Choose Accept to allow analytics or Reject to continue without them.
-              {' '}
-              <a href="/privacy-policy" className="text-primary hover:underline">
-                Privacy policy
-              </a>
-            </p>
-          </div>
-          <div className="flex gap-3 flex-shrink-0">
-            <Button
-              variant="secondary"
-              size="md"
-              onClick={rejectCookies}
-            >
-              Reject
-            </Button>
-            <Button
-              variant="navy"
-              size="md"
-              onClick={acceptCookies}
-            >
-              Accept
-            </Button>
-          </div>
+    <section aria-labelledby="cookie-consent-heading" className="fixed bottom-0 left-0 right-0 z-50 border-t border-[#E2E8F0] bg-white/95 px-3 py-2 shadow-[0_-4px_16px_rgba(15,23,42,0.06)] backdrop-blur-sm">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3">
+        <p id="cookie-consent-heading" className="min-w-0 text-xs leading-snug text-slate-600 sm:text-sm">
+          We use cookies.{' '}
+          <a href="/privacy-policy" className="font-semibold text-primary hover:underline">
+            Privacy Policy
+          </a>
+        </p>
+        <div className="flex shrink-0 gap-2">
+          <button
+            type="button"
+            onClick={rejectCookies}
+            className="inline-flex min-h-9 items-center rounded-full border border-[#E2E8F0] bg-white px-3 text-xs font-semibold text-navy transition-transform duration-150 active:scale-[0.98] motion-reduce:active:scale-100 sm:px-4 sm:text-sm"
+          >
+            Decline
+          </button>
+          <button
+            type="button"
+            onClick={acceptCookies}
+            className="inline-flex min-h-9 items-center rounded-full bg-navy px-3 text-xs font-semibold text-white transition-transform duration-150 active:scale-[0.98] motion-reduce:active:scale-100 sm:px-4 sm:text-sm"
+          >
+            Accept
+          </button>
         </div>
       </div>
     </section>
   );
 }
 
-// Helper function to check if cookies are accepted (use this before tracking)
 export function areCookiesAccepted(): boolean {
   if (typeof window === 'undefined') return false;
   return localStorage.getItem('cookie-consent') === 'accepted';

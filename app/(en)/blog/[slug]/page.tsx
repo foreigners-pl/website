@@ -182,8 +182,9 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               currentCategory={post.category?.id}
             />
 
-            {/* Main Content - Centered, unaffected by sidebar */}
-            <div className="max-w-4xl mx-auto relative">
+            {/* Keep the article and consultation rail inside the container so laptop widths never overflow. */}
+            <div className="mx-auto grid max-w-6xl gap-8 xl:grid-cols-[minmax(0,1fr)_16rem] xl:items-start">
+            <div className="min-w-0">
               {newerGuide && (
                 <div className="mb-6 rounded-xl border border-gray-200 bg-white p-5">
                   <p className="font-semibold text-gray-900 mb-2">Looking for the current guidance?</p>
@@ -215,9 +216,10 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                   <ul className="mt-4 space-y-3"><li><a href="/blog/work-permit-vs-trc-poland-employer-guide-2027" className="font-semibold text-primary hover:underline">Work permit vs. TRC →</a></li><li><a href="/blog/foreign-employee-job-changes-poland-2027" className="font-semibold text-primary hover:underline">Changes to jobs and contracts →</a></li><li><a href="/blog/employee-work-visa-poland-hr-prearrival-2027" className="font-semibold text-primary hover:underline">Employee visa: pre-arrival checklist →</a></li><li><a href="/blog/foreign-employee-permit-renewal-calendar-hr-2027" className="font-semibold text-primary hover:underline">HR renewal calendar →</a></li><li><a href="/blog/employer-documents-foreign-workers-poland-2027" className="font-semibold text-primary hover:underline">Employer documentation checklist →</a></li></ul>
                 </aside>
               )}
-              {/* Stack the consultation cards until there is room for a side rail. */}
+              <RelatedPostsSection posts={relatedPosts} />
+            </div>
               {sidebarCategories.length > 0 && (
-                <aside aria-label="Related services" className="mt-8 space-y-4 2xl:absolute 2xl:left-full 2xl:top-0 2xl:mt-0 2xl:ml-8 2xl:w-64 min-[1600px]:w-72">
+                <aside aria-label="Related services" className="min-w-0 space-y-4 xl:sticky xl:top-24">
                   {employerWorkPermitGuide
                     ? <CategoryCTA category={{ id: 'work-permit-employers', name: 'For Companies', slug: 'companies' }} />
                     : sidebarCategories.map((category) => (
@@ -225,7 +227,6 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                       ))}
                 </aside>
               )}
-              <RelatedPostsSection posts={relatedPosts} />
             </div>
           </Container>
         </Section>

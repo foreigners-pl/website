@@ -6,6 +6,8 @@ import 'flag-icons/css/flag-icons.min.css';
 import CookieConsent from '@/components/CookieConsent';
 import SessionTracker from '@/components/SessionTracker';
 import WebsiteAnalytics from '@/components/WebsiteAnalytics';
+import HashScroll from '@/components/HashScroll';
+import RouteProgress from '@/components/RouteProgress';
 
 export const metadata = {
   metadataBase: new URL('https://foreigners.pl'),
@@ -17,6 +19,8 @@ export default function PolishLayout({ children }: { children: React.ReactNode }
     <html lang="pl" className="scroll-smooth">
       <body className="font-sans antialiased bg-[#f7f7f7]">
         <SessionTracker campaignTracking={process.env.VERCEL_ENV === 'production' && process.env.FPL_CAMPAIGN_ARRIVALS === 'enabled'} />
+        <RouteProgress />
+        <HashScroll />
         {children}
         <CookieConsent />
         <WebsiteAnalytics />

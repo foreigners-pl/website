@@ -13,7 +13,7 @@ export const theme = {
     background: '#FFFFFF',
     backgroundAlt: '#F9FAFB',
     backgroundGray: '#F3F4F6',
-    border: '#E5E7EB',
+    border: '#E2E8F0',
     borderDashed: '#AB1604',
   },
 
@@ -64,10 +64,10 @@ export const theme = {
 
   // Border Radius
   radius: {
-    sm: 'rounded-lg',
-    md: 'rounded-xl',
-    lg: 'rounded-2xl',
-    xl: 'rounded-3xl',
+    sm: 'rounded-[10px]',
+    md: 'rounded-[12px]',
+    lg: 'rounded-[14px]',
+    xl: 'rounded-[14px]',
     full: 'rounded-full',
   },
 

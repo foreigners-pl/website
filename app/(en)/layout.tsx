@@ -8,6 +8,8 @@ import "flag-icons/css/flag-icons.min.css";
 import CookieConsent from "@/components/CookieConsent";
 import SessionTracker from "@/components/SessionTracker";
 import WebsiteAnalytics from "@/components/WebsiteAnalytics";
+import HashScroll from "@/components/HashScroll";
+import RouteProgress from "@/components/RouteProgress";
 
 
 
@@ -55,6 +57,8 @@ export default function RootLayout({
       >
         {/* <CustomCursor /> */}
         <SessionTracker campaignTracking={process.env.VERCEL_ENV === 'production' && process.env.FPL_CAMPAIGN_ARRIVALS === 'enabled'} />
+        <RouteProgress />
+        <HashScroll />
         {children}
         <CookieConsent />
         <WebsiteAnalytics />

@@ -2,12 +2,11 @@ import Section from '@/components/layout/Section';
 import Container from '@/components/layout/Container';
 import SectionHeading from '@/components/ui/SectionHeading';
 import { ServiceCard } from '@/components/ui/cards';
-import { AnimatedGradient, FloatingBlob, AnimatedTagline } from '@/components/ui/animated';
+import { FloatingBlob, AnimatedTagline } from '@/components/ui/animated';
 import { HomeReveal } from '@/components/ui/animated/HomeReveal';
 import { theme } from '@/lib/theme';
 import { servicesContent } from '@/lib/content';
 
-// Service icons mapped by title
 const serviceIcons: Record<string, React.ReactNode> = {
   Immigration: (
     <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -36,12 +35,16 @@ const serviceIcons: Record<string, React.ReactNode> = {
       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
     </svg>
   ),
+  'Corporate & HR': (
+    <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 21h18M5 21V8l7-4 7 4v13M9 21v-6h6v6M9 10h.01M15 10h.01M9 14h.01M15 14h.01" />
+    </svg>
+  ),
 };
 
 export default function ServicesSection() {
   return (
-    <Section id="services" className="relative overflow-hidden z-10">
-      {/* Red blobs positioned around service cards (which have red subtitles and links) */}
+    <Section id="services" className="relative overflow-hidden z-10 border-t border-[#E2E8F0]">
       <FloatingBlob color={theme.colors.primary} size={180} top="15%" left="-5%" delay={0} duration={32} />
       <FloatingBlob color="#FF4500" size={150} top="40%" right="-5%" delay={1.5} duration={28} />
       <FloatingBlob color="#DC2626" size={130} bottom="10%" left="5%" delay={3} duration={30} />
@@ -55,12 +58,12 @@ export default function ServicesSection() {
           />
         </HomeReveal>
 
-        <div className="grid auto-rows-fr grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+        <div className="grid auto-rows-fr grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
           {servicesContent.items.map((service, index) => (
             <HomeReveal
-              key={index}
-              order={index % 2}
-              className={`h-full ${service.title === 'Studies' ? 'md:col-span-2 md:w-1/2 md:mx-auto' : ''}`}
+              key={service.title}
+              order={index % 3}
+              className="h-full"
             >
               <ServiceCard
                 icon={serviceIcons[service.title]}
@@ -68,6 +71,7 @@ export default function ServicesSection() {
                 subtitle={service.subtitle}
                 description={service.description}
                 link={service.link}
+                marker={String(index + 1).padStart(2, '0')}
               />
             </HomeReveal>
           ))}

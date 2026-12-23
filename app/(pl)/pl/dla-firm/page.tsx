@@ -59,7 +59,7 @@ function Heading({label,title,description}:{label:string;title:string;descriptio
 }
 
 export default function PolishCompaniesPage() {
- return <div lang="pl">
+ return <div lang="pl" data-page-lang="pl">
   <header className="sticky top-0 z-[100] border-b border-gray-100 bg-white/95 backdrop-blur">
     <Container><nav aria-label="Nawigacja" className="flex min-h-16 flex-wrap items-center justify-between gap-3 py-2">
       <Link href="/" aria-label="Foreigners.pl – strona główna"><Logo /></Link>

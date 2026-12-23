@@ -69,7 +69,7 @@ export default function FAQTabs({ categories }: FAQTabsProps) {
 
       {/* All category content is present in initial HTML. */}
       {categories.map((category, categoryIndex) => (
-      <div key={category.id} id={`faq-panel-${categoryIndex}`} role="tabpanel" aria-labelledby={`faq-tab-${categoryIndex}`} tabIndex={0} hidden={activeTab !== categoryIndex} className="bg-white rounded-xl border border-gray-200 p-6 md:p-8">
+      <div key={category.id} id={`faq-panel-${categoryIndex}`} role="tabpanel" aria-labelledby={`faq-tab-${categoryIndex}`} tabIndex={0} hidden={activeTab !== categoryIndex} className={`bg-white rounded-[14px] border border-[#E2E8F0] p-6 md:p-8 ${activeTab === categoryIndex ? 'animate-[fpl-faq-panel_200ms_ease-out] motion-reduce:animate-none' : ''}`}>
         <div className="mb-6">
           <h2 className={`${theme.fontSize['2xl']} ${theme.fontWeight.bold} text-gray-900 mb-2`}>
             {category.title}

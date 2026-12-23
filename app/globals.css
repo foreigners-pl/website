@@ -28,6 +28,19 @@
   * {
     scroll-behavior: smooth;
   }
+
+  html, body {
+    overflow-x: clip;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    scroll-behavior: auto !important;
+  }
 }
 
 /* Headings always use Fraunces */
@@ -44,7 +57,7 @@ h3 {
 
 @layer utilities {
   .text-hero-display {
-    font-size: 46px;
+    font-size: 40px;
     line-height: 0.98;
     letter-spacing: -0.02em;
   }
@@ -252,8 +265,12 @@ h3 {
   outline-offset: 2px;
 }
 @keyframes fpl-enquiry-step-enter {
-  from { transform: translate3d(0, 6px, 0); opacity: .96; }
+  from { transform: translate3d(18px, 0, 0); opacity: .96; }
   to { transform: translate3d(0, 0, 0); opacity: 1; }
+}
+@keyframes fpl-faq-panel {
+  from { opacity: 0.7; transform: translate3d(0, 6px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 @keyframes fpl-enquiry-spin {
   to { transform: rotate(360deg); }
@@ -265,6 +282,19 @@ h3 {
 }
 @media (prefers-reduced-motion: reduce) {
   .fpl-enquiry :where(button, a[href]):not(:disabled) { transition-duration: 0ms; transform: none; translate: none; scale: none; }
+}
+
+.fpl-route-progress {
+  transform: scaleX(0);
+  opacity: 0;
+  transition: transform 200ms ease-out, opacity 200ms ease-out;
+}
+.fpl-route-progress.is-on {
+  transform: scaleX(1);
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fpl-route-progress { transition: none; }
 }
 
 /* Indeterminate movement only while the auto-mounted map awaits a load event. */

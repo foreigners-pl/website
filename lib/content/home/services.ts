@@ -33,5 +33,11 @@ export const servicesContent = {
       description: 'University admissions, student visa applications, and academic guidance. Get accepted to Polish universities and manage all documentation seamlessly for your studies.',
       link: '/services/studies',
     },
+    {
+      title: 'Corporate & HR',
+      subtitle: 'Hire and support international talent',
+      description: 'Employer immigration support for work permits, employment-related visas, employee residence cards, and HR document checks. Request a company quote for your team.',
+      link: '/companies',
+    },
   ],
 } as const;

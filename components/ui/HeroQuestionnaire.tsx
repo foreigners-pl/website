@@ -2,11 +2,10 @@
 import { trackWhatsAppHandoff } from '@/lib/track-traffic';
 
 import { useState, useCallback, useRef, useLayoutEffect } from 'react';
-import { motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { SUB_SERVICES } from '@/lib/data/serviceOptions';
-import { MobileEnquiryDialog } from './MobileEnquiryDialog';
 import { EnquiryTouchFeedback } from './EnquiryTouchFeedback';
-import { EnquiryProgress } from './EnquiryProgress';
+import { EnquiryProgress, type EnquiryCrumb } from './EnquiryProgress';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -208,15 +207,6 @@ const LOCATION_OPTIONS: Option[] = [
   },
 ];
 
-const STEP_CONFIG = [
-  { label: 'Service' },
-  { label: 'Details' },
-  { label: 'Location' },
-  { label: 'Status' },
-  { label: 'Timeline' },
-  { label: 'Contact' },
-];
-
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
 function fireGA4(eventName: string, params: Record<string, string | number | boolean>) {
@@ -230,18 +220,24 @@ function fireGA4(eventName: string, params: Record<string, string | number | boo
 function OptionButton({
   option,
   onClick,
-  index = 0,
+  selected = false,
 }: {
   option: Option;
   onClick: () => void;
-  index?: number;
+  selected?: boolean;
 }) {
   return (
     <button
+      type="button"
       onClick={onClick}
-      className="w-full flex items-center gap-3 px-4 py-3.5 rounded-xl border border-gray-200 bg-white shadow-[0_2px_8px_rgba(0,0,0,0.08)] hover:border-primary hover:bg-red-50/50 hover:shadow-[0_4px_16px_rgba(171,22,4,0.12)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-all duration-150 motion-reduce:transition-none text-left group"
+      aria-pressed={selected}
+      className={`w-full flex items-center gap-3 px-3 py-2.5 sm:px-4 sm:py-3 rounded-[12px] border bg-white text-left transition-all duration-150 motion-reduce:transition-none active:scale-[0.98] motion-reduce:active:scale-100 ${
+        selected
+          ? 'border-primary bg-red-50/70 shadow-[0_0_0_1px_rgba(171,22,4,0.18)]'
+          : 'border-[#E2E8F0] shadow-[0_1px_2px_rgba(15,23,42,0.04)] hover:border-primary hover:bg-red-50/40'
+      }`}
     >
-      <span className="flex-shrink-0 w-9 h-9 rounded-lg bg-red-50 flex items-center justify-center text-primary transition-colors duration-150">
+      <span className="flex-shrink-0 w-9 h-9 rounded-[10px] bg-red-50 flex items-center justify-center text-primary transition-colors duration-150">
         {option.icon}
       </span>
       <span className="flex-1 min-w-0">
@@ -250,9 +246,15 @@ function OptionButton({
           <span className="block text-xs text-gray-600 mt-0.5 leading-tight">{option.sublabel}</span>
         )}
       </span>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="w-4 h-4 text-gray-300 group-hover:text-primary flex-shrink-0 transition-colors duration-150">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
-      </svg>
+      {selected ? (
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth={2} className="w-4 h-4 text-primary flex-shrink-0">
+          <path strokeLinecap="round" strokeLinejoin="round" d="m4 10 4 4 8-8" />
+        </svg>
+      ) : (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="w-4 h-4 text-gray-300 flex-shrink-0">
+          <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+        </svg>
+      )}
     </button>
   );
 }
@@ -276,15 +278,10 @@ function BackButton({ onClick, disabled = false }: { onClick: () => void; disabl
 
 export default function HeroQuestionnaire({ headingLevel = 3, enquiryNavigation }: { headingLevel?: 2 | 3; enquiryNavigation?: React.ReactNode } = {}) {
   const StepHeading = headingLevel === 2 ? "h2" : "h3";
-  const returnRoot = useRef<HTMLDivElement>(null);
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const origin = useRef({ x: 0, y: 0 });
-  const openMobile = useCallback(() => {
-    origin.current = { x: window.scrollX, y: window.scrollY };
-    setMobileOpen(true);
-  }, []);
-  const closeMobile = useCallback(() => setMobileOpen(false), []);
   const [state, setState] = useState<State>(INITIAL_STATE);
+  const [pendingId, setPendingId] = useState<string | null>(null);
+  const [direction, setDirection] = useState<1 | -1>(1);
+  const confirmTimer = useRef<number | null>(null);
   const [name, setName] = useState('');
   const [nameError, setNameError] = useState('');
   const [email, setEmail] = useState('');
@@ -296,38 +293,64 @@ export default function HeroQuestionnaire({ headingLevel = 3, enquiryNavigation 
   const emailPending = useRef(false);
   const [emailDeliveryError, setEmailDeliveryError] = useState('');
 
-  const goTo = useCallback((step: Step) => {
+  const reducedMotion = useReducedMotion();
+
+  const goTo = useCallback((step: Step, nextDirection: 1 | -1 = -1) => {
+    setDirection(nextDirection);
+    setPendingId(null);
     setState((s) => ({ ...s, step }));
   }, []);
 
+  const confirmThen = useCallback((id: string, action: () => void) => {
+    if (pendingId) return;
+    setPendingId(id);
+    const delay = reducedMotion ? 0 : 120;
+    if (confirmTimer.current) window.clearTimeout(confirmTimer.current);
+    confirmTimer.current = window.setTimeout(() => {
+      setDirection(1);
+      action();
+      setPendingId(null);
+    }, delay);
+  }, [pendingId, reducedMotion]);
+
   const selectService = useCallback((option: Option) => {
-    if (option.id === 'other') {
-      setState((s) => ({ ...s, service: option.id, serviceLabel: option.label, subservice: 'other', subserviceLabel: 'Other', step: 3 }));
-    } else {
-      setState((s) => ({ ...s, service: option.id, serviceLabel: option.label, step: 2 }));
-    }
-    fireGA4('questionnaire_started', { service: option.id });
-  }, []);
+    confirmThen(option.id, () => {
+      if (option.id === 'other') {
+        setState((s) => ({ ...s, service: option.id, serviceLabel: option.label, subservice: 'other', subserviceLabel: 'Other', step: 3 }));
+      } else {
+        setState((s) => ({ ...s, service: option.id, serviceLabel: option.label, step: 2 }));
+      }
+      fireGA4('questionnaire_started', { service: option.id });
+    });
+  }, [confirmThen]);
 
   const selectSubservice = useCallback((option: Option) => {
-    setState((s) => ({ ...s, subservice: option.id, subserviceLabel: option.label, step: 3 }));
-    fireGA4('questionnaire_step', { step_number: 2, step_1: state.service, step_2: option.id });
-  }, [state.service]);
+    confirmThen(option.id, () => {
+      setState((s) => ({ ...s, subservice: option.id, subserviceLabel: option.label, step: 3 }));
+      fireGA4('questionnaire_step', { step_number: 2, step_1: state.service, step_2: option.id });
+    });
+  }, [confirmThen, state.service]);
 
   const selectLocation = useCallback((option: Option) => {
-    setState((s) => ({ ...s, location: option.id, locationLabel: option.label, step: 4 }));
-    fireGA4('questionnaire_step', { step_number: 3, step_1: state.service, step_2: state.subservice });
-  }, [state.service, state.subservice]);
+    confirmThen(option.id, () => {
+      setState((s) => ({ ...s, location: option.id, locationLabel: option.label, step: 4 }));
+      fireGA4('questionnaire_step', { step_number: 3, step_1: state.service, step_2: state.subservice });
+    });
+  }, [confirmThen, state.service, state.subservice]);
 
   const selectProcessStatus = useCallback((option: Option) => {
-    setState((s) => ({ ...s, processStatus: option.id, processStatusLabel: option.label, step: 5 }));
-    fireGA4('questionnaire_step', { step_number: 4, step_1: state.service, step_2: state.subservice });
-  }, [state.service, state.subservice]);
+    confirmThen(option.id, () => {
+      setState((s) => ({ ...s, processStatus: option.id, processStatusLabel: option.label, step: 5 }));
+      fireGA4('questionnaire_step', { step_number: 4, step_1: state.service, step_2: state.subservice });
+    });
+  }, [confirmThen, state.service, state.subservice]);
 
   const selectTimeline = useCallback((option: Option) => {
-    setState((s) => ({ ...s, timeline: option.id, timelineLabel: option.label, step: 6 }));
-    fireGA4('questionnaire_step', { step_number: 5, step_1: state.service, step_2: state.subservice });
-  }, [state.service, state.subservice]);
+    confirmThen(option.id, () => {
+      setState((s) => ({ ...s, timeline: option.id, timelineLabel: option.label, step: 6 }));
+      fireGA4('questionnaire_step', { step_number: 5, step_1: state.service, step_2: state.subservice });
+    });
+  }, [confirmThen, state.service, state.subservice]);
 
   const handleSubmit = useCallback((event: React.MouseEvent<HTMLButtonElement>) => {
     if (emailPending.current) return;
@@ -369,39 +392,32 @@ export default function HeroQuestionnaire({ headingLevel = 3, enquiryNavigation 
   useLayoutEffect(() => {
     const changed = step !== previousStep.current;
     previousStep.current = step;
-    if (!changed || mobileOpen || !window.matchMedia('(min-width: 640px)').matches) return;
+    if (!changed) return;
     const heading = desktopRoot.current?.querySelector<HTMLElement>('.fpl-enquiry-step h2, .fpl-enquiry-step h3');
     if (heading) {
       heading.tabIndex = -1;
       heading.focus({ preventScroll: true });
     }
     desktopRoot.current?.querySelector<HTMLElement>('.overflow-y-auto')?.scrollTo({ top: 0, behavior: 'instant' });
-  }, [step, mobileOpen]);
-  const reducedMotion = useReducedMotion();
+  }, [step]);
 
-  const compact = (
-    <div ref={returnRoot} className="fpl-enquiry sm:hidden rounded-2xl border border-gray-100 bg-white p-4 shadow-[0_12px_50px_rgba(0,0,0,0.18)]">
-      <StepHeading className="mb-2 text-base font-semibold text-navy">What can we help you with?</StepHeading>
-      <span className="mb-3 inline-flex rounded-full border border-primary/20 bg-primary/8 px-2.5 py-1 text-xs font-semibold text-primary">Free initial enquiry</span>
-      {enquiryNavigation}
-      {step > 1 || submitted || whatsAppUrl ? (
-        <div className="flex min-h-[208px] flex-col justify-center gap-2">
-          <button type="button" onClick={openMobile} className="min-h-11 w-full rounded-xl bg-navy px-3 py-3 text-sm font-semibold text-white">Continue your enquiry</button>
-          <button type="button" onClick={() => { if (emailPending.current) return; setState(INITIAL_STATE); setSubmitted(false); setWhatsAppUrl(null); setName(''); setNameError(''); setEmail(''); setEmailError(''); setComments(''); }} disabled={emailOpened} className="min-h-11 w-full rounded-lg text-sm font-semibold text-gray-600 disabled:opacity-60">Start over</button>
-        </div>
-      ) : (
-        <div className="grid grid-cols-2 gap-2">
-          {SERVICES.map(option => (
-            <button key={option.id} type="button" aria-label={option.label + (option.sublabel ? ': ' + option.sublabel : '')} onClick={() => { selectService(option); openMobile(); }} className="flex min-h-16 min-w-0 items-center gap-2 rounded-xl border border-gray-200 bg-white p-2 text-left text-xs font-semibold text-navy shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">
-              <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-red-50 text-primary">{option.icon}</span>
-              <span className="min-w-0 break-words">{option.label}</span>
-            </button>
-          ))}
-        </div>
-      )}
+  const crumbs: EnquiryCrumb[] = [];
+  if (state.serviceLabel) crumbs.push({ label: state.serviceLabel, step: 1 });
+  if (state.subserviceLabel && state.service !== 'other') crumbs.push({ label: state.subserviceLabel, step: 2 });
+  if (state.locationLabel) crumbs.push({ label: state.locationLabel, step: 3 });
+  if (state.processStatusLabel) crumbs.push({ label: state.processStatusLabel, step: 4 });
+  if (state.timelineLabel) crumbs.push({ label: state.timelineLabel, step: 5 });
+
+  const cardClass = "fpl-enquiry bg-white rounded-[14px] shadow-[0_10px_30px_rgba(15,23,42,0.08)] border border-[#E2E8F0] overflow-hidden flex flex-col sm:max-h-[680px]";
+  const enquirySummary = (
+    <div className="mt-4 rounded-[12px] border border-[#E2E8F0] bg-slate-50 p-3 text-left space-y-1">
+      <p className="mb-2 text-xs font-semibold text-navy">Your enquiry summary</p>
+      <p className="text-xs text-gray-600"><span className="font-semibold text-gray-800">Service: </span>{state.service === 'other' ? state.serviceLabel : `${state.serviceLabel} — ${state.subserviceLabel}`}</p>
+      <p className="text-xs text-gray-600"><span className="font-semibold text-gray-800">Location: </span>{state.locationLabel}</p>
+      <p className="text-xs text-gray-600"><span className="font-semibold text-gray-800">Status: </span>{state.processStatusLabel}</p>
+      <p className="text-xs text-gray-600"><span className="font-semibold text-gray-800">Timeline: </span>{state.timelineLabel}</p>
     </div>
   );
-  const cardClass = "fpl-enquiry bg-white rounded-2xl shadow-[0_12px_50px_rgba(0,0,0,0.18)] border border-gray-100 overflow-hidden flex flex-col " + (mobileOpen ? "h-auto" : "h-[660px] sm:h-[680px]");
   const content = submitted || whatsAppUrl ? (
       <motion.div 
         initial={reducedMotion ? false : { opacity: 0.96, y: 6 }}
@@ -410,19 +426,25 @@ export default function HeroQuestionnaire({ headingLevel = 3, enquiryNavigation 
         className={cardClass}
       >
           <div className="h-1 w-full bg-primary shrink-0" />
-          <div className={mobileOpen ? "p-8 text-center" : "p-8 text-center min-h-0 flex-1 overflow-y-auto"}>
-        <div className="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">
+          <div className="p-6 text-center sm:max-h-[680px] sm:overflow-y-auto sm:p-8">
+        <motion.div
+          initial={reducedMotion ? false : { scale: 0.86, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ duration: reducedMotion ? 0 : 0.22, ease: [0.2, 0.75, 0.3, 1] }}
+          className="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4"
+        >
           <svg viewBox="0 0 24 24" fill="none" stroke="#AB1604" strokeWidth={2} className="w-7 h-7">
             <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
-        </div>
+        </motion.div>
         <p className="text-base font-semibold text-gray-800 mb-1">{whatsAppUrl ? 'Complete your enquiry in WhatsApp' : 'Message sent successfully'}</p>
-        <p className="text-sm text-gray-500">{whatsAppUrl ? 'Your draft is ready. Press Send in WhatsApp to complete your enquiry.' : 'A specialist will reply in under an hour.'}</p>
+        <p className="text-sm text-gray-500">{whatsAppUrl ? 'Your draft is ready. Press Send in WhatsApp to complete your enquiry.' : 'A specialist will reply as soon as availability allows.'}</p>
+          {enquirySummary}
           {whatsAppUrl && (
-            <a href={whatsAppUrl} target="_blank" rel="noopener noreferrer" className="block mt-4 text-sm font-semibold text-primary underline">Open WhatsApp</a>
+            <a href={whatsAppUrl} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex min-h-11 items-center justify-center rounded-[12px] bg-[#25d366] px-4 text-sm font-bold text-navy">Open WhatsApp</a>
           )}
         <button
-          onClick={() => { setState(INITIAL_STATE); setSubmitted(false); setWhatsAppUrl(null); setName(''); setNameError(''); setEmail(''); setEmailError(''); setComments(''); }}
+          onClick={() => { setState(INITIAL_STATE); setSubmitted(false); setWhatsAppUrl(null); setName(''); setNameError(''); setEmail(''); setEmailError(''); setComments(''); setPendingId(null); }}
           className="mt-6 text-xs text-gray-600 hover:text-gray-600 underline"
         >
           Start over
@@ -434,27 +456,40 @@ export default function HeroQuestionnaire({ headingLevel = 3, enquiryNavigation 
         className={cardClass}
       >
         <div className="h-1 w-full bg-primary shrink-0" />
-        <div className={`${mobileOpen ? "" : "min-h-0 flex-1 overflow-y-auto"} ${step === 1 && enquiryNavigation ? "p-4 sm:p-6" : "p-6"}`}>
+        <div className={`sm:min-h-0 sm:flex-1 sm:overflow-y-auto ${step === 1 && enquiryNavigation ? "p-3 sm:p-5" : "p-4 sm:p-6"}`}>
       <EnquiryProgress
         current={state.service === 'other' && step >= 3 ? step - 1 : step}
         total={state.service === 'other' && step >= 3 ? 5 : 6}
         label={['Service', 'Service details', 'Location', 'Current situation', 'Timeline', 'Contact'][step - 1]}
         selected={step === 2 ? state.serviceLabel : step === 3 ? (state.service === 'other' ? state.serviceLabel : state.subserviceLabel) : step === 4 ? state.locationLabel : step === 5 ? state.processStatusLabel : step === 6 ? state.timelineLabel : undefined}
+        crumbs={crumbs}
+        onJump={(target) => goTo(target as Step, -1)}
+        hideOnFirstStep
       />
-      <div key={step} className="fpl-enquiry-step">
+      <AnimatePresence mode="wait" custom={direction} initial={false}>
+      <motion.div
+        key={step}
+        className="fpl-enquiry-step"
+        custom={direction}
+        initial={reducedMotion ? false : { opacity: 0, x: direction * 28 }}
+        animate={{ opacity: 1, x: 0 }}
+        exit={reducedMotion ? undefined : { opacity: 0, x: direction * -28 }}
+        transition={{ duration: reducedMotion ? 0 : 0.2, ease: [0.2, 0.72, 0.3, 1] }}
+      >
 
       {/* ── Step 1 ── */}
       {step === 1 && (
         <div>
           <StepHeading className="text-base font-semibold text-gray-900 mb-2">What can we help you with?</StepHeading>
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary/8 border border-primary/20 text-primary text-xs font-semibold mb-4">
+          <p className="mb-3 text-sm text-slate-500 sm:hidden">Free initial enquiry</p>
+          <span className="mb-4 hidden items-center gap-1.5 rounded-full border border-primary/20 bg-primary/8 px-2.5 py-1 text-xs font-semibold text-primary sm:inline-flex">
             <svg viewBox="0 0 24 24" fill="currentColor" className="w-3 h-3"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
             Free initial enquiry
           </span>
           {enquiryNavigation}
-          <div className="space-y-2">
-            {SERVICES.map((s, i) => (
-              <OptionButton key={s.id} option={s} onClick={() => selectService(s)} index={i} />
+          <div className="space-y-1.5 sm:space-y-2">
+            {SERVICES.map((s) => (
+              <OptionButton key={s.id} option={s} onClick={() => selectService(s)} selected={pendingId === s.id} />
             ))}
           </div>
         </div>
@@ -480,8 +515,8 @@ export default function HeroQuestionnaire({ headingLevel = 3, enquiryNavigation 
             <p className="text-xs text-gray-600 mb-2">Scroll to see all immigration services.</p>
           )}
           <div className="space-y-2">
-            {(SUB_SERVICES[state.service] || []).map((s, i) => (
-              <OptionButton key={s.id} option={s} onClick={() => selectSubservice(s)} index={i} />
+            {(SUB_SERVICES[state.service] || []).map((s) => (
+              <OptionButton key={s.id} option={s} onClick={() => selectSubservice(s)} selected={pendingId === s.id} />
             ))}
           </div>
         </div>
@@ -497,8 +532,8 @@ export default function HeroQuestionnaire({ headingLevel = 3, enquiryNavigation 
             Free initial enquiry
           </span>
           <div className="space-y-2">
-            {LOCATION_OPTIONS.map((s, i) => (
-              <OptionButton key={s.id} option={s} onClick={() => selectLocation(s)} index={i} />
+            {LOCATION_OPTIONS.map((s) => (
+              <OptionButton key={s.id} option={s} onClick={() => selectLocation(s)} selected={pendingId === s.id} />
             ))}
           </div>
         </div>
@@ -514,8 +549,8 @@ export default function HeroQuestionnaire({ headingLevel = 3, enquiryNavigation 
             Free initial enquiry
           </span>
           <div className="space-y-2">
-            {PROCESS_STATUS_OPTIONS.map((s, i) => (
-              <OptionButton key={s.id} option={s} onClick={() => selectProcessStatus(s)} index={i} />
+            {PROCESS_STATUS_OPTIONS.map((s) => (
+              <OptionButton key={s.id} option={s} onClick={() => selectProcessStatus(s)} selected={pendingId === s.id} />
             ))}
           </div>
         </div>
@@ -531,8 +566,8 @@ export default function HeroQuestionnaire({ headingLevel = 3, enquiryNavigation 
             Free initial enquiry
           </span>
           <div className="space-y-2">
-            {TIMELINE_OPTIONS.map((s, i) => (
-              <OptionButton key={s.id} option={s} onClick={() => selectTimeline(s)} index={i} />
+            {TIMELINE_OPTIONS.map((s) => (
+              <OptionButton key={s.id} option={s} onClick={() => selectTimeline(s)} selected={pendingId === s.id} />
             ))}
           </div>
         </div>
@@ -665,18 +700,14 @@ export default function HeroQuestionnaire({ headingLevel = 3, enquiryNavigation 
           </button>
         </div>
       )}
-      </div>
+      </motion.div>
+      </AnimatePresence>
         </div>
       </div>
   );
   return (
     <EnquiryTouchFeedback>
-      {compact}
-      {mobileOpen ? (
-        <MobileEnquiryDialog onClose={closeMobile} step={step} returnRoot={returnRoot} origin={origin}>{content}</MobileEnquiryDialog>
-      ) : (
-        <div ref={desktopRoot} className="hidden sm:block">{content}</div>
-      )}
+      <div ref={desktopRoot}>{content}</div>
     </EnquiryTouchFeedback>
   );
 }

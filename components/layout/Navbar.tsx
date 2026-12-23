@@ -88,7 +88,7 @@ export default function Navbar() {
 
   return (
     <>
-      <nav aria-label="Main navigation" className={`${theme.glass.light} sticky top-0 z-[100] ${theme.transition.default} ${isScrolled ? theme.shadow.lg : theme.shadow.sm}`}>
+      <nav aria-label="Main navigation" className={`sticky top-0 z-[100] transition-[background-color,border-color,box-shadow,backdrop-filter] duration-200 motion-reduce:transition-none ${isScrolled ? 'border-b border-[#E2E8F0] bg-white/90 shadow-[0_1px_0_rgba(15,23,42,0.04)] backdrop-blur-md' : 'border-b border-transparent bg-[#f7f7f7]/80 backdrop-blur-md'}`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             {/* Logo */}

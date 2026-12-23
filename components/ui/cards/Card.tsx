@@ -15,11 +15,11 @@ export default function Card({ children, className = '', padding = 'md', glass =
   };
 
   const baseClasses = glass 
-    ? `bg-white/50 backdrop-blur-md border border-white/20 ${theme.shadow.xl}` 
-    : `bg-white border border-gray-200 ${theme.shadow.md}`;
+    ? `bg-white border border-[#E2E8F0] shadow-[0_1px_2px_rgba(15,23,42,0.04)]` 
+    : `bg-white border border-[#E2E8F0] shadow-[0_1px_2px_rgba(15,23,42,0.04)]`;
 
   return (
-    <div className={`${baseClasses} ${theme.radius.xl} hover:${theme.shadow['2xl']} ${theme.transition.all} ${paddingClasses[padding]} ${className}`}>
+    <div className={`${baseClasses} rounded-[14px] hover:border-primary/40 hover:shadow-[0_8px_24px_rgba(15,23,42,0.06)] ${theme.transition.all} ${paddingClasses[padding]} ${className}`}>
       {children}
     </div>
   );

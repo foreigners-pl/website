@@ -58,7 +58,7 @@ export default function CategoryCTA({ category }: CategoryCTAProps) {
   };
 
   return (
-    <div className="bg-white rounded-lg border border-gray-200 p-4 shadow-sm hover:shadow-md transition-shadow">
+    <div className="rounded-[14px] border border-[#E2E8F0] bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-shadow hover:shadow-md">
       <h3 className="text-base font-semibold text-gray-900 mb-1.5">{cta.title}</h3>
       <p className="text-xs text-gray-600 mb-3">{cta.description}</p>
       <Button href={cta.link} variant="primary" size="sm" className="w-full justify-center text-sm">
