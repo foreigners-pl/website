@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import BlogLinkPending from '@/components/blog/BlogLinkPending';
 import BlogCard from '@/components/blog/BlogCard';
 import { BlogPost } from '@/lib/blog';
 
@@ -20,9 +21,10 @@ export default function RelatedPostsSection({ posts }: RelatedPostsSectionProps)
       <div className="mt-6 text-center">
         <Link
           href="/blog"
-          className="inline-block px-6 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium rounded-full transition-colors"
+          className="relative inline-block px-6 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium rounded-full transition-colors"
         >
           See All
+          <BlogLinkPending />
         </Link>
       </div>
     </div>

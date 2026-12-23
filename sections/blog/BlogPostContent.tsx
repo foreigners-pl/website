@@ -5,6 +5,7 @@ import remarkGfm from 'remark-gfm';
 import rehypeRaw from 'rehype-raw';
 import rehypeSanitize from 'rehype-sanitize';
 import Link from 'next/link';
+import BlogLinkPending from '@/components/blog/BlogLinkPending';
 import { BlogPost, formatDate, employerEditorialCover } from '@/lib/blog';
 
 interface BlogPostContentProps {
@@ -30,18 +31,20 @@ export default function BlogPostContent({ post }: BlogPostContentProps) {
             <Link 
               key={cat.category.id}
               href={`/blog/category/${cat.category.slug}`}
-              className="inline-block px-3 py-1 rounded-full bg-red-50 text-red-600 text-xs font-semibold hover:bg-red-100 transition-colors"
+              className="relative inline-block px-3 py-1 rounded-full bg-red-50 text-red-600 text-xs font-semibold hover:bg-red-100 transition-colors"
             >
               {cat.category.name}
+              <BlogLinkPending />
             </Link>
           ))}
         </div>
       ) : post.category && (
         <Link 
           href={`/blog/category/${post.category.slug}`}
-          className="inline-block px-3 py-1 rounded-full bg-red-50 text-red-600 text-xs font-semibold mb-4 hover:bg-red-100 transition-colors"
+          className="relative inline-block px-3 py-1 rounded-full bg-red-50 text-red-600 text-xs font-semibold mb-4 hover:bg-red-100 transition-colors"
         >
           {post.category.name}
+          <BlogLinkPending />
         </Link>
       )}
 

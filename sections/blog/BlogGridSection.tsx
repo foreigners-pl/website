@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import BlogLinkPending from '@/components/blog/BlogLinkPending';
 import BlogCard from '@/components/blog/BlogCard';
 import { BlogPost } from '@/lib/blog';
 
@@ -13,7 +14,7 @@ export default function BlogGridSection({ posts }: BlogGridSectionProps) {
         <p className="text-lg text-gray-500">
           No articles in this category yet.
         </p>
-        <Link href="/blog" className="mt-4 inline-flex font-semibold text-primary hover:underline">Browse all articles</Link>
+        <Link href="/blog" className="relative mt-4 inline-flex font-semibold text-primary hover:underline">Browse all articles<BlogLinkPending /></Link>
       </div>
     );
   }

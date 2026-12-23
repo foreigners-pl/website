@@ -19,6 +19,48 @@ type Office = {
   mapEmbed: string;
 };
 
+
+function OfficeMap({ office }: { office: Office }) {
+  const [state, setState] = useState<'loading' | 'received' | 'slow'>('loading');
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => {
+    timer.current = setTimeout(() => setState(s => s === 'loading' ? 'slow' : s), 12000);
+    return () => { if (timer.current) clearTimeout(timer.current); };
+  }, []);
+  const mapLink = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(office.name === 'Other' ? 'Poland' : office.address);
+  return (
+    <>
+      <iframe
+        src={office.mapEmbed}
+        width="100%"
+        height="100%"
+        className="block min-h-[260px] lg:min-h-[320px]"
+        style={{ border: 0 }}
+        allowFullScreen
+        referrerPolicy="no-referrer-when-downgrade"
+        title={`${office.name} Office Location`}
+        onLoad={() => { if (timer.current) clearTimeout(timer.current); setState('received'); }}
+      />
+      {state === 'loading' && (
+        <div className="pointer-events-none absolute inset-0 grid place-items-center bg-gray-50/95 p-6 text-center">
+          <div className="space-y-3">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="mx-auto size-9 text-navy"><path strokeLinecap="round" strokeLinejoin="round" d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            <p className="text-sm font-semibold text-navy" role="status" aria-live="polite">Loading map…</p>
+            <div aria-hidden="true" className="relative mx-auto h-1.5 w-32 overflow-hidden rounded-full bg-gray-200"><span className="fpl-map-loading absolute inset-y-0 left-0 w-1/3 rounded-full bg-primary"/></div>
+            <a href={mapLink} target="_blank" rel="noopener noreferrer" className="pointer-events-auto text-xs font-semibold text-primary underline underline-offset-2">Open in Google Maps</a>
+          </div>
+        </div>
+      )}
+      {state === 'slow' && (
+        <div className="pointer-events-none absolute inset-x-2 bottom-2 rounded-lg bg-white/95 p-3 text-center text-xs text-gray-700 shadow">
+          <p role="status" aria-live="polite">The embedded map is taking longer than expected.</p>
+          <a href={mapLink} target="_blank" rel="noopener noreferrer" className="pointer-events-auto mt-1 inline-block font-semibold text-primary underline underline-offset-2">Open in Google Maps</a>
+        </div>
+      )}
+    </>
+  );
+}
+
 export default function OfficesSection() {
   const [activeTab, setActiveTab] = useState<'warsaw' | 'katowice' | 'other'>('warsaw');
 
@@ -115,19 +157,8 @@ export default function OfficesSection() {
 
             {/* Right Column - Map */}
             <SlideIn direction="right" delay={0.3}>
-              <div ref={mapContainer} className={`w-full h-full min-h-[260px] lg:min-h-[320px] ${theme.radius.lg} overflow-hidden ${theme.shadow.lg}`}>
-                {mapIsNear && (
-                  <iframe
-                    src={currentOffice.mapEmbed}
-                    width="100%"
-                    height="100%"
-                    className="block min-h-[260px] lg:min-h-[320px]"
-                    style={{ border: 0 }}
-                    allowFullScreen
-                    referrerPolicy="no-referrer-when-downgrade"
-                    title={`${currentOffice.name} Office Location`}
-                  />
-                )}
+              <div ref={mapContainer} className={`relative w-full h-full min-h-[260px] lg:min-h-[320px] ${theme.radius.lg} overflow-hidden ${theme.shadow.lg}`}>
+                {mapIsNear && <OfficeMap key={activeTab} office={currentOffice} />}
                 <noscript>
                   <iframe
                     src={currentOffice.mapEmbed}

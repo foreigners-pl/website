@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import BlogLinkPending from '@/components/blog/BlogLinkPending';
 import { BlogPost, formatDate, extractFirstImage, employerEditorialCover } from '@/lib/blog';
 
 interface BlogCardProps {
@@ -13,7 +14,8 @@ export default function BlogCard({ post }: BlogCardProps) {
   const imageUrl = post.featured_image || editorialCover || extractFirstImage(post.content);
 
   return (
-    <Link href={`/blog/${post.slug}`} aria-label={post.title} className="group block h-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
+    <Link href={`/blog/${post.slug}`} aria-label={post.title} className="relative group block h-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
+      <BlogLinkPending />
       <article className="h-full bg-white rounded-lg overflow-hidden border border-gray-200 shadow-sm flex flex-col transition-shadow duration-200 motion-safe:group-hover:shadow-md">
         {/* Featured Image with 5:3 aspect ratio */}
         {imageUrl ? (

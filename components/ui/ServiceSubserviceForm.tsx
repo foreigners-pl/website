@@ -1,8 +1,11 @@
 'use client';
 import { trackWhatsAppHandoff } from '@/lib/track-traffic';
 
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useRef, useLayoutEffect } from 'react';
 import { SUB_SERVICES } from '@/lib/data/serviceOptions';
+import { MobileEnquiryDialog } from './MobileEnquiryDialog';
+import { EnquiryTouchFeedback } from './EnquiryTouchFeedback';
+import { EnquiryProgress } from './EnquiryProgress';
 
 // Types from HeroQuestionnaire
 interface Option {
@@ -147,30 +150,6 @@ function fireGA4(eventName: string, params: Record<string, string | number | boo
 }
 
 // Sub-components
-function ProgressDots({ current, total }: { current: number; total: number }) {
-  return (
-    <div className="flex items-center justify-center gap-2 mb-5">
-      {Array.from({ length: total }).map((_, i) => {
-        const stepNum = i + 1;
-        const isComplete = stepNum < current;
-        const isCurrent = stepNum === current;
-        return (
-          <div
-            key={i}
-            className={`rounded-full transition-all duration-300 ${
-              isComplete
-                ? 'w-2 h-2 bg-[#00b67a]'
-                : isCurrent
-                ? 'w-6 h-2 bg-primary'
-                : 'w-2 h-2 bg-gray-200'
-            }`}
-          />
-        );
-      })}
-    </div>
-  );
-}
-
 function OptionButton({
   option,
   onClick,
@@ -181,7 +160,7 @@ function OptionButton({
   return (
     <button
       onClick={onClick}
-      className="w-full flex items-center gap-3 px-4 py-3.5 rounded-xl border border-gray-200 bg-white shadow-[0_2px_8px_rgba(0,0,0,0.08)] hover:border-primary hover:bg-red-50/50 hover:shadow-[0_4px_16px_rgba(171,22,4,0.12)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:scale-[0.98] transition-all duration-150 text-left group"
+      className="w-full flex items-center gap-3 px-4 py-3.5 rounded-xl border border-gray-200 bg-white shadow-[0_2px_8px_rgba(0,0,0,0.08)] hover:border-primary hover:bg-red-50/50 hover:shadow-[0_4px_16px_rgba(171,22,4,0.12)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-all duration-150 motion-reduce:transition-none text-left group"
     >
       <span className="flex-shrink-0 w-9 h-9 rounded-lg bg-red-50 flex items-center justify-center text-primary transition-colors duration-150">
         {option.icon}
@@ -199,11 +178,12 @@ function OptionButton({
   );
 }
 
-function BackButton({ onClick }: { onClick: () => void }) {
+function BackButton({ onClick, disabled = false }: { onClick: () => void; disabled?: boolean }) {
   return (
     <button
       onClick={onClick}
-      className="flex items-center gap-1.5 text-xs text-gray-400 hover:text-gray-600 transition-colors duration-150 mb-4"
+      disabled={disabled}
+      className="flex items-center gap-1.5 text-xs text-gray-600 hover:text-primary transition-colors duration-150 mb-4 disabled:cursor-wait disabled:opacity-60"
     >
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="w-3.5 h-3.5">
         <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
@@ -219,6 +199,14 @@ interface ServiceSubserviceFormProps {
 }
 
 export default function ServiceSubserviceForm({ service, title }: ServiceSubserviceFormProps) {
+  const returnRoot = useRef<HTMLDivElement>(null);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const origin = useRef({ x: 0, y: 0 });
+  const openMobile = useCallback(() => {
+    origin.current = { x: window.scrollX, y: window.scrollY };
+    setMobileOpen(true);
+  }, []);
+  const closeMobile = useCallback(() => setMobileOpen(false), []);
   const [state, setState] = useState<State>({
     step: 1,
     service: service,
@@ -240,6 +228,7 @@ export default function ServiceSubserviceForm({ service, title }: ServiceSubserv
   const [submitted, setSubmitted] = useState(false);
   const [whatsAppUrl, setWhatsAppUrl] = useState<string | null>(null);
   const [emailOpened, setEmailOpened] = useState(false);
+  const emailPending = useRef(false);
   const [emailDeliveryError, setEmailDeliveryError] = useState('');
 
   const goTo = useCallback((step: 1 | 2 | 3 | 4 | 5) => {
@@ -267,6 +256,7 @@ export default function ServiceSubserviceForm({ service, title }: ServiceSubserv
   }, [service, state.subservice]);
 
   const handleWhatsApp = useCallback((event: React.MouseEvent<HTMLButtonElement>) => {
+    if (emailPending.current) return;
     if (!name.trim()) {
       setNameError('Please enter your name.');
       return;
@@ -296,6 +286,7 @@ export default function ServiceSubserviceForm({ service, title }: ServiceSubserv
   }, [name, comments, state]);
 
   const handleEmail = useCallback(async () => {
+    if (emailPending.current) return;
     let hasError = false;
     if (!name.trim()) {
       setNameError('Please enter your name.');
@@ -309,7 +300,8 @@ export default function ServiceSubserviceForm({ service, title }: ServiceSubserv
     setNameError('');
     setEmailError('');
     setEmailDeliveryError('');
-    setEmailOpened(true);
+    emailPending.current = true;
+              setEmailOpened(true);
 
     try {
       const response = await fetch('/api/questionnaire-email', {
@@ -334,16 +326,36 @@ export default function ServiceSubserviceForm({ service, title }: ServiceSubserv
       }
     } catch {
       setEmailDeliveryError('We could not confirm your email enquiry. Try again, or contact us on WhatsApp or at connect@foreigners.pl.');
-    }
-
-    setEmailOpened(false);
+              } finally {
+                emailPending.current = false;
+                setEmailOpened(false);
+              }
   }, [name, email, comments, state]);
 
   const { step } = state;
+  const desktopRoot = useRef<HTMLDivElement>(null);
+  const previousStep = useRef(step);
+  useLayoutEffect(() => {
+    const changed = step !== previousStep.current;
+    previousStep.current = step;
+    if (!changed || mobileOpen || !window.matchMedia('(min-width: 640px)').matches) return;
+    const heading = desktopRoot.current?.querySelector<HTMLElement>('.fpl-enquiry-step h2, .fpl-enquiry-step h3');
+    if (heading) {
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+    }
+    desktopRoot.current?.querySelector<HTMLElement>('.overflow-y-auto')?.scrollTo({ top: 0, behavior: 'instant' });
+  }, [step, mobileOpen]);
 
-  if (submitted || whatsAppUrl) {
-    return (
-      <div className="bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden">
+  const compact = (
+    <div ref={returnRoot} className="fpl-enquiry sm:hidden rounded-2xl border border-gray-100 bg-white p-4 shadow-xl">
+      <h3 className="mb-2 text-base font-semibold text-navy">How can we help with {SERVICE_LABELS[service] || service}?</h3>
+      <p className="mb-3 text-xs font-semibold text-primary">Free initial enquiry</p>
+      <button type="button" onClick={openMobile} className="min-h-12 w-full rounded-xl bg-navy px-4 py-3 text-sm font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">{step > 1 || submitted || whatsAppUrl ? 'Continue your enquiry' : 'Choose a service'}</button>
+    </div>
+  );
+  const content = submitted || whatsAppUrl ? (
+      <div className="fpl-enquiry bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden">
         <div className="h-1 w-full bg-primary" />
         <div className="p-8 text-center">
         <div className="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">
@@ -384,14 +396,17 @@ export default function ServiceSubserviceForm({ service, title }: ServiceSubserv
         </button>
         </div>
       </div>
-    );
-  }
-
-  return (
-    <div className="bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden">
+    ) : (
+    <div className="fpl-enquiry bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden">
       <div className="h-1 w-full bg-primary" />
       <div className="p-6">
-      <ProgressDots current={step} total={5} />
+      <EnquiryProgress
+        current={step}
+        total={5}
+        label={['Service details', 'Location', 'Current situation', 'Timeline', 'Contact'][step - 1]}
+        selected={step === 2 ? state.subserviceLabel : step === 3 ? state.locationLabel : step === 4 ? state.processStatusLabel : step === 5 ? state.timelineLabel : undefined}
+      />
+      <div key={step} className="fpl-enquiry-step">
 
       {/* Step 1 - Subservice Selection */}
       {step === 1 && (
@@ -410,7 +425,7 @@ export default function ServiceSubserviceForm({ service, title }: ServiceSubserv
           {service === 'immigration' && (
             <p className="text-xs text-gray-600 mb-2">Scroll to see all immigration services.</p>
           )}
-          <div className={service === 'immigration' ? 'space-y-2 max-h-[420px] overflow-y-auto overscroll-contain pr-1' : 'space-y-2'}>
+          <div className={service === 'immigration' ? (mobileOpen ? 'space-y-2' : 'space-y-2 max-h-[420px] overflow-y-auto overscroll-contain pr-1') : 'space-y-2'}>
             {(SUB_SERVICES[service] || []).map((s) => (
               <OptionButton key={s.id} option={s} onClick={() => selectSubservice(s)} />
             ))}
@@ -421,7 +436,7 @@ export default function ServiceSubserviceForm({ service, title }: ServiceSubserv
       {/* Step 2 - Location */}
       {step === 2 && (
         <div>
-          <BackButton onClick={() => goTo(1)} />
+          <BackButton disabled={emailOpened} onClick={() => goTo(1)} />
           <h3 className="text-base font-semibold text-gray-900 mb-2">Are you currently in Poland?</h3>
           <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary/8 border border-primary/20 text-primary text-xs font-semibold mb-4">
             <svg viewBox="0 0 24 24" fill="currentColor" className="w-3 h-3"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
@@ -438,7 +453,7 @@ export default function ServiceSubserviceForm({ service, title }: ServiceSubserv
       {/* Step 3 - Process Status */}
       {step === 3 && (
         <div>
-          <BackButton onClick={() => goTo(2)} />
+          <BackButton disabled={emailOpened} onClick={() => goTo(2)} />
           <h3 className="text-base font-semibold text-gray-900 mb-2">Where are you in the process?</h3>
           <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary/8 border border-primary/20 text-primary text-xs font-semibold mb-4">
             <svg viewBox="0 0 24 24" fill="currentColor" className="w-3 h-3"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
@@ -455,7 +470,7 @@ export default function ServiceSubserviceForm({ service, title }: ServiceSubserv
       {/* Step 4 - Timeline */}
       {step === 4 && (
         <div>
-          <BackButton onClick={() => goTo(3)} />
+          <BackButton disabled={emailOpened} onClick={() => goTo(3)} />
           <h3 className="text-base font-semibold text-gray-900 mb-2">How soon do you need us to get started?</h3>
           <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary/8 border border-primary/20 text-primary text-xs font-semibold mb-4">
             <svg viewBox="0 0 24 24" fill="currentColor" className="w-3 h-3"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
@@ -472,7 +487,7 @@ export default function ServiceSubserviceForm({ service, title }: ServiceSubserv
       {/* Step 5 - Contact Info */}
       {step === 5 && (
         <div>
-          <BackButton onClick={() => goTo(4)} />
+          <BackButton disabled={emailOpened} onClick={() => goTo(4)} />
           <h3 className="text-base font-semibold text-gray-900 mb-2">Almost done — let's talk.</h3>
           <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary/8 border border-primary/20 text-primary text-xs font-semibold mb-4">
             <svg viewBox="0 0 24 24" fill="currentColor" className="w-3 h-3"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
@@ -481,6 +496,7 @@ export default function ServiceSubserviceForm({ service, title }: ServiceSubserv
 
           {/* Summary */}
           <div className="bg-gray-50 rounded-xl p-3 mb-4 space-y-1">
+            <p className="mb-2 text-xs font-semibold text-navy">Your enquiry so far</p>
             <p className="text-xs text-gray-500">
               <span className="font-semibold text-gray-700">Service: </span>
               {state.serviceLabel} — {state.subserviceLabel}
@@ -534,20 +550,34 @@ export default function ServiceSubserviceForm({ service, title }: ServiceSubserv
       </div>
           <button
             onClick={handleWhatsApp}
-            className="w-full py-3.5 rounded-xl bg-[#25d366] text-navy text-sm font-bold tracking-wide hover:-translate-y-px hover:shadow-[0_4px_20px_rgba(37,211,102,0.4)] transition-all duration-150"
+            disabled={emailOpened}
+            className="w-full py-3.5 rounded-xl bg-[#25d366] text-navy text-sm font-bold tracking-wide disabled:cursor-wait disabled:opacity-60 hover:-translate-y-px hover:shadow-[0_4px_20px_rgba(37,211,102,0.4)] transition-all duration-150"
           >
             Message us on WhatsApp
           </button>
 
           <button
             onClick={handleEmail}
-            className="w-full mt-3 py-3.5 rounded-xl border border-gray-200 text-gray-700 text-sm font-bold text-center hover:bg-gray-50 hover:border-gray-300 transition-all duration-150"
+            disabled={emailOpened}
+            aria-busy={emailOpened}
+            className="w-full mt-3 py-3.5 rounded-xl border border-gray-200 text-gray-700 text-sm font-bold text-center hover:bg-gray-50 hover:border-gray-300 transition-all duration-150 disabled:cursor-wait disabled:opacity-80"
           >
-            {emailOpened ? 'Sending…' : 'Send us an email'}
+            {emailOpened ? <span role="status" className="inline-flex items-center justify-center gap-2"><span aria-hidden="true" className="fpl-enquiry-spinner size-4 rounded-full border-2 border-current border-r-transparent" />Sending your enquiry…</span> : 'Send us an email'}
           </button>
         </div>
       )}
       </div>
+      </div>
     </div>
+  );
+  return (
+    <EnquiryTouchFeedback>
+      {compact}
+      {mobileOpen ? (
+        <MobileEnquiryDialog onClose={closeMobile} step={step} returnRoot={returnRoot} origin={origin}>{content}</MobileEnquiryDialog>
+      ) : (
+        <div ref={desktopRoot} className="hidden sm:block">{content}</div>
+      )}
+    </EnquiryTouchFeedback>
   );
 }

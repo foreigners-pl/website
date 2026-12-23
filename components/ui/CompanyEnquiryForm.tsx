@@ -83,7 +83,7 @@ export default function CompanyEnquiryForm({ initialAssistance, locale = 'en' }:
       <div className="bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden">
         <div className="h-1 w-full bg-primary" />
         <div className="p-8 text-center text-gray-800">
-          <p className="text-lg font-bold mb-2">{whatsAppUrl ? t("Complete your enquiry in WhatsApp", "Dokończ wysyłanie zapytania w WhatsApp") : t("Company enquiry submitted", "Zapytanie zostało wysłane")}</p>
+          <p role="status" className="text-lg font-bold mb-2">{whatsAppUrl ? t("Complete your enquiry in WhatsApp", "Dokończ wysyłanie zapytania w WhatsApp") : t("Company enquiry submitted", "Zapytanie zostało wysłane")}</p>
           <p className="text-sm text-gray-500">{whatsAppUrl ? t("Your draft includes the company details. Press Send in WhatsApp to complete your enquiry.", "Wiadomość zawiera dane firmy. Naciśnij Wyślij w WhatsApp, aby wysłać zapytanie.") : t("Thank you. Our team will review your message and get back to you.", "Dziękujemy. Nasz zespół zapozna się z wiadomością i skontaktuje się z Tobą.")}</p>
           {whatsAppUrl && <a href={whatsAppUrl} target="_blank" rel="noopener noreferrer" className="block mt-4 text-sm font-semibold text-primary underline">{t("Open WhatsApp", "Otwórz WhatsApp")}</a>}
           <button type="button" onClick={reset} className="mt-6 text-sm text-gray-600 underline">{t("Start over", "Wypełnij ponownie")}</button>
@@ -98,7 +98,7 @@ export default function CompanyEnquiryForm({ initialAssistance, locale = 'en' }:
       <div className="p-5 sm:p-8">
         <h3 className="text-lg font-bold mb-1 text-gray-900">{t("Request a Company Quote", "Poproś o wycenę dla firmy")}</h3>
         <p className="text-sm text-gray-500 mb-4">{t("Tell us what your HR team needs. We can discuss the appropriate cooperation model.", "Opisz potrzeby swojego działu HR. Omówimy odpowiedni zakres współpracy.")}</p>
-        <div className="space-y-3">
+        <div className="space-y-3" aria-busy={busy}>
           <div>
             <label className={labelClass} htmlFor="b2b-name">{t("Contact name *", "Imię i nazwisko *")}</label>
             <input id="b2b-name" required aria-required="true" autoComplete="name" maxLength={100} value={fields.name} onChange={e => update('name', e.target.value)} placeholder={t("Your full name", "Imię i nazwisko")} className={fieldClass} />
@@ -137,6 +137,7 @@ export default function CompanyEnquiryForm({ initialAssistance, locale = 'en' }:
           </div>
           <p className="text-xs text-gray-500">{t("Please do not include employee passports or personal identification details. See our ", "Nie podawaj numerów paszportów ani innych danych identyfikacyjnych pracowników. Zobacz naszą ")}<a className="text-primary underline" href="/privacy-policy">{t("Privacy Policy", "politykę prywatności (EN)")}</a>.</p>
         </div>
+        <p role="status" aria-live="polite" aria-atomic="true" className="sr-only">{busy ? t("Sending your enquiry. Please wait.", "Wysyłanie zapytania. Proszę czekać.") : ''}</p>
         {error && <p role="alert" className="mt-3 text-xs text-red-700">{error}</p>}
         <button type="button" onClick={handleWhatsApp} disabled={busy} className="w-full mt-4 py-3.5 rounded-xl bg-[#25d366] text-navy text-sm font-bold hover:-translate-y-px transition-all disabled:opacity-50">{t("Message us on WhatsApp", "Napisz do nas na WhatsApp")}</button>
         <button type="button" onClick={handleEmail} disabled={busy} className="w-full mt-3 py-3.5 rounded-xl border border-gray-200 text-gray-700 text-sm font-bold hover:bg-gray-50 disabled:opacity-50">{busy ? t("Sending…", "Wysyłanie…") : t("Send us an email", "Wyślij zapytanie e-mailem")}</button>

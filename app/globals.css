@@ -216,3 +216,62 @@ h3 {
   from { transform: translateY(var(--hero-travel)); }
   to { transform: translateY(0); }
 }
+
+/* Mobile enquiry sheet: animate only its entrance, without changing hit testing,
+   focus, native dialog semantics or the step content's scroll position. */
+@keyframes fpl-mobile-enquiry-enter {
+  from { transform: translate3d(0, 56px, 0); opacity: .94; }
+  to { transform: translate3d(0, 0, 0); opacity: 1; }
+}
+@keyframes fpl-mobile-enquiry-backdrop {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fpl-mobile-enquiry-dialog[open] .fpl-mobile-enquiry-sheet {
+    animation: fpl-mobile-enquiry-enter 300ms cubic-bezier(.2,.75,.25,1);
+  }
+  .fpl-mobile-enquiry-dialog[open]::backdrop {
+    animation: fpl-mobile-enquiry-backdrop 220ms ease-out;
+  }
+}
+
+/* Immediate, scoped questionnaire action feedback. No gesture interception or
+   artificial wait; steps are visible from their first frame. */
+.fpl-enquiry :where(button, a[href]):not(:disabled) {
+  -webkit-tap-highlight-color: rgba(171, 22, 4, .13);
+  transition-property: background-color, border-color, color, box-shadow, filter, transform;
+  transition-duration: 150ms;
+}
+.fpl-enquiry :where(button, a[href]):not(:disabled):is(:active,[data-fpl-pressed]) {
+  filter: brightness(.92);
+  transition-duration: 40ms;
+}
+.fpl-enquiry :where(button, a[href]):focus-visible {
+  outline: 2px solid var(--color-navy);
+  outline-offset: 2px;
+}
+@keyframes fpl-enquiry-step-enter {
+  from { transform: translate3d(0, 6px, 0); opacity: .96; }
+  to { transform: translate3d(0, 0, 0); opacity: 1; }
+}
+@keyframes fpl-enquiry-spin {
+  to { transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fpl-enquiry :where(button, a[href]):not(:disabled):is(:active,[data-fpl-pressed]) { transform: scale(.98); }
+  .fpl-enquiry-step { animation: fpl-enquiry-step-enter 200ms cubic-bezier(.2,.72,.3,1); }
+  .fpl-enquiry-spinner { animation: fpl-enquiry-spin 700ms linear infinite; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fpl-enquiry :where(button, a[href]):not(:disabled) { transition-duration: 0ms; transform: none; translate: none; scale: none; }
+}
+
+/* Indeterminate movement only while the auto-mounted map awaits a load event. */
+@keyframes fpl-map-loading {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(400%); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fpl-map-loading { animation: fpl-map-loading 1.15s ease-in-out infinite; }
+}
