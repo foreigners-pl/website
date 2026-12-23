@@ -123,6 +123,14 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     updatedGuideSlugs[slug] ? getBlogPost(updatedGuideSlugs[slug]) : Promise.resolve(null)
   ]);
 
+  // The query returns a join row for each selected category.
+  type CtaCategory = NonNullable<BlogPost['category']>;
+  const joinedCategories = post.categories as unknown as { category: CtaCategory | null }[] | undefined;
+  const sidebarCategories = (joinedCategories?.length
+    ? joinedCategories.map(({ category }) => category)
+    : [post.category])
+    .filter((category): category is CtaCategory => Boolean(category && category.slug !== 'news'));
+
   const pageUrl = SITE + '/blog/' + encodeURIComponent(post.slug);
   const image = publicImage(post.featured_image || employerEditorialCover(post.slug));
   const published = publicDate(post.published_at);
@@ -149,7 +157,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
   return (
     <>
-      <Navbar />
+      <Navbar compactTablet />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structured) }} />
       <main className="bg-gray-50 min-h-screen">
         <Section className="py-12">
@@ -192,22 +200,15 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                   <ul className="mt-4 space-y-3"><li><a href="/blog/work-permit-vs-trc-poland-employer-guide-2027" className="font-semibold text-primary hover:underline">Work permit vs. TRC →</a></li><li><a href="/blog/foreign-employee-job-changes-poland-2027" className="font-semibold text-primary hover:underline">Changes to jobs and contracts →</a></li><li><a href="/blog/employee-work-visa-poland-hr-prearrival-2027" className="font-semibold text-primary hover:underline">Employee visa: pre-arrival checklist →</a></li><li><a href="/blog/foreign-employee-permit-renewal-calendar-hr-2027" className="font-semibold text-primary hover:underline">HR renewal calendar →</a></li><li><a href="/blog/employer-documents-foreign-workers-poland-2027" className="font-semibold text-primary hover:underline">Employer documentation checklist →</a></li></ul>
                 </aside>
               )}
+              {/* Stack the consultation cards until there is room for a side rail. */}
+              {sidebarCategories.length > 0 && (
+                <aside aria-label="Related services" className="mt-8 space-y-4 2xl:absolute 2xl:left-full 2xl:top-0 2xl:mt-0 2xl:ml-8 2xl:w-64 min-[1600px]:w-72">
+                  {sidebarCategories.map((category) => (
+                    <CategoryCTA key={category.id} category={category} />
+                  ))}
+                </aside>
+              )}
               <RelatedPostsSection posts={relatedPosts} />
-              
-              {/* Sticky Sidebar - Absolute positioned to the right of content */}
-              <aside className="hidden xl:block absolute left-full ml-8 top-0 w-72">
-                <div className="sticky top-24 space-y-4">
-                  {post.categories && post.categories.length > 0 ? (
-                    post.categories
-                      .filter((cat: any) => cat.category.slug !== 'news')
-                      .map((cat: any) => (
-                        <CategoryCTA key={cat.category.id} category={cat.category} />
-                      ))
-                  ) : post.category && post.category.slug !== 'news' && (
-                    <CategoryCTA category={post.category} />
-                  )}
-                </div>
-              </aside>
             </div>
           </Container>
         </Section>

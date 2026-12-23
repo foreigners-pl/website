@@ -9,7 +9,7 @@ import { useMobileMenu, useScrollPosition } from '@/hooks';
 import { navContent } from '@/lib/content';
 import Logo from '@/components/ui/Logo';
 
-export default function Navbar() {
+export default function Navbar({ compactTablet = false }: { compactTablet?: boolean } = {}) {
   const { isOpen, toggle, close } = useMobileMenu();
   const { isScrolled } = useScrollPosition();
   const router = useRouter();
@@ -67,7 +67,7 @@ export default function Navbar() {
             </div>
 
             {/* Desktop Navigation */}
-            <div className="hidden md:flex space-x-8">
+            <div className={`hidden md:flex ${compactTablet ? "space-x-3 lg:space-x-8" : "space-x-8"}`}>
               {navContent.links.map((link) => (
                 <Link
                   key={link.href}
