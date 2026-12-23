@@ -54,5 +54,5 @@ export function useEnquiryQuestionTransition(){
  return {line,cancel,advance};
 }
 export function EnquiryQuestionLoader({line}:{line:string}){
- return <div data-question-transition className="flex min-h-[300px] flex-col items-center justify-center gap-4 px-3 text-center text-sm font-semibold text-navy"><span aria-hidden="true" className="fpl-enquiry-spinner size-12 shrink-0 rounded-full border-[3px] border-primary/20 border-t-primary"/><span>{line}</span><span className="sr-only" role="status" aria-live="polite">{line||'Next question loading.'}</span></div>;
+ return <div data-question-transition className="flex min-h-[300px] flex-col items-center justify-center gap-4 px-3 text-center text-sm font-semibold text-navy"><span aria-hidden="true" className="fpl-enquiry-spinner size-12 shrink-0 rounded-full border-[3px] border-primary/20 border-t-primary"/><span>{line}</span></div>;
 }
