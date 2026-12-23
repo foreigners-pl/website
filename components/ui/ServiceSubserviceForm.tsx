@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useCallback, useRef, useLayoutEffect } from 'react';
+import { useState, useCallback, useRef, useLayoutEffect, useEffect } from 'react';
 import { SUB_SERVICES } from '@/lib/data/serviceOptions';
 import { MobileEnquiryDialog } from './MobileEnquiryDialog';
 import { EnquiryTouchFeedback } from './EnquiryTouchFeedback';
@@ -259,7 +259,7 @@ export default function ServiceSubserviceForm({ service, title }: ServiceSubserv
   }, [service, state.subservice, advance]);
 
   const selectTimeline = useCallback((option: Option) => {
-    advance(['Almost there…', 'Building your summary…', 'Getting the contact details ready…'], () => {
+    advance(['Almost there…', 'Building your summary…', 'Putting your answers together…'], () => {
     setState((s) => ({ ...s, timeline: option.id, timelineLabel: option.label, step: 5 }));
     fireGA4('service_questionnaire_step', { step_number: 4, service: service, subservice: state.subservice });
     });
@@ -338,6 +338,13 @@ export default function ServiceSubserviceForm({ service, title }: ServiceSubserv
               }
   }, [name, email, comments, state]);
 
+  const summaryTracked = useRef(false);
+  useEffect(() => {
+    if (preparation.stage === 'idle') summaryTracked.current = false;
+    if (preparation.stage !== 'summary' || summaryTracked.current) return;
+    summaryTracked.current = true;
+    fireGA4('service_questionnaire_summary_shown', { service: state.service, subservice: state.subservice, timeline: state.timeline });
+  }, [preparation.stage, state.service, state.subservice, state.timeline]);
   const { step } = state;
   const desktopRoot = useRef<HTMLDivElement>(null);
   const previousStep = useRef(step);
@@ -420,6 +427,7 @@ export default function ServiceSubserviceForm({ service, title }: ServiceSubserv
         label={['Service details', 'Location', 'Current situation', 'Timeline', 'Contact'][step - 1]}
         selected={step === 2 ? state.subserviceLabel : step === 3 ? state.locationLabel : step === 4 ? state.processStatusLabel : step === 5 ? state.timelineLabel : undefined}
       />
+      <span role="status" aria-live="polite" aria-atomic="true" className="sr-only">{line === null ? '' : line || 'Next question loading.'}</span>
       <div key={step} className="fpl-enquiry-step">
       {line !== null ? <EnquiryQuestionLoader line={line} /> : <>
 
