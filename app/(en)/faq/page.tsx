@@ -42,7 +42,7 @@ export default function FAQPage() {
               </p>
               <a
                 href="/#consultation"
-                className={`inline-flex items-center justify-center px-6 py-3 bg-primary text-white ${theme.fontWeight.semibold} ${theme.radius.lg} hover:bg-red-700 ${theme.transition.default}`}
+                className={`inline-flex items-center justify-center px-6 py-3 bg-navy text-white ${theme.fontWeight.semibold} ${theme.radius.lg} hover:bg-navy-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy ${theme.transition.default}`}
               >
                 Contact Us
               </a>

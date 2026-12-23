@@ -33,7 +33,7 @@ export default function CompaniesFormSection() {
   }, [visibleChecks.length]);
 
   return (
-    <Section id="consultation-form" className="bg-gradient-to-br from-primary to-red-700 text-white !py-10 md:!py-14">
+    <Section id="consultation-form" className="bg-navy text-white !py-10 md:!py-14">
       <Container>
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <FadeIn>

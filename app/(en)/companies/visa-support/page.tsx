@@ -188,7 +188,7 @@ export default function EmployeeVisaSupportPage() {
           </Container>
         </section>
 
-        <section id="company-enquiry" className="scroll-mt-24 bg-gradient-to-br from-primary to-red-700 py-14 text-white md:py-20">
+        <section id="company-enquiry" className="scroll-mt-24 bg-navy py-14 text-white md:py-20">
           <Container>
             <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
               <div><p className="mb-3 text-eyebrow font-semibold text-red-100">For employers</p><h2 className="font-display text-3xl leading-tight text-white md:text-5xl">Let’s discuss visa support for your new hires.</h2><p className="mt-4 text-lg leading-relaxed text-white/90">Tell us your company location, number of employees and where your candidates currently live. We will discuss the appropriate support and quote.</p></div>

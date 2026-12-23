@@ -16,7 +16,7 @@ const links=[
  {title:'Warszawa i Mazowsze',href:'/services/immigration/trc-warsaw',label:'Pomoc w Warszawie (EN)'},
  {title:'Wsparcie w sprawie w toku',href:'/services/immigration/trc-takeover',label:'Sprawdzenie toczącej się sprawy (EN)'}
 ];
-const action='inline-flex rounded-xl bg-primary px-6 py-3 font-semibold text-white hover:bg-red-700';
+const action='inline-flex rounded-xl bg-navy px-6 py-3 font-semibold text-white hover:bg-navy-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy';
 export default function Page(){
  return <><script type="application/ld+json" dangerouslySetInnerHTML={{__html:jsonLd(graph)}} />
  <header className="border-b border-gray-200 bg-white"><Container><div className="flex flex-wrap items-center justify-between gap-4 py-4"><Link href="/" aria-label="Foreigners.pl"><Logo/></Link><nav className="flex flex-wrap items-center gap-5 text-sm font-semibold" aria-label="Nawigacja"><Link href="/pl/dla-firm">Dla firm</Link><Link href={en} hrefLang="en" lang="en" className="text-primary underline">English</Link></nav></div></Container></header>

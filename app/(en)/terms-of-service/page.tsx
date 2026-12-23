@@ -26,7 +26,7 @@ export default function TermsOfServicePage() {
                   <a
                     href={termsOfServiceContent.pdfUrlEn}
                     download="Terms-and-Conditions-of-Service.pdf"
-                    className="flex items-center gap-2 px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors"
+                    className="flex items-center gap-2 px-4 py-2 bg-navy text-white rounded-lg hover:bg-navy-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy transition-colors"
                     aria-label="Download Terms of Service PDF (English)"
                   >
                     <svg
@@ -46,7 +46,7 @@ export default function TermsOfServicePage() {
                   <a
                     href={termsOfServiceContent.pdfUrlPl}
                     download="Regulamin-Swiadczenia-Uslug.pdf"
-                    className="flex items-center gap-2 px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors"
+                    className="flex items-center gap-2 px-4 py-2 bg-navy text-white rounded-lg hover:bg-navy-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy transition-colors"
                     aria-label="Pobierz PDF Regulaminu Świadczenia Usług (Polski)"
                   >
                     <svg

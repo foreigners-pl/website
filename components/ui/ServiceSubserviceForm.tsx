@@ -181,15 +181,15 @@ function OptionButton({
   return (
     <button
       onClick={onClick}
-      className="w-full flex items-center gap-3 px-4 py-3.5 rounded-xl border border-gray-200 bg-white shadow-sm hover:border-primary hover:bg-red-50/50 hover:shadow-md active:scale-[0.98] transition-all duration-150 text-left group"
+      className="w-full flex items-center gap-3 px-4 py-3.5 rounded-xl border border-gray-200 bg-white shadow-[0_2px_8px_rgba(0,0,0,0.08)] hover:border-primary hover:bg-red-50/50 hover:shadow-[0_4px_16px_rgba(171,22,4,0.12)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:scale-[0.98] transition-all duration-150 text-left group"
     >
-      <span className="flex-shrink-0 w-9 h-9 rounded-lg bg-gray-50 group-hover:bg-primary/10 flex items-center justify-center text-gray-500 group-hover:text-primary transition-colors duration-150">
+      <span className="flex-shrink-0 w-9 h-9 rounded-lg bg-red-50 flex items-center justify-center text-primary transition-colors duration-150">
         {option.icon}
       </span>
       <span className="flex-1 min-w-0">
         <span className="block text-sm font-semibold text-gray-800 leading-tight">{option.label}</span>
         {option.sublabel && (
-          <span className="block text-xs text-gray-400 mt-0.5 leading-tight">{option.sublabel}</span>
+          <span className="block text-xs text-gray-600 mt-0.5 leading-tight">{option.sublabel}</span>
         )}
       </span>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="w-4 h-4 text-gray-300 group-hover:text-primary flex-shrink-0 transition-colors duration-150">

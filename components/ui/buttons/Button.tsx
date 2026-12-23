@@ -38,7 +38,7 @@ export default function Button({
   const baseClasses = `inline-flex items-center justify-center gap-2 ${theme.fontWeight.semibold} ${theme.transition.default} relative overflow-hidden ${disabled ? 'opacity-50 cursor-not-allowed' : ''}`;
   
   const variantClasses = {
-    primary: `bg-primary text-white hover:bg-primary-hover ${theme.shadow.lg}`,
+    primary: `bg-navy text-white hover:bg-navy-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy ${theme.shadow.lg}`,
     navy: `bg-navy text-white hover:bg-navy-hover ${theme.shadow.lg}`,
     secondary: `bg-white text-primary border-2 border-gray-300 hover:border-primary`,
     outline: `bg-transparent border-2 border-dashed border-primary text-primary hover:bg-primary-light`,

@@ -31,7 +31,7 @@ export default function PrivacyPolicyContent({campaignAnalyticsEnabled,trafficAn
                   <a
                     href="/privacy-policy.pdf"
                     download="Privacy-Policy-Polityka-Prywatnosci.pdf"
-                    className="flex items-center gap-2 px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors"
+                    className="flex items-center gap-2 px-4 py-2 bg-navy text-white rounded-lg hover:bg-navy-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy transition-colors"
                     aria-label="Download Privacy Policy PDF (English & Polish) / Pobierz PDF Polityki Prywatności (Polski i Angielski)"
                   >
                     <svg

@@ -35,7 +35,7 @@ export default function TrustSection({ heading, subheading, description }: Trust
       </Container>
 
       {/* Stats Banner */}
-      <div className="bg-primary mt-16">
+      <div className="bg-navy mt-16">
         <Container>
           <FadeIn direction="up" delay={0.3}>
             <div className="py-12">
