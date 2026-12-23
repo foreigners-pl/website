@@ -1,4 +1,4 @@
-# Instagram feed sync (preview branch; not activated)
+# Instagram feed sync (production)
 
 The homepage keeps the current Instagram card markup, grid, overlays, title truncation and five genuine bundled fallback cards. Once configured, the server reads the latest 1–6 successfully synchronized public posts from Supabase. Empty, invalid or unavailable feed falls back to the bundled posts; if a stale cached image disappears, the entire card changes to a matching bundled image/title/link. No Meta requests are made from the browser. Unused scraping and image proxy endpoints have been retired (posts endpoint reads the safe stored feed; image proxy returns 410).
 
@@ -14,7 +14,7 @@ The homepage keeps the current Instagram card markup, grid, overlays, title trun
    - CRON_SECRET: a strong random unique secret (at least 16 characters; recommend 32+). Vercel cron uses this automatically as Authorization: Bearer.
    - INSTAGRAM_SYNC_ENABLED: true only after migration, permission check and explicit approval
    - Existing NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY and SUPABASE_SERVICE_ROLE_KEY (service role server only).
-5. Review and merge/deploy only after approval. Vercel Hobby allows legacy Cron Jobs at most daily; configured UTC 05:00 daily, not six-hourly. If plan is upgraded separately and the owner authorizes it, change schedule to 0 */6 * * * for 6-hourly. Existing keep-alive cron is unchanged. Cron Jobs only run on production. Preview route is disabled even if secret exists; the write feature additionally requires INSTAGRAM_SYNC_ENABLED=true. Vercel announced transition from legacy Cron Jobs to Schedules; verify requirements at activation. [Cron limits](https://vercel.com/docs/schedules/cron-jobs/usage-and-pricing).
+5. Review and merge/deploy only after approval. Vercel Hobby allows legacy Cron Jobs at most daily; configured UTC 05:00 Mondays (09:00–09:59 Baku time), once weekly at the owner's request. If plan is upgraded separately and the owner authorizes it, change schedule to 0 */6 * * * for 6-hourly. Existing keep-alive cron is unchanged. Cron Jobs only run on production. Preview route is disabled even if secret exists; the write feature additionally requires INSTAGRAM_SYNC_ENABLED=true. Vercel announced transition from legacy Cron Jobs to Schedules; verify requirements at activation. [Cron limits](https://vercel.com/docs/schedules/cron-jobs/usage-and-pricing).
 6. First real sync: invoke production route /api/cron/sync-instagram with the approved bearer and inspect response/Storage/Supabase totals, not secret-bearing logs. Verify six cards (or fewer if Meta returns a valid smaller feed), real Instagram URLs, video thumbnails, date order, fallback and cached page. Never log access token or signed media URLs.
 
 ## Failure, caching, limits and rollback
@@ -28,4 +28,4 @@ Public bucket intentionally allows reading these public Instagram covers. No pri
 - `node --experimental-strip-types --test tests/instagram-sync.test.mjs` tests Graph parsing/request shape, thumbnail/media validation, real Sharp compression, deterministic paths, partial failure and ordering of replace/cache/prune.
 - `database/tests/instagram-schema.mjs` exercises migration with disposable PGlite, not production.
 - `npx tsc --noEmit` and `npm run build` require public Supabase config; dummy values suffice for offline fallback build. Do not use production secrets during local development.
-- Actual Meta access and real storage upload/delete are deliberately untested until approved activation.
+- Meta Graph media access was verified with six live posts before activation. Production Storage upload/delete and the first scheduled snapshot must still be verified.
