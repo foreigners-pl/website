@@ -52,7 +52,6 @@ export default function HeroSection() {
               {heroContent.title.line1}<br />
               <span className="text-primary italic">partner</span> in Poland
             </h1>
-            <h2 className="sr-only">{heroContent.subtitle}</h2>
 
             <p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-slate-600 lg:hidden">
               <span className="tracking-wide text-amber-500" aria-hidden="true">★★★★★</span>
