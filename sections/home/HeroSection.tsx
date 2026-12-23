@@ -43,12 +43,7 @@ export default function HeroSection() {
 
       <Container className="relative z-10">
         <div className="grid items-stretch gap-y-5 lg:grid-cols-[minmax(0,1.16fr)_minmax(0,1fr)] lg:gap-x-8 xl:gap-x-12">
-          <div className="flex min-w-0 flex-col lg:min-h-[640px] lg:pr-2">
-            <p className="mb-4 hidden w-fit items-center gap-2 rounded-full border border-[#E2E8F0] bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 lg:inline-flex">
-              <span aria-hidden="true" className="size-1.5 rounded-full bg-primary" />
-              Warsaw &amp; Katowice Offices · Individuals &amp; Companies
-            </p>
-
+          <div className="flex min-w-0 flex-col lg:min-h-[640px] lg:pr-2 lg:pt-1">
             <h1 className="fpl-hero-headline font-display text-hero-display text-navy max-sm:text-[36px]" style={{ fontFamily: "'Fraunces'", fontWeight: 400 }}>
               {heroContent.title.line1}<br />
               <span className="text-primary italic">partner</span> in Poland
@@ -62,12 +57,12 @@ export default function HeroSection() {
               <span>Warsaw &amp; Katowice</span>
             </p>
 
-            <div className="fpl-hero-support mt-4 hidden max-w-xl lg:block">
+            <div className="fpl-hero-support mt-5 hidden max-w-xl lg:block">
               <p className="text-body-large leading-relaxed text-gray-700">{intro}</p>
               {disclosure && <p className="mt-2 text-sm leading-relaxed text-gray-700">{disclosure}</p>}
             </div>
 
-            <ul aria-label="Foreigners.pl at a glance" className="mt-6 hidden grid-cols-3 divide-x divide-[#E2E8F0] border-y border-[#E2E8F0] py-4 lg:grid">
+            <ul aria-label="Foreigners.pl at a glance" className="mt-7 hidden grid-cols-3 divide-x divide-[#E2E8F0] border-y border-[#E2E8F0] py-4 lg:grid">
               <li className="min-w-0 pr-4">
                 <div className="font-display text-3xl leading-tight text-navy">
                   <CountUp value={CLIENT_COUNT} suffix="+" duration={3200} delay={450} />
@@ -88,7 +83,7 @@ export default function HeroSection() {
               </li>
             </ul>
 
-            <ol aria-label="How to get started" className="mt-6 hidden flex-wrap gap-x-4 gap-y-2 lg:flex">
+            <ol aria-label="How to get started" className="mt-7 hidden flex-wrap gap-x-4 gap-y-2 lg:flex">
               {journey.map((label, index) => (
                 <li key={label} className="flex items-center gap-2 text-sm font-semibold leading-snug text-navy">
                   {index > 0 && <span aria-hidden="true" className="mr-0.5 text-gray-400">›</span>}
