@@ -407,7 +407,10 @@ export default function ServiceSubserviceForm({ service, title }: ServiceSubserv
             <svg viewBox="0 0 24 24" fill="currentColor" className="w-3 h-3"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
             Contact us within 30 seconds
           </span>
-          <div className="space-y-2">
+          {service === 'immigration' && (
+            <p className="text-xs text-gray-600 mb-2">Scroll to see all immigration services.</p>
+          )}
+          <div className={service === 'immigration' ? 'space-y-2 max-h-[420px] overflow-y-auto overscroll-contain pr-1' : 'space-y-2'}>
             {(SUB_SERVICES[service] || []).map((s) => (
               <OptionButton key={s.id} option={s} onClick={() => selectSubservice(s)} />
             ))}

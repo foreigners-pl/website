@@ -447,6 +447,9 @@ export default function HeroQuestionnaire({ headingLevel = 3 }: { headingLevel?:
             <svg viewBox="0 0 24 24" fill="currentColor" className="w-3 h-3"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
             Contact us within 30 seconds
           </span>
+          {state.service === 'immigration' && (
+            <p className="text-xs text-gray-600 mb-2">Scroll to see all immigration services.</p>
+          )}
           <div className="space-y-2">
             {(SUB_SERVICES[state.service] || []).map((s, i) => (
               <OptionButton key={s.id} option={s} onClick={() => selectSubservice(s)} index={i} />
