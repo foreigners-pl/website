@@ -1,5 +1,6 @@
 import Container from '@/components/layout/Container';
 import { FadeIn, GlassBlob } from '@/components/ui/animated';
+import { HomeReveal } from '@/components/ui/animated/HomeReveal';
 
 type InstagramPost = {
   id: string;
@@ -20,12 +21,6 @@ const POSTS: InstagramPost[] = [
     caption: 'You do not have to move your life to move your company. Base your business in Poland and keep living exactly where you are.',
     mediaUrl: '/instagram/post2.png',
     postUrl: 'https://www.instagram.com/p/DRZ-1eYghjP/',
-  },
-  {
-    id: '3',
-    caption: 'Your work permit can cover your whole family. Spouse and children can join you in Poland under your permit.',
-    mediaUrl: '/instagram/post3.png',
-    postUrl: 'https://www.instagram.com/p/DW4HwhBgqbF/',
   },
   {
     id: '4',
@@ -64,7 +59,7 @@ export default function InstagramSection() {
       <GlassBlob color="#fce4d6" size={380} bottom="5%" right="-8%" delay={2} duration={28} blur={30} opacity={0.2} />
 
       <Container className="relative z-10 pt-16">
-        <FadeIn>
+        <HomeReveal>
           <div className="mb-10">
             <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
               <div>
@@ -93,7 +88,7 @@ export default function InstagramSection() {
               </div>
             </div>
           </div>
-        </FadeIn>
+        </HomeReveal>
 
         <FadeIn delay={0.2}>
           <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">

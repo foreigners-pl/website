@@ -2,7 +2,8 @@ import Section from '@/components/layout/Section';
 import Container from '@/components/layout/Container';
 import SectionHeading from '@/components/ui/SectionHeading';
 import { ServiceCard } from '@/components/ui/cards';
-import { FadeIn, AnimatedGradient, FloatingBlob, AnimatedTagline } from '@/components/ui/animated';
+import { AnimatedGradient, FloatingBlob, AnimatedTagline } from '@/components/ui/animated';
+import { HomeReveal } from '@/components/ui/animated/HomeReveal';
 import { theme } from '@/lib/theme';
 import { servicesContent } from '@/lib/content';
 
@@ -48,18 +49,17 @@ export default function ServicesSection() {
       <Container>
         <AnimatedTagline />
         
-        <FadeIn direction="up" delay={0.1}>
+        <HomeReveal>
           <SectionHeading
             description={servicesContent.sectionDescription}
           />
-        </FadeIn>
+        </HomeReveal>
 
         <div className="grid auto-rows-fr grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
           {servicesContent.items.map((service, index) => (
-            <FadeIn 
-              key={index} 
-              direction="up" 
-              delay={0.2 + index * 0.1}
+            <HomeReveal
+              key={index}
+              order={index % 2}
               className={`h-full ${service.title === 'Studies' ? 'md:col-span-2 md:w-1/2 md:mx-auto' : ''}`}
             >
               <ServiceCard
@@ -69,7 +69,7 @@ export default function ServicesSection() {
                 description={service.description}
                 link={service.link}
               />
-            </FadeIn>
+            </HomeReveal>
           ))}
         </div>
         <div className="mt-6 text-center">

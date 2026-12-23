@@ -25,7 +25,7 @@ export const immigrationContent = {
     items: [
       {
         question: 'What do your immigration services include?',
-        answer: 'We do not assist with job searching, but we handle all the legal and administrative steps that come afterward. This includes, but is not limited to:\n\n• Temporary Residence Cards\n• Permanent Residence Cards\n• EU Blue Cards\n• Visa Arrangements\n• Proof of Accommodation\n• Work Permits\n• Invitation Letter\n• Nostrification\n• Document Legalization\n• PESEL\n• General Consultations',
+        answer: 'We help individuals with residence, visa and related immigration matters. We do not arrange jobs or accept standalone work permit requests from individuals. Work permit assistance is offered to employers only. Our services for individuals include:\n\n• Temporary Residence Cards\n• Permanent Residence Cards\n• EU Blue Cards\n• Visa Arrangements\n• Proof of Accommodation\n• Invitation Letter\n• Nostrification\n• Document Legalization\n• PESEL\n• General Consultations',
       },
       {
         question: 'Temporary Residence Cards',
@@ -42,10 +42,6 @@ export const immigrationContent = {
       {
         question: 'EU Blue Card',
         answer: 'The EU Blue Card is a residence permit designed for highly skilled non-EU professionals who have received a job offer in Poland that meets certain salary and qualification criteria. It allows you to live and work in Poland while also offering a path to long-term residency in the EU.\n\nWe assist with the full EU Blue Card process - from verifying your eligibility, reviewing your job offer and qualifications, to helping you prepare the required documents and submit your application. We also guide you on additional requirements like proof of accommodation and ensure you stay updated on the status of your case.',
-      },
-      {
-        question: 'Work Permit',
-        answer: 'A work permit is required for non-EU foreigners who want to legally work in Poland. It is typically arranged by your future employer, but the process can be complex and depends on the type of job, your nationality, and the length of employment.\n\nWe help both employees and employers navigate the work permit process - from determining the correct type of permit, preparing and submitting the application, to making sure all supporting documents are in order. We also provide guidance on related requirements, such as securing accommodation or applying for a visa or residence card afterward.',
       },
       {
         question: 'Proof of Accommodation',

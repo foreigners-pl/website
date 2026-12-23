@@ -15,14 +15,14 @@ export const faqContent = {
       items: [
         {
           question: 'What services does Foreigners.pl offer?',
-          answer: 'We provide comprehensive support across all aspects of life in Poland for foreigners:\n\nImmigration\n• Temporary Residence Cards\n• Permanent Residence Cards\n• EU Blue Cards\n• Visa Arrangements\n• Proof of Accommodation\n• Work Permits\n• Invitation Letter\n• Nostrification\n• Document Legalization\n• PESEL\n• Appeals\n• General Consultations\n\nDriving\n• Car Registration\n• New Driving License\n• Driving License Conversion\n• Parking Permit\n\nLanguage\n• Polish Language Courses\n• Sworn Translation\n• Remote Assistance\n• Court Interpretation\n\nBusiness\n• Register a Business\n• Simplified Accounting\n• Full Accounting\n• Payroll and HR\n• Additional Services\n\nStudies\n• University Admission\n• Visa & Entry\n• PESEL & TRC\n• Settlement Support\n\nFor Companies\n• Work Permits\n• Compliance Management\n• Employee Relocation\n• Legal Consulting',
+          answer: 'We provide comprehensive support across all aspects of life in Poland for foreigners:\n\nImmigration\n• Temporary Residence Cards\n• Permanent Residence Cards\n• EU Blue Cards\n• Visa Arrangements\n• Proof of Accommodation\n• Invitation Letter\n• Nostrification\n• Document Legalization\n• PESEL\n• Appeals\n• General Consultations\n\nDriving\n• Car Registration\n• New Driving License\n• Driving License Conversion\n• Parking Permit\n\nLanguage\n• Polish Language Courses\n• Sworn Translation\n• Remote Assistance\n• Court Interpretation\n\nBusiness\n• Register a Business\n• Simplified Accounting\n• Full Accounting\n• Payroll and HR\n• Additional Services\n\nStudies\n• University Admission\n• Visa & Entry\n• PESEL & TRC\n• Settlement Support\n\nFor Companies (employers only)\n• Work Permits\n• Compliance Management\n• Employee Relocation\n• Legal Consulting',
         },
       ],
     },
     {
       id: 'immigration',
       title: 'Immigration',
-      description: 'Residence cards, visas, work permits, and legal stay in Poland',
+      description: 'Residence cards, visas, and legal stay in Poland',
       items: immigrationContent.qa.items,
     },
     {

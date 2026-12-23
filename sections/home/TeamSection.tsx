@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Container from '@/components/layout/Container';
 import { FadeIn } from '@/components/ui/animated';
+import { HomeReveal } from '@/components/ui/animated/HomeReveal';
 import CountUp from '@/components/ui/animated/CountUp';
 import { CLIENT_COUNT } from '@/lib/content/shared/client-stats';
 
@@ -43,17 +44,17 @@ export default function TeamSection() {
     <>
       <section id="about-us">
         <Container className="pt-16">
-        <FadeIn direction="up">
+        <HomeReveal>
           <div className="text-left mb-6">
             <h3 className="font-display text-2xl md:text-3xl font-semibold text-gray-900">
               The <span className="text-primary italic">leadership</span> behind your case
             </h3>
           </div>
-        </FadeIn>
+        </HomeReveal>
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6 pb-10">
           {team.map((member, i) => (
-            <FadeIn key={member.name} direction="up" delay={i * 0.1}>
+            <HomeReveal key={member.name} order={i % 4}>
               <div className="flex flex-col">
                 {/* Photo card */}
                 <div className={`relative rounded-lg overflow-hidden aspect-[3/4] ${member.bg}`}>
@@ -73,7 +74,7 @@ export default function TeamSection() {
                   <p className="text-xs font-semibold text-primary uppercase tracking-widest mt-0.5">{member.role}</p>
                 </div>
               </div>
-            </FadeIn>
+            </HomeReveal>
           ))}
         </div>
 

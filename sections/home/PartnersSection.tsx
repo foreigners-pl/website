@@ -1,6 +1,6 @@
 import Section from '@/components/layout/Section';
 import Container from '@/components/layout/Container';
-import { FadeIn } from '@/components/ui/animated';
+import { HomeReveal } from '@/components/ui/animated/HomeReveal';
 import { theme } from '@/lib/theme';
 import PartnerLogo from '@/components/ui/PartnerLogo';
 
@@ -31,7 +31,7 @@ export default function PartnersSection() {
   return (
     <Section id="partners" className="bg-[#f7f7f7]">
       <Container>
-        <FadeIn>
+        <HomeReveal>
           <div className="text-left mb-12">
             <p className="text-xs font-semibold text-primary uppercase tracking-widest mb-2">Our Partners</p>
             <h2 className={`font-display text-section-title font-semibold text-gray-900 mb-4`}>
@@ -41,17 +41,17 @@ export default function PartnersSection() {
               We are proud to partner with industry leaders who share our commitment to excellence
             </p>
           </div>
-        </FadeIn>
+        </HomeReveal>
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12 items-center">
           {partners.map((partner, index) => (
-            <FadeIn key={partner.name} delay={0.1 * (index + 1)}>
+            <HomeReveal key={partner.name} order={index % 4}>
               <PartnerLogo
                 name={partner.name}
                 logo={partner.logo}
                 url={partner.url}
               />
-            </FadeIn>
+            </HomeReveal>
           ))}
         </div>
       </Container>

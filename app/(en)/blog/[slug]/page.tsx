@@ -132,6 +132,20 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     : [post.category])
     .filter((category): category is CtaCategory => Boolean(category && category.slug !== 'news'));
 
+  // Preserve article content and publication dates; correct only the service CTA.
+  const employerWorkPermitGuide = ['poland-work-permit-guide-foreign-employees-2025', 'poland-work-permit-guide-2027'].includes(slug);
+  const employerOnlyCopy = 'Foreigners.pl offers standalone work permit assistance to employers only. We do not arrange jobs or accept individual work permit requests. Employers can contact our company team.';
+  let displayContent = post.content;
+  if (typeof displayContent === 'string') {
+    if (slug === 'poland-work-permit-guide-foreign-employees-2025') {
+      displayContent = displayContent.replace('If you want expert assistance, foreigners.pl helps both employers and employees prepare complete, compliant applications.', employerOnlyCopy);
+    } else if (slug === 'poland-work-permit-guide-2027') {
+      displayContent = displayContent.replace('We can help you understand which route fits your circumstances, check documentation and support the application process. Contact our team for an individual assessment.', employerOnlyCopy);
+    } else if (slug === 'poland-trc-processing-time') {
+      displayContent = displayContent.replaceAll('https://eli.sejm.gov.pl/eli/DU/2025/1794/ogl', 'https://eli.gov.pl/eli/DU/2025/1794');
+    }
+  }
+
   const pageUrl = SITE + '/blog/' + encodeURIComponent(post.slug);
   const image = publicImage(post.featured_image || employerEditorialCover(post.slug));
   const published = publicDate(post.published_at);
@@ -176,9 +190,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                   <a href={`/blog/${encodeURIComponent(newerGuide.slug)}`} className="font-semibold text-primary hover:underline">Read the 2027 guide: {newerGuide.title} →</a>
                 </div>
               )}
-              <BlogPostContent post={slug === 'poland-trc-processing-time' && typeof post.content === 'string'
-                ? { ...post, content: post.content.replaceAll('https://eli.sejm.gov.pl/eli/DU/2025/1794/ogl', 'https://eli.gov.pl/eli/DU/2025/1794') }
-                : post} />
+              <BlogPostContent post={displayContent === post.content ? post : { ...post, content: displayContent }} />
               {(slug === 'poland-trc-processing-time' || slug === 'poland-work-permit-guide-foreign-employees-2025' || slug === 'poland-family-reunification-requirements-bring-your-family-to-poland') && (
                 <div className="my-8 rounded-2xl border border-gray-200 bg-white p-6">
                   <h2 className="font-display text-2xl text-navy">Need help with your TRC application?</h2>
@@ -206,9 +218,11 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               {/* Stack the consultation cards until there is room for a side rail. */}
               {sidebarCategories.length > 0 && (
                 <aside aria-label="Related services" className="mt-8 space-y-4 2xl:absolute 2xl:left-full 2xl:top-0 2xl:mt-0 2xl:ml-8 2xl:w-64 min-[1600px]:w-72">
-                  {sidebarCategories.map((category) => (
-                    <CategoryCTA key={category.id} category={category} />
-                  ))}
+                  {employerWorkPermitGuide
+                    ? <CategoryCTA category={{ id: 'work-permit-employers', name: 'For Companies', slug: 'companies' }} />
+                    : sidebarCategories.map((category) => (
+                        <CategoryCTA key={category.id} category={category} />
+                      ))}
                 </aside>
               )}
               <RelatedPostsSection posts={relatedPosts} />

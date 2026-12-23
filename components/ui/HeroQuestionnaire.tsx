@@ -294,7 +294,7 @@ function BackButton({ onClick }: { onClick: () => void }) {
 
 // ─── Main Component ───────────────────────────────────────────────────────────
 
-export default function HeroQuestionnaire({ headingLevel = 3 }: { headingLevel?: 2 | 3 } = {}) {
+export default function HeroQuestionnaire({ headingLevel = 3, enquiryNavigation }: { headingLevel?: 2 | 3; enquiryNavigation?: React.ReactNode } = {}) {
   const StepHeading = headingLevel === 2 ? "h2" : "h3";
   const [state, setState] = useState<State>(INITIAL_STATE);
   const [name, setName] = useState('');
@@ -412,7 +412,7 @@ export default function HeroQuestionnaire({ headingLevel = 3 }: { headingLevel?:
         className="bg-white rounded-2xl shadow-[0_12px_50px_rgba(0,0,0,0.18)] border border-gray-100 overflow-hidden flex flex-col h-[660px] sm:h-[680px]"
       >
         <div className="h-1 w-full bg-primary shrink-0" />
-        <div className="p-6 min-h-0 flex-1 overflow-y-auto">
+        <div className={`min-h-0 flex-1 overflow-y-auto ${step === 1 && enquiryNavigation ? "p-4 sm:p-6" : "p-6"}`}>
       <ProgressDots current={step} total={6} />
 
       {/* ── Step 1 ── */}
@@ -423,6 +423,7 @@ export default function HeroQuestionnaire({ headingLevel = 3 }: { headingLevel?:
             <svg viewBox="0 0 24 24" fill="currentColor" className="w-3 h-3"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
             Free initial enquiry
           </span>
+          {enquiryNavigation}
           <div className="space-y-2">
             {SERVICES.map((s, i) => (
               <OptionButton key={s.id} option={s} onClick={() => selectService(s)} index={i} />

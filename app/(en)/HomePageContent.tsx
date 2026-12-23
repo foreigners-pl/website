@@ -10,20 +10,21 @@ import PartnersSection from '@/sections/home/PartnersSection';
 import TeamSection from '@/sections/home/TeamSection';
 import Section from '@/components/layout/Section';
 import Container from '@/components/layout/Container';
-import { FadeIn } from '@/components/ui/animated';
+import { HomeReveal } from '@/components/ui/animated/HomeReveal';
+import { HomeScrollMotion } from '@/components/ui/animated/HomeScrollMotion';
 
 function TrustSection() {
   return (
     <Section id="reviews-section" className="bg-gray-50 relative overflow-hidden py-20">
       {/* Unified Header - Left aligned */}
       <Container className="relative z-10">
-        <FadeIn direction="up">
+        <HomeReveal>
           <div className="text-left mb-20 pt-8">
             <h2 className="font-display text-section-title font-semibold text-gray-900">
               Why people <span className="text-primary italic">trust us</span>
             </h2>
           </div>
-        </FadeIn>
+        </HomeReveal>
       </Container>
 
       {/* Google Reviews */}
@@ -49,7 +50,8 @@ export default function Home() {
     <>
       <Navbar />
 
-      <main className="relative min-h-screen">
+      <main className="relative min-h-screen" data-home-scroll-motion>
+        <HomeScrollMotion />
         <HeroSection />
         <ServicesSection />
         <MidCtaSection />

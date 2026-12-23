@@ -7,7 +7,7 @@ export const heroContent = {
     line2: 'Partner in Poland',
   },
   subtitle: 'Work with professionals',
-  description: 'Professional assistance for foreigners in Poland. Work permits, residence cards, and legal advice from certified experts. Initial WhatsApp enquiries are free. Legal consultations are paid, with the fee and scope agreed before booking. Responses depend on availability.',
+  description: 'Professional assistance for foreigners in Poland. Residence cards, visas, and legal advice from certified experts. Initial WhatsApp enquiries are free. Legal consultations are paid, with the fee and scope agreed before booking. Responses depend on availability.',
   buttons: {
     primary: 'Free initial enquiry',
     secondary: 'Our Services',

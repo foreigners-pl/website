@@ -14,14 +14,14 @@ import WebsiteAnalytics from "@/components/WebsiteAnalytics";
 export const metadata: Metadata = {
   metadataBase: new URL('https://foreigners.pl'),
   title: "FOREIGNERS.pl - Your Trusted Partner in Poland",
-  description: "Professional immigration and legal services for foreigners in Poland. Work permits, residence cards, business setup, and more.",
+  description: "Professional immigration and legal services for foreigners in Poland. Residence cards, visas, business setup, and more.",
   icons: [
     { rel: "icon", url: "/branding/icon.png", type: "image/png" },
     { rel: "shortcut icon", url: "/branding/icon.png" },
   ],
   openGraph: {
     title: "FOREIGNERS.pl - Your Trusted Partner in Poland",
-    description: "Professional immigration and legal services for foreigners in Poland. Work permits, residence cards, business setup, and more.",
+    description: "Professional immigration and legal services for foreigners in Poland. Residence cards, visas, business setup, and more.",
     url: "https://foreigners.pl",
     siteName: "FOREIGNERS.pl",
     images: [
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "FOREIGNERS.pl - Your Trusted Partner in Poland",
-    description: "Professional immigration and legal services for foreigners in Poland. Work permits, residence cards, business setup, and more.",
+    description: "Professional immigration and legal services for foreigners in Poland. Residence cards, visas, business setup, and more.",
     images: ["/branding/logo.png"],
   },
 };

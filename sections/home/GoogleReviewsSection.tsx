@@ -1,8 +1,10 @@
 'use client';
 
+import { GOOGLE_REVIEWS_URL } from '@/lib/content/shared/google-reviews';
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import Container from '@/components/layout/Container';
 import { FadeIn, GlassBlob } from '@/components/ui/animated';
+import { HomeReveal } from '@/components/ui/animated/HomeReveal';
 
 const reviews = [
   {
@@ -43,7 +45,6 @@ const reviews = [
   },
 ];
 
-const googleReviewsUrl = "https://www.google.com/search?sca_esv=8712aa7b0522de6e&sxsrf=ANbL-n4vqz9FwROWTbKKB_hFfhPRzM_qag:1781869379105&si=AL3DRZEsmMGCryMMFSHJ3StBhOdZ2-6yYkXd_doETEE1OR-qOR6Gj5R2VSMrnaJ-20RtCSYqe3OdvUh6gLA1nb3zAn-SwQrJHFChX-626o5uKCYKJbybMcDBPNwqz-h8ntPh6YF-dZmB&q=Foreigners.pl+Reviews&sa=X&ved=2ahUKEwjxsILbnJOVAxUb87sIHXgHKosQ0bkNegQIMhAF&biw=1745&bih=828&dpr=1.1";
 const carouselId = "google-review-carousel";
 
 function getInitials(name: string): string {
@@ -111,7 +112,7 @@ export default function GoogleReviewsSection() {
       <GlassBlob color="#fce4d6" size={420} bottom="8%" right="-6%" delay={2} duration={28} blur={35} opacity={0.3} />
 
       <Container className="relative z-10">
-        <FadeIn>
+        <HomeReveal>
           <div className="mb-10 pt-8">
             <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
               <div>
@@ -144,7 +145,7 @@ export default function GoogleReviewsSection() {
 
               <div className="flex flex-col items-start gap-4 lg:items-end">
                 <a
-                  href={googleReviewsUrl}
+                  href={GOOGLE_REVIEWS_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-full bg-[#185ABC] px-8 py-4 text-base font-semibold text-white shadow-md transition-all hover:brightness-95 hover:shadow-lg"
@@ -154,7 +155,7 @@ export default function GoogleReviewsSection() {
               </div>
             </div>
           </div>
-        </FadeIn>
+        </HomeReveal>
 
         <FadeIn delay={0.2}>
           <div className="mb-4 flex justify-end gap-2" aria-label="Review navigation">
@@ -194,7 +195,7 @@ export default function GoogleReviewsSection() {
                         Read more
                       </button>
                     ) : <span />}
-                    <a href={googleReviewsUrl} target="_blank" rel="noopener noreferrer" aria-label={'See Google reviews, card ' + (index + 1) + ', opens in a new tab'} className="grid h-11 w-11 place-items-center rounded-full text-gray-500 hover:bg-gray-50 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                    <a href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener noreferrer" aria-label={'See Google reviews, card ' + (index + 1) + ', opens in a new tab'} className="grid h-11 w-11 place-items-center rounded-full text-gray-500 hover:bg-gray-50 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
                       <svg aria-hidden="true" className="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75"><path d="M13 5h6v6m0-6-9 9m8 0v5H5V6h5" strokeLinecap="round" strokeLinejoin="round" /></svg>
                     </a>
                   </div>
