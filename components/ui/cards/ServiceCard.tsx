@@ -13,7 +13,7 @@ interface ServiceCardProps {
 
 export default function ServiceCard({ icon, title, subtitle, description, link }: ServiceCardProps) {
   return (
-    <Tilt3D>
+    <Tilt3D className="h-full">
       <Card glass className="h-full flex flex-col">
         <IconWrapper variant="outline" size="md" className="mb-6">
           {icon}
