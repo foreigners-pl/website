@@ -1,4 +1,5 @@
 'use client';
+import { trackWhatsAppHandoff } from '@/lib/track-traffic';
 
 import { useState, useCallback } from 'react';
 import { SUB_SERVICES } from '@/lib/data/serviceOptions';
@@ -264,7 +265,7 @@ export default function ServiceSubserviceForm({ service, title }: ServiceSubserv
     fireGA4('service_questionnaire_step', { step_number: 4, service: service, subservice: state.subservice });
   }, [service, state.subservice]);
 
-  const handleWhatsApp = useCallback(() => {
+  const handleWhatsApp = useCallback((event: React.MouseEvent<HTMLButtonElement>) => {
     if (!name.trim()) {
       setNameError('Please enter your name.');
       return;
@@ -290,6 +291,7 @@ export default function ServiceSubserviceForm({ service, title }: ServiceSubserv
 
     setWhatsAppUrl(url);
     window.open(url, '_blank', 'noopener,noreferrer');
+    trackWhatsAppHandoff(event.nativeEvent.isTrusted);
   }, [name, comments, state]);
 
   const handleEmail = useCallback(async () => {

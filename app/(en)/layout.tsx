@@ -1,3 +1,5 @@
+import TrafficTracker from '@/components/TrafficTracker';
+import { trafficEnabled } from '@/lib/traffic-server';
 import type { Metadata } from "next";
 import "../fonts.css";
 import "../globals.css";
@@ -56,6 +58,7 @@ export default function RootLayout({
         {children}
         <CookieConsent />
         <WebsiteAnalytics />
+        <TrafficTracker enabled={trafficEnabled()} />
       </body>
     </html>
   );

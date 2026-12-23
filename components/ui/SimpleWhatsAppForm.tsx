@@ -1,4 +1,5 @@
 'use client';
+import { trackWhatsAppHandoff } from '@/lib/track-traffic';
 
 import { useState, useCallback } from 'react';
 
@@ -22,7 +23,7 @@ export default function SimpleWhatsAppForm({
   const [whatsAppUrl, setWhatsAppUrl] = useState<string | null>(null);
   const [emailOpened, setEmailOpened] = useState(false);
 
-  const handleWhatsApp = useCallback(() => {
+  const handleWhatsApp = useCallback((event: React.MouseEvent<HTMLButtonElement>) => {
     if (!name.trim()) {
       setNameError('Please enter your name.');
       return;
@@ -38,6 +39,7 @@ export default function SimpleWhatsAppForm({
 
     setWhatsAppUrl(url);
     window.open(url, '_blank', 'noopener,noreferrer');
+    trackWhatsAppHandoff(event.nativeEvent.isTrusted);
   }, [name, message]);
 
   const handleEmail = useCallback(async () => {

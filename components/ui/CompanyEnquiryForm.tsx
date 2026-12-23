@@ -1,4 +1,5 @@
 'use client';
+import { trackWhatsAppHandoff } from '@/lib/track-traffic';
 
 import { useRef, useState } from 'react';
 import { employeeCountOptions, companyAssistanceOptions } from '@/lib/content/company-enquiry';
@@ -36,7 +37,7 @@ export default function CompanyEnquiryForm({ initialAssistance, locale = 'en' }:
     return true;
   };
 
-  const handleWhatsApp = () => {
+  const handleWhatsApp = (event: React.MouseEvent<HTMLButtonElement>) => {
     if (sending.current || !validate(false)) return;
     const lines = [
       t("Hello Foreigners.pl team, I would like to discuss immigration support for our company.", "Dzień dobry, chciałbym omówić obsługę imigracyjną dla naszej firmy."),
@@ -50,6 +51,7 @@ export default function CompanyEnquiryForm({ initialAssistance, locale = 'en' }:
     const url = 'https://wa.me/48736286264?text=' + encodeURIComponent(lines.join('\n'));
     setWhatsAppUrl(url);
     window.open(url, '_blank', 'noopener,noreferrer');
+    trackWhatsAppHandoff(event.nativeEvent.isTrusted);
   };
 
   const handleEmail = async () => {

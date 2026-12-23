@@ -1,5 +1,6 @@
 'use client';
 
+import TrafficPrivacyNotice from '@/components/TrafficPrivacyNotice';
 import CampaignPrivacyNotice from '@/components/CampaignPrivacyNotice';
 
 import { useState } from 'react';
@@ -9,7 +10,7 @@ import Container from '@/components/layout/Container';
 import Section from '@/components/layout/Section';
 import { privacyPolicyContent } from '@/lib/content/legal/privacy-policy';
 
-export default function PrivacyPolicyContent({campaignAnalyticsEnabled}:{campaignAnalyticsEnabled:boolean}) {
+export default function PrivacyPolicyContent({campaignAnalyticsEnabled,trafficAnalyticsEnabled}:{campaignAnalyticsEnabled:boolean;trafficAnalyticsEnabled:boolean}) {
   const [isExpanded, setIsExpanded] = useState(false);
 
   return (
@@ -19,6 +20,7 @@ export default function PrivacyPolicyContent({campaignAnalyticsEnabled}:{campaig
         <Section className="pt-20 pb-16">
           <Container>
             {campaignAnalyticsEnabled && <CampaignPrivacyNotice />}
+            {trafficAnalyticsEnabled && <TrafficPrivacyNotice />}
             <div className="max-w-4xl mx-auto">
               {/* Header with PDF Downloads */}
               <div className="flex items-start justify-between mb-8 border-b border-gray-200 pb-6">

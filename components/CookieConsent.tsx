@@ -1,6 +1,7 @@
 ﻿'use client';
 
 import { useState, useEffect } from 'react';
+import { resetTrafficConsent } from '@/lib/track-traffic';
 import { clearCampaignArrivalState } from '@/lib/track-campaign-arrival';
 import { usePathname } from 'next/navigation';
 import { Button } from '@/components/ui/buttons';
@@ -19,21 +20,8 @@ export default function CookieConsent() {
     }
   }, []);
 
-  const acceptCookies = () => {
-    localStorage.setItem('cookie-consent', 'accepted');
-    localStorage.setItem('cookie-consent-date', new Date().toISOString());
-    window.dispatchEvent(new Event('fpl-analytics-consent-changed'));
-    setShowBanner(false);
-  };
-
-  const rejectCookies = () => {
-    localStorage.setItem('cookie-consent', 'rejected');
-    clearCampaignArrivalState();
-    ['landing-page','returning-visitor','has-visited'].forEach(k=>localStorage.removeItem(k));
-    ['session-start','pages-viewed'].forEach(k=>sessionStorage.removeItem(k));
-    localStorage.setItem('cookie-consent-date', new Date().toISOString());
-    setShowBanner(false);
-  };
+  const acceptCookies = () => { setAnalyticsConsent('accepted');setShowBanner(false); };
+  const rejectCookies = () => { setAnalyticsConsent('rejected');setShowBanner(false); };
 
   if (!showBanner || (pathname?.startsWith('/admin') || pathname?.startsWith('/workspace-8df75bdc2a'))) return null;
 
@@ -80,4 +68,16 @@ export default function CookieConsent() {
 export function areCookiesAccepted(): boolean {
   if (typeof window === 'undefined') return false;
   return localStorage.getItem('cookie-consent') === 'accepted';
+}
+
+export function setAnalyticsConsent(status: 'accepted'|'rejected') {
+  localStorage.setItem('cookie-consent',status);
+  localStorage.setItem('cookie-consent-date',new Date().toISOString());
+  if(status==='rejected'){
+    clearCampaignArrivalState();
+    resetTrafficConsent();
+    ['landing-page','returning-visitor','has-visited'].forEach(k=>localStorage.removeItem(k));
+    ['session-start','pages-viewed'].forEach(k=>sessionStorage.removeItem(k));
+  }
+  window.dispatchEvent(new Event('fpl-analytics-consent-changed'));
 }

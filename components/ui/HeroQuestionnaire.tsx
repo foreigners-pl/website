@@ -1,4 +1,5 @@
 'use client';
+import { trackWhatsAppHandoff } from '@/lib/track-traffic';
 
 import { useState, useCallback } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
@@ -337,7 +338,7 @@ export default function HeroQuestionnaire() {
     fireGA4('questionnaire_step', { step_number: 5, step_1: state.service, step_2: state.subservice });
   }, [state.service, state.subservice]);
 
-  const handleSubmit = useCallback(() => {
+  const handleSubmit = useCallback((event: React.MouseEvent<HTMLButtonElement>) => {
     if (!name.trim()) {
       setNameError('Please enter your name.');
       return;
@@ -367,6 +368,7 @@ export default function HeroQuestionnaire() {
 
     setWhatsAppUrl(url);
     window.open(url, '_blank', 'noopener,noreferrer');
+    trackWhatsAppHandoff(event.nativeEvent.isTrusted);
   }, [name, state, comments]);
 
   const { step } = state;

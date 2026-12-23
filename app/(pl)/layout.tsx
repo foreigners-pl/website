@@ -1,3 +1,5 @@
+import TrafficTracker from '@/components/TrafficTracker';
+import { trafficEnabled } from '@/lib/traffic-server';
 import '../fonts.css';
 import '../globals.css';
 import 'flag-icons/css/flag-icons.min.css';
@@ -18,6 +20,7 @@ export default function PolishLayout({ children }: { children: React.ReactNode }
         {children}
         <CookieConsent />
         <WebsiteAnalytics />
+        <TrafficTracker enabled={trafficEnabled()} />
       </body>
     </html>
   );
