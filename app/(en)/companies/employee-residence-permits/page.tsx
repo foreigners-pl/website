@@ -12,7 +12,7 @@ const title = 'Employee Residence Permit (TRC) Assistance for Employers in Polan
 const description = 'Support HR teams with Polish employee residence cards (TRC), temporary residence and work permits, MOS, employer Annex 1, renewals and pending cases. Request a company quote.';
 export const metadata: Metadata = {
   title: title + ' | Foreigners.pl', description,
-  alternates: { canonical: path },
+  alternates: { canonical: path, languages: { en: path, pl: '/pl/dla-firm/karty-pobytu-pracownikow', 'x-default': path } },
   openGraph: { title, description, url: pageUrl, siteName: 'Foreigners.pl', type: 'website', images: ['/branding/logo.png'] },
 };
 
@@ -68,6 +68,7 @@ export default function EmployeeResidencePermitsPage() {
   return (
     <>
       <Navbar />
+      <div className="mx-auto max-w-7xl px-4 py-3 text-center"><Link href="/pl/dla-firm/karty-pobytu-pracownikow" hrefLang="pl" lang="pl" className="text-sm font-semibold text-primary underline">Czytaj po polsku →</Link></div>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structured) }} />
       <main className="min-h-screen bg-[#f7f7f7]">
         <section className="bg-gradient-to-br from-white via-[#faf9f7] to-red-50/50 pb-14 pt-8 md:pb-20 md:pt-10">

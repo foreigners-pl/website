@@ -1,0 +1,29 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import Container from '@/components/layout/Container';
+import Logo from '@/components/ui/Logo';
+import CompanyEnquiryForm from '@/components/ui/CompanyEnquiryForm';
+import { SITE, organizationReference, jsonLd, breadcrumbs } from '@/lib/structured-data';
+import { employerServices } from './service-copy';
+type Slug=keyof typeof employerServices;
+const hub='/pl/dla-firm';
+export function employerMetadata(slug:Slug):Metadata{
+ const s=employerServices[slug],path=hub+'/'+slug,en='/companies/'+s.en,title=s.title+' | Foreigners.pl';
+ return {title,description:s.description,alternates:{canonical:path,languages:{en,pl:path,'x-default':en}},openGraph:{title,description:s.description,url:SITE+path,siteName:'Foreigners.pl',locale:'pl_PL',alternateLocale:['en_US'],type:'website',images:['/branding/logo.png']},twitter:{card:'summary_large_image',title,description:s.description,images:['/branding/logo.png']}};
+}
+export function EmployerService({slug}:{slug:Slug}){
+ const s=employerServices[slug],url=SITE+hub+'/'+slug;
+ const graph={'@context':'https://schema.org','@graph':[{'@type':'Service','@id':url+'#service',url,name:s.title,description:s.description,provider:organizationReference,areaServed:{'@type':'Country',name:'Polska'},audience:{'@type':'BusinessAudience',audienceType:'Pracodawcy i zespoły HR'}},breadcrumbs([{name:'Strona główna',item:SITE+'/'},{name:'Dla firm',item:SITE+hub},{name:s.title,item:url}])]};
+ const card='rounded-2xl border border-gray-200 bg-white p-6';
+ return <>
+ <script type="application/ld+json" dangerouslySetInnerHTML={{__html:jsonLd(graph)}} />
+ <header className="border-b border-gray-200 bg-white"><Container><div className="flex flex-wrap items-center justify-between gap-4 py-4"><Link href={hub} aria-label="Foreigners.pl — dla firm"><Logo/></Link><nav aria-label="Nawigacja dla firm" className="flex flex-wrap items-center gap-4 text-sm font-semibold"><Link href={hub} className="text-navy">Dla firm</Link><Link href={'/companies/'+s.en} hrefLang="en" lang="en" className="text-primary underline">English</Link><a href="#zapytanie" className="rounded-xl bg-navy px-4 py-2 text-white">Kontakt</a></nav></div></Container></header>
+ <main>
+ <section className="bg-gradient-to-br from-[#f8fafc] to-white py-14 md:py-20"><Container><p className="mb-3 text-eyebrow font-semibold text-primary">OBSŁUGA IMIGRACYJNA DLA FIRM</p><h1 className="max-w-4xl font-display text-4xl leading-tight text-navy md:text-6xl">{s.title}</h1><p className="mt-5 max-w-3xl text-lg leading-relaxed text-gray-600">{s.description}</p><a href="#zapytanie" className="mt-7 inline-flex rounded-xl bg-primary px-6 py-3 font-semibold text-white hover:bg-red-700">Poproś o wycenę</a></Container></section>
+ <section className="bg-gray-50 py-14 md:py-20"><Container><h2 className="mb-7 font-display text-3xl text-navy md:text-4xl">W jakich sytuacjach pomagamy?</h2><div className="grid gap-5 md:grid-cols-3">{s.situations.map(x=><article key={x} className={card}><h3 className="font-display text-xl text-navy">{x}</h3></article>)}</div></Container></section>
+ <section className="bg-white py-14"><Container><h2 className="mb-7 font-display text-3xl text-navy md:text-4xl">Zakres wsparcia dla pracodawcy</h2><div className="grid gap-5 md:grid-cols-3">{s.help.map(x=><article key={x} className={card}><p className="text-gray-700">{x}</p></article>)}</div><p className="mt-6 max-w-3xl text-gray-600">Nie pośredniczymy w zatrudnieniu. Zakres i wycenę ustalamy indywidualnie. Nie gwarantujemy decyzji urzędu ani terminu zakończenia sprawy.</p></Container></section>
+ <section className="bg-gray-50 py-14"><Container><h2 className="mb-7 font-display text-3xl text-navy">Pytania pracodawców</h2><details className={card}><summary className="cursor-pointer font-semibold text-navy">{s.faq[0]}</summary><p className="mt-4 text-gray-700">{s.faq[1]}</p></details><div className="mt-8 grid gap-5 md:grid-cols-2"><div className={card}><h3 className="font-display text-xl text-navy">Oficjalne informacje</h3><ul className="mt-3 space-y-2">{s.official.map((u,i)=><li key={u}><a href={u} className="break-words text-primary underline">{new URL(u).hostname.replace(/^www\./,'')} · źródło {i+1}</a></li>)}</ul></div><div className={card}><h3 className="font-display text-xl text-navy">Przeczytaj też</h3><ul className="mt-3 space-y-2"><li><Link href={'/blog/'+s.guide} hrefLang="en" className="text-primary underline">Poradnik Foreigners.pl (EN)</Link></li>{Object.entries(employerServices).filter(([k])=>k!==slug).map(([k,item])=><li key={k}><Link href={hub+'/'+k} className="text-primary underline">{item.title}</Link></li>)}</ul></div></div></Container></section>
+ <section id="zapytanie" className="scroll-mt-24 bg-gradient-to-br from-primary to-red-700 py-14 text-white md:py-20"><Container><div className="grid gap-10 lg:grid-cols-2 lg:items-center"><div><p className="mb-3 text-eyebrow font-semibold text-red-100">DLA FIRM</p><h2 className="font-display text-3xl leading-tight text-white md:text-5xl">Zapytaj o zakres i wycenę</h2><p className="mt-4 text-lg leading-relaxed text-white/90">Podaj liczbę pracowników i etap sprawy. Na początek nie przesyłaj dokumentów tożsamości.</p></div><div className="mx-auto w-full min-w-0 max-w-md lg:mx-0 lg:ml-auto"><CompanyEnquiryForm locale="pl" initialAssistance={s.assistance}/></div></div></Container></section>
+ </main><footer className="border-t border-gray-200 bg-white py-8"><Container><div className="flex flex-wrap items-center gap-5 text-sm text-gray-600"><Link href={hub} className="font-semibold text-navy">Foreigners.pl dla firm</Link><a href="mailto:connect@foreigners.pl">connect@foreigners.pl</a><Link href="/privacy-policy">Polityka prywatności</Link><Link href="/terms-of-service">Regulamin</Link></div></Container></footer>
+ </>;
+}

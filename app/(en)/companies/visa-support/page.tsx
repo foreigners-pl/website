@@ -10,7 +10,7 @@ const path = '/companies/visa-support';
 const pageUrl = SITE + path;
 const title = "Employment Visa Support for Employers in Poland";
 const description = "Employment-related visa assistance in Poland for employers and HR teams: work authorization documents, consular preparation and employee onboarding. Request a company quote.";
-export const metadata: Metadata = {title: title + ' | Foreigners.pl', description, alternates: {canonical: path}, openGraph: {title, description, url: pageUrl, siteName: 'Foreigners.pl', type: 'website', images: ['/branding/logo.png']}};
+export const metadata: Metadata = {title: title + ' | Foreigners.pl', description, alternates: {canonical: path, languages: { en: path, pl: '/pl/dla-firm/wizy-pracownicze', 'x-default': path }}, openGraph: {title, description, url: pageUrl, siteName: 'Foreigners.pl', type: 'website', images: ['/branding/logo.png']}};
 const official = {
   "visa": "https://www.gov.pl/web/udsc-en/visas",
   "national": "https://mos.cudzoziemcy.gov.pl/en/options/intentional-arrival/lack-of-title-presidential/visa-necessary/work/over-3-months-to-12-months/",
@@ -91,6 +91,7 @@ export default function EmployeeVisaSupportPage() {
   return (
     <>
       <Navbar />
+      <div className="mx-auto max-w-7xl px-4 py-3 text-center"><Link href="/pl/dla-firm/wizy-pracownicze" hrefLang="pl" lang="pl" className="text-sm font-semibold text-primary underline">Czytaj po polsku →</Link></div>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structured) }} />
       <main className="min-h-screen bg-[#f7f7f7]">
         <section className="bg-gradient-to-br from-white via-[#faf9f7] to-red-50/50 pb-14 pt-8 md:pb-20 md:pt-10">

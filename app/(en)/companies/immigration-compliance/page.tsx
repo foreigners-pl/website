@@ -10,7 +10,7 @@ const path = '/companies/immigration-compliance';
 const pageUrl = SITE + path;
 const title = "Immigration Compliance Support for Employers in Poland";
 const description = "Support Polish HR teams with foreign employee document checks, lawful work and stay, renewal planning and changing employment conditions. Request an employer consultation.";
-export const metadata: Metadata = {title: title + ' | Foreigners.pl', description, alternates: {canonical: path}, openGraph: {title, description, url: pageUrl, siteName: 'Foreigners.pl', type: 'website', images: ['/branding/logo.png']}};
+export const metadata: Metadata = {title: title + ' | Foreigners.pl', description, alternates: {canonical: path, languages: { en: path, pl: '/pl/dla-firm/legalnosc-zatrudnienia', 'x-default': path }}, openGraph: {title, description, url: pageUrl, siteName: 'Foreigners.pl', type: 'website', images: ['/branding/logo.png']}};
 const official = {
   "business": "https://biznes.gov.pl/en/portal/004948",
   "employment": "https://mos.cudzoziemcy.gov.pl/en/categories-information/doing-the-job/principles-general/",
@@ -91,6 +91,7 @@ export default function EmployerImmigrationCompliancePage() {
   return (
     <>
       <Navbar />
+      <div className="mx-auto max-w-7xl px-4 py-3 text-center"><Link href="/pl/dla-firm/legalnosc-zatrudnienia" hrefLang="pl" lang="pl" className="text-sm font-semibold text-primary underline">Czytaj po polsku →</Link></div>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structured) }} />
       <main className="min-h-screen bg-[#f7f7f7]">
         <section className="bg-gradient-to-br from-white via-[#faf9f7] to-red-50/50 pb-14 pt-8 md:pb-20 md:pt-10">
