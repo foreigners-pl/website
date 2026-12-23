@@ -283,6 +283,9 @@ export default function HeroQuestionnaire({ headingLevel = 3, enquiryNavigation,
   const [pendingId, setPendingId] = useState<string | null>(null);
   const [direction, setDirection] = useState<1 | -1>(1);
   const confirmTimer = useRef<number | null>(null);
+  const unlockTimer = useRef<number | null>(null);
+  const stepLocked = useRef(false);
+  const [pendingChoice, setPendingChoice] = useState<string | null>(null);
   const [name, setName] = useState('');
   const [nameError, setNameError] = useState('');
   const [email, setEmail] = useState('');
@@ -304,25 +307,57 @@ export default function HeroQuestionnaire({ headingLevel = 3, enquiryNavigation,
   const reducedMotion = useReducedMotion();
 
   const goTo = useCallback((step: Step, nextDirection: 1 | -1 = -1) => {
+    if (reviewBeforeWhatsApp) {
+      if (confirmTimer.current !== null) window.clearTimeout(confirmTimer.current);
+      if (unlockTimer.current !== null) window.clearTimeout(unlockTimer.current);
+      confirmTimer.current = null;
+      unlockTimer.current = null;
+      stepLocked.current = false;
+      setPendingChoice(null);
+    }
     setDirection(nextDirection);
     setPendingId(null);
     setState((s) => ({ ...s, step }));
-  }, []);
+  }, [reviewBeforeWhatsApp]);
 
-  const confirmThen = useCallback((id: string, action: () => void) => {
-    if (pendingId) return;
-    setPendingId(id);
-    const delay = reducedMotion ? 0 : 70;
-    if (confirmTimer.current) window.clearTimeout(confirmTimer.current);
-    confirmTimer.current = window.setTimeout(() => {
+  const confirmThen = useCallback((option: Option, action: () => void) => {
+    if (pendingId || stepLocked.current) return;
+    if (!reviewBeforeWhatsApp) {
+      setPendingId(option.id);
+      const delay = reducedMotion ? 0 : 70;
+      if (confirmTimer.current) window.clearTimeout(confirmTimer.current);
+      confirmTimer.current = window.setTimeout(() => {
+        setDirection(1);
+        action();
+        setPendingId(null);
+      }, delay);
+      return;
+    }
+    const skip = reducedMotion || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    stepLocked.current = true;
+    const finish = () => {
+      confirmTimer.current = null;
       setDirection(1);
       action();
+      setPendingChoice(null);
       setPendingId(null);
-    }, delay);
-  }, [pendingId, reducedMotion]);
+      if (skip) stepLocked.current = false;
+      else unlockTimer.current = window.setTimeout(() => {
+        stepLocked.current = false;
+        unlockTimer.current = null;
+      }, 190);
+    };
+    if (skip) {
+      finish();
+    } else {
+      setPendingId(option.id);
+      setPendingChoice(option.label);
+      confirmTimer.current = window.setTimeout(finish, 600);
+    }
+  }, [pendingId, reducedMotion, reviewBeforeWhatsApp]);
 
   const selectService = useCallback((option: Option) => {
-    confirmThen(option.id, () => {
+    confirmThen(option, () => {
       if (option.id === 'other') {
         setState((s) => ({ ...s, service: option.id, serviceLabel: option.label, subservice: 'other', subserviceLabel: 'Other', step: 3 }));
       } else {
@@ -333,28 +368,28 @@ export default function HeroQuestionnaire({ headingLevel = 3, enquiryNavigation,
   }, [confirmThen]);
 
   const selectSubservice = useCallback((option: Option) => {
-    confirmThen(option.id, () => {
+    confirmThen(option, () => {
       setState((s) => ({ ...s, subservice: option.id, subserviceLabel: option.label, step: 3 }));
       fireGA4('questionnaire_step', { step_number: 2, step_1: state.service, step_2: option.id });
     });
   }, [confirmThen, state.service]);
 
   const selectLocation = useCallback((option: Option) => {
-    confirmThen(option.id, () => {
+    confirmThen(option, () => {
       setState((s) => ({ ...s, location: option.id, locationLabel: option.label, step: 4 }));
       fireGA4('questionnaire_step', { step_number: 3, step_1: state.service, step_2: state.subservice });
     });
   }, [confirmThen, state.service, state.subservice]);
 
   const selectProcessStatus = useCallback((option: Option) => {
-    confirmThen(option.id, () => {
+    confirmThen(option, () => {
       setState((s) => ({ ...s, processStatus: option.id, processStatusLabel: option.label, step: 5 }));
       fireGA4('questionnaire_step', { step_number: 4, step_1: state.service, step_2: state.subservice });
     });
   }, [confirmThen, state.service, state.subservice]);
 
   const selectTimeline = useCallback((option: Option) => {
-    confirmThen(option.id, () => {
+    confirmThen(option, () => {
       setState((s) => ({ ...s, timeline: option.id, timelineLabel: option.label, step: 6 }));
       fireGA4('questionnaire_step', { step_number: 5, step_1: state.service, step_2: state.subservice });
     });
@@ -382,6 +417,7 @@ export default function HeroQuestionnaire({ headingLevel = 3, enquiryNavigation,
 
   useEffect(() => () => {
     if (confirmTimer.current !== null) window.clearTimeout(confirmTimer.current);
+    if (unlockTimer.current !== null) window.clearTimeout(unlockTimer.current);
   }, []);
 
   const handleSubmit = useCallback((event: React.MouseEvent<HTMLButtonElement>) => {
@@ -438,13 +474,29 @@ export default function HeroQuestionnaire({ headingLevel = 3, enquiryNavigation,
     const changed = step !== previousStep.current;
     previousStep.current = step;
     if (!changed) return;
+    const scrollArea = desktopRoot.current?.querySelector<HTMLElement>('[data-enquiry-scroll]');
+    if (reviewBeforeWhatsApp) scrollArea?.scrollTo({ top: 0, behavior: 'instant' });
     const heading = desktopRoot.current?.querySelector<HTMLElement>('.fpl-enquiry-step h2, .fpl-enquiry-step h3');
     if (heading) {
       heading.tabIndex = -1;
       heading.focus({ preventScroll: true });
+      if (reviewBeforeWhatsApp && window.matchMedia('(max-width: 639px)').matches) {
+        const top = heading.getBoundingClientRect().top;
+        if (top < 88 || top > window.innerHeight - 180) window.scrollTo({ top: Math.max(0, window.scrollY + top - 88), behavior: 'instant' });
+      }
     }
-    desktopRoot.current?.querySelector<HTMLElement>('.overflow-y-auto')?.scrollTo({ top: 0, behavior: 'instant' });
-  }, [step]);
+    if (!reviewBeforeWhatsApp) desktopRoot.current?.querySelector<HTMLElement>('.overflow-y-auto')?.scrollTo({ top: 0, behavior: 'instant' });
+  }, [step, reviewBeforeWhatsApp]);
+
+  useLayoutEffect(() => {
+    if (!pendingChoice || !reviewBeforeWhatsApp) return;
+    desktopRoot.current?.querySelector<HTMLElement>('[data-enquiry-scroll]')?.scrollTo({ top: 0, behavior: 'instant' });
+    const feedback = desktopRoot.current?.querySelector<HTMLElement>('[data-question-transition]');
+    if (feedback && window.matchMedia('(max-width: 639px)').matches) {
+      const top = feedback.getBoundingClientRect().top;
+      if (top < 88 || top > window.innerHeight - 180) window.scrollTo({ top: Math.max(0, window.scrollY + top - 88), behavior: 'instant' });
+    }
+  }, [pendingChoice, reviewBeforeWhatsApp]);
 
   useLayoutEffect(() => {
     if (previousReviewStage.current === reviewStage) return;
@@ -487,7 +539,11 @@ export default function HeroQuestionnaire({ headingLevel = 3, enquiryNavigation,
   if (state.processStatusLabel) crumbs.push({ label: state.processStatusLabel, step: 4 });
   if (state.timelineLabel) crumbs.push({ label: state.timelineLabel, step: 5 });
 
-  const cardClass = "fpl-enquiry bg-white rounded-[14px] shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] border border-[#E2E8F0] overflow-hidden flex flex-col sm:h-[640px]";
+  const cardClass = "fpl-enquiry bg-white rounded-[14px] shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] border border-[#E2E8F0] overflow-hidden flex flex-col " +
+    (reviewBeforeWhatsApp ? "h-[min(640px,85svh)] sm:h-[640px]" : "sm:h-[640px]");
+  const scrollClass = reviewBeforeWhatsApp
+    ? "min-h-0 flex-1 overflow-y-auto overscroll-auto"
+    : "sm:min-h-0 sm:flex-1 sm:overflow-y-auto";
   const enquirySummary = (
     <div className="mt-4 rounded-[12px] border border-[#E2E8F0] bg-slate-50 p-3 text-left space-y-1">
       {reviewStage !== 'summary' && <p className="mb-2 text-xs font-semibold text-navy">Your enquiry summary</p>}
@@ -506,7 +562,7 @@ export default function HeroQuestionnaire({ headingLevel = 3, enquiryNavigation,
   const content = reviewStage !== 'idle' ? (
     <div className={cardClass} style={{ minHeight: reviewHeight || undefined }}>
       <div className="h-1 w-full bg-primary shrink-0" />
-      <div className="p-4 sm:min-h-0 sm:flex-1 sm:overflow-y-auto sm:p-6">
+      <div data-enquiry-scroll className={`p-4 sm:p-6 ${scrollClass}`}>
         {reviewStage === 'preparing' ? (
           <div>
             <StepHeading data-review-heading className="text-base font-semibold text-gray-900 mb-4" tabIndex={-1}>Preparing your enquiry</StepHeading>
@@ -545,7 +601,7 @@ export default function HeroQuestionnaire({ headingLevel = 3, enquiryNavigation,
         className={cardClass}
       >
           <div className="h-1 w-full bg-primary shrink-0" />
-          <div className="p-6 text-center sm:min-h-0 sm:flex-1 sm:overflow-y-auto sm:p-8">
+          <div data-enquiry-scroll className={`p-6 text-center sm:p-8 ${scrollClass}`}>
         <motion.div
           initial={reducedMotion ? false : { scale: 0.86, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
@@ -575,7 +631,7 @@ export default function HeroQuestionnaire({ headingLevel = 3, enquiryNavigation,
         className={cardClass}
       >
         <div className="h-1 w-full bg-primary shrink-0" />
-        <div className={`sm:min-h-0 sm:flex-1 sm:overflow-y-auto ${step === 1 && enquiryNavigation ? "p-3 sm:p-5" : "p-4 sm:p-6"}`}>
+        <div data-enquiry-scroll className={`${scrollClass} ${step === 1 && enquiryNavigation ? "p-3 sm:p-5" : "p-4 sm:p-6"}`}>
       <EnquiryProgress
         current={state.service === 'other' && step >= 3 ? step - 1 : step}
         total={state.service === 'other' && step >= 3 ? 5 : 6}
@@ -592,10 +648,16 @@ export default function HeroQuestionnaire({ headingLevel = 3, enquiryNavigation,
         custom={direction}
         initial={reducedMotion ? false : { opacity: 0, x: direction * 28 }}
         animate={{ opacity: 1, x: 0 }}
-        exit={reducedMotion ? undefined : { opacity: 0, x: direction * -28 }}
+        exit={reducedMotion || reviewBeforeWhatsApp ? undefined : { opacity: 0, x: direction * -28 }}
         transition={{ duration: reducedMotion ? 0 : 0.19, ease: [0.22, 1, 0.36, 1] }}
       >
 
+      {pendingChoice && reviewBeforeWhatsApp ? (
+        <div data-question-transition className="flex items-center justify-center gap-2.5 py-12 px-3 text-center text-sm font-semibold text-navy">
+          <span aria-hidden="true" className="fpl-enquiry-spinner size-5 shrink-0 rounded-full border-2 border-primary/20 border-t-primary" />
+          <span className="min-w-0 break-words">Selected: {pendingChoice}</span>
+        </div>
+      ) : (<>
       {/* ── Step 1 ── */}
       {step === 1 && (
         <div>
@@ -819,6 +881,7 @@ export default function HeroQuestionnaire({ headingLevel = 3, enquiryNavigation,
           </button>
         </div>
       )}
+      </>)}
       </motion.div>
       </AnimatePresence>
         </div>
@@ -827,7 +890,7 @@ export default function HeroQuestionnaire({ headingLevel = 3, enquiryNavigation,
   return (
     <EnquiryTouchFeedback>
       <div ref={desktopRoot}>
-        <span className="sr-only" role="status" aria-live="polite" aria-atomic="true">{reviewStage === 'preparing' ? reviewLines[reviewProgress - 1] : reviewStage === 'summary' ? 'Your enquiry summary is ready. Continue on WhatsApp or edit answers.' : ''}</span>
+        <span className="sr-only" role="status" aria-live="polite" aria-atomic="true">{reviewStage === 'preparing' ? reviewLines[reviewProgress - 1] : reviewStage === 'summary' ? 'Your enquiry summary is ready. Continue on WhatsApp or edit answers.' : pendingChoice ? 'Selected: ' + pendingChoice : ''}</span>
         {content}
       </div>
     </EnquiryTouchFeedback>
