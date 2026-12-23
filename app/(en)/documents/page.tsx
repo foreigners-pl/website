@@ -14,11 +14,14 @@ export const metadata: Metadata = {
 export default function DocumentsPage() {
   return (
     <>
+      <a href="#documents-main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[300] focus:rounded-lg focus:bg-navy focus:px-4 focus:py-3 focus:font-semibold focus:text-white focus:outline-2 focus:outline-offset-2 focus:outline-navy">
+        Skip to main content
+      </a>
       <Navbar />
-      <div className="bg-gray-50 min-h-screen">
+      <main id="documents-main" tabIndex={-1} className="bg-gray-50 min-h-screen">
         <DocumentsHeroSection />
         <DocumentsContentSection />
-      </div>
+      </main>
       <Footer />
     </>
   );

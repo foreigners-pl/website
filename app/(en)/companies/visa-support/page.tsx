@@ -91,7 +91,7 @@ export default function EmployeeVisaSupportPage() {
   return (
     <>
       <Navbar />
-      <div className="mx-auto max-w-7xl px-4 py-3 text-center"><Link href="/pl/dla-firm/wizy-pracownicze" hrefLang="pl" lang="pl" className="text-sm font-semibold text-primary underline">Czytaj po polsku →</Link></div>
+      <nav aria-label="Language selection" className="mx-auto max-w-7xl px-4 py-3 text-center"><Link href="/pl/dla-firm/wizy-pracownicze" hrefLang="pl" lang="pl" className="text-sm font-semibold text-primary underline">Czytaj po polsku →</Link></nav>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structured) }} />
       <main className="min-h-screen bg-[#f7f7f7]">
         <section className="bg-gradient-to-br from-white via-[#faf9f7] to-red-50/50 pb-14 pt-8 md:pb-20 md:pt-10">

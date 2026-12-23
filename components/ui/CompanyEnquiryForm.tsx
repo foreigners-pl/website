@@ -138,7 +138,7 @@ export default function CompanyEnquiryForm({ initialAssistance, locale = 'en' }:
           <p className="text-xs text-gray-500">{t("Please do not include employee passports or personal identification details. See our ", "Nie podawaj numerów paszportów ani innych danych identyfikacyjnych pracowników. Zobacz naszą ")}<a className="text-primary underline" href="/privacy-policy">{t("Privacy Policy", "politykę prywatności (EN)")}</a>.</p>
         </div>
         {error && <p role="alert" className="mt-3 text-xs text-red-700">{error}</p>}
-        <button type="button" onClick={handleWhatsApp} disabled={busy} className="w-full mt-4 py-3.5 rounded-xl bg-[#25d366] text-white text-sm font-bold hover:-translate-y-px transition-all disabled:opacity-50">{t("Message us on WhatsApp", "Napisz do nas na WhatsApp")}</button>
+        <button type="button" onClick={handleWhatsApp} disabled={busy} className="w-full mt-4 py-3.5 rounded-xl bg-[#25d366] text-navy text-sm font-bold hover:-translate-y-px transition-all disabled:opacity-50">{t("Message us on WhatsApp", "Napisz do nas na WhatsApp")}</button>
         <button type="button" onClick={handleEmail} disabled={busy} className="w-full mt-3 py-3.5 rounded-xl border border-gray-200 text-gray-700 text-sm font-bold hover:bg-gray-50 disabled:opacity-50">{busy ? t("Sending…", "Wysyłanie…") : t("Send us an email", "Wyślij zapytanie e-mailem")}</button>
       </div>
     </div>

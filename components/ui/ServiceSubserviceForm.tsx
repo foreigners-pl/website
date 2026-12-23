@@ -531,7 +531,7 @@ export default function ServiceSubserviceForm({ service, title }: ServiceSubserv
       </div>
           <button
             onClick={handleWhatsApp}
-            className="w-full py-3.5 rounded-xl bg-[#25d366] text-white text-sm font-bold tracking-wide hover:-translate-y-px hover:shadow-[0_4px_20px_rgba(37,211,102,0.4)] transition-all duration-150"
+            className="w-full py-3.5 rounded-xl bg-[#25d366] text-navy text-sm font-bold tracking-wide hover:-translate-y-px hover:shadow-[0_4px_20px_rgba(37,211,102,0.4)] transition-all duration-150"
           >
             Message us on WhatsApp
           </button>

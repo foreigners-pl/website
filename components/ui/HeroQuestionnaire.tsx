@@ -268,7 +268,7 @@ function OptionButton({
       <span className="flex-1 min-w-0">
         <span className="block text-sm font-semibold text-gray-800 leading-tight">{option.label}</span>
         {option.sublabel && (
-          <span className="block text-xs text-gray-400 mt-0.5 leading-tight">{option.sublabel}</span>
+          <span className="block text-xs text-gray-600 mt-0.5 leading-tight">{option.sublabel}</span>
         )}
       </span>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="w-4 h-4 text-gray-300 group-hover:text-primary flex-shrink-0 transition-colors duration-150">
@@ -282,7 +282,7 @@ function BackButton({ onClick }: { onClick: () => void }) {
   return (
     <button
       onClick={onClick}
-      className="flex items-center gap-1.5 text-xs text-gray-400 hover:text-gray-600 transition-colors duration-150 mb-4"
+      className="flex items-center gap-1.5 text-xs text-gray-600 hover:text-gray-600 transition-colors duration-150 mb-4"
     >
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="w-3.5 h-3.5">
         <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
@@ -294,7 +294,8 @@ function BackButton({ onClick }: { onClick: () => void }) {
 
 // ─── Main Component ───────────────────────────────────────────────────────────
 
-export default function HeroQuestionnaire() {
+export default function HeroQuestionnaire({ headingLevel = 3 }: { headingLevel?: 2 | 3 } = {}) {
+  const StepHeading = headingLevel === 2 ? "h2" : "h3";
   const [state, setState] = useState<State>(INITIAL_STATE);
   const [name, setName] = useState('');
   const [nameError, setNameError] = useState('');
@@ -397,7 +398,7 @@ export default function HeroQuestionnaire() {
           )}
         <button
           onClick={() => { setState(INITIAL_STATE); setSubmitted(false); setWhatsAppUrl(null); setName(''); setNameError(''); setEmail(''); setEmailError(''); setComments(''); }}
-          className="mt-6 text-xs text-gray-400 hover:text-gray-600 underline"
+          className="mt-6 text-xs text-gray-600 hover:text-gray-600 underline"
         >
           Start over
         </button>
@@ -417,7 +418,7 @@ export default function HeroQuestionnaire() {
       {/* ── Step 1 ── */}
       {step === 1 && (
         <div>
-          <h3 className="text-base font-semibold text-gray-900 mb-2">What can we help you with?</h3>
+          <StepHeading className="text-base font-semibold text-gray-900 mb-2">What can we help you with?</StepHeading>
           <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary/8 border border-primary/20 text-primary text-xs font-semibold mb-4">
             <svg viewBox="0 0 24 24" fill="currentColor" className="w-3 h-3"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
             Contact us within 30 seconds
@@ -434,14 +435,14 @@ export default function HeroQuestionnaire() {
       {step === 2 && (
         <div>
           <BackButton onClick={() => goTo(1)} />
-          <h3 className="text-base font-semibold text-gray-900 mb-2">
+          <StepHeading className="text-base font-semibold text-gray-900 mb-2">
             {state.service === 'immigration' && 'Which immigration service?'}
             {state.service === 'driving' && 'What do you need for driving?'}
             {state.service === 'language' && 'Which language service?'}
             {state.service === 'business' && 'What are you looking for?'}
             {state.service === 'studies' && 'Where are you in your studies?'}
             {state.service === 'other' && 'What do you need help with?'}
-          </h3>
+          </StepHeading>
           <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary/8 border border-primary/20 text-primary text-xs font-semibold mb-4">
             <svg viewBox="0 0 24 24" fill="currentColor" className="w-3 h-3"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
             Contact us within 30 seconds
@@ -458,7 +459,7 @@ export default function HeroQuestionnaire() {
       {step === 3 && (
         <div>
           <BackButton onClick={() => goTo(state.service === 'other' ? 1 : 2)} />
-          <h3 className="text-base font-semibold text-gray-900 mb-2">Are you currently in Poland?</h3>
+          <StepHeading className="text-base font-semibold text-gray-900 mb-2">Are you currently in Poland?</StepHeading>
           <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary/8 border border-primary/20 text-primary text-xs font-semibold mb-4">
             <svg viewBox="0 0 24 24" fill="currentColor" className="w-3 h-3"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
             Contact us within 30 seconds
@@ -475,7 +476,7 @@ export default function HeroQuestionnaire() {
       {step === 4 && (
         <div>
           <BackButton onClick={() => goTo(3)} />
-          <h3 className="text-base font-semibold text-gray-900 mb-2">Where are you in the process?</h3>
+          <StepHeading className="text-base font-semibold text-gray-900 mb-2">Where are you in the process?</StepHeading>
           <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary/8 border border-primary/20 text-primary text-xs font-semibold mb-4">
             <svg viewBox="0 0 24 24" fill="currentColor" className="w-3 h-3"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
             Contact us within 30 seconds
@@ -492,7 +493,7 @@ export default function HeroQuestionnaire() {
       {step === 5 && (
         <div>
           <BackButton onClick={() => goTo(4)} />
-          <h3 className="text-base font-semibold text-gray-900 mb-2">How soon do you need us to get started?</h3>
+          <StepHeading className="text-base font-semibold text-gray-900 mb-2">How soon do you need us to get started?</StepHeading>
           <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary/8 border border-primary/20 text-primary text-xs font-semibold mb-4">
             <svg viewBox="0 0 24 24" fill="currentColor" className="w-3 h-3"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
             Contact us within 30 seconds
@@ -509,7 +510,7 @@ export default function HeroQuestionnaire() {
       {step === 6 && (
         <div>
           <BackButton onClick={() => goTo(5)} />
-          <h3 className="text-base font-semibold text-gray-900 mb-2">Almost done — let's talk.</h3>
+          <StepHeading className="text-base font-semibold text-gray-900 mb-2">Almost done — let's talk.</StepHeading>
           <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary/8 border border-primary/20 text-primary text-xs font-semibold mb-4">
             <svg viewBox="0 0 24 24" fill="currentColor" className="w-3 h-3"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
             Contact us within 30 seconds
@@ -570,7 +571,7 @@ export default function HeroQuestionnaire() {
       </div>
           <button
             onClick={handleSubmit}
-            className="w-full py-3.5 rounded-xl bg-[#25d366] text-white text-sm font-bold tracking-wide hover:-translate-y-px hover:shadow-[0_4px_20px_rgba(37,211,102,0.4)] transition-all duration-150"
+            className="w-full py-3.5 rounded-xl bg-[#25d366] text-navy text-sm font-bold tracking-wide hover:-translate-y-px hover:shadow-[0_4px_20px_rgba(37,211,102,0.4)] transition-all duration-150"
           >
             Message us on WhatsApp
           </button>

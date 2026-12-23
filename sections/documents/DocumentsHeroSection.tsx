@@ -90,7 +90,7 @@ export default function DocumentsHeroSection() {
           {/* Right Column - Full Questionnaire Flow */}
           <div>
             <div className="w-full max-w-md mx-auto lg:mx-0 lg:ml-auto">
-              <HeroQuestionnaire />
+              <HeroQuestionnaire headingLevel={2} />
             </div>
           </div>
         </div>

@@ -147,7 +147,7 @@ export default function GoogleReviewsSection() {
                   href={googleReviewsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#4285F4] px-8 py-4 text-base font-semibold text-white shadow-md transition-all hover:brightness-95 hover:shadow-lg"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#185ABC] px-8 py-4 text-base font-semibold text-white shadow-md transition-all hover:brightness-95 hover:shadow-lg"
                 >
                   See on Google
                 </a>
