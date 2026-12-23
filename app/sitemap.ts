@@ -4,16 +4,26 @@ import { getSupabaseAdmin } from '@/lib/supabase';
 const SITE = 'https://foreigners.pl';
 const publicPaths = [
   '/', '/services/immigration', '/services/driving', '/services/business',
-  '/services/language', '/services/studies', '/services/immigration/trc', '/services/immigration/trc-takeover', '/services/immigration/trc-work-checklist', '/services/immigration/trc-katowice', '/services/immigration/trc-warsaw', '/companies', '/pl/dla-firm', '/pl/dla-firm/zezwolenia-na-prace', '/pl/dla-firm/karty-pobytu-pracownikow', '/pl/dla-firm/wizy-pracownicze', '/pl/dla-firm/legalnosc-zatrudnienia',  '/companies/work-permits', '/companies/employee-residence-permits', '/companies/visa-support', '/companies/immigration-compliance',
+  '/services/language', '/services/studies', '/services/immigration/trc', '/services/immigration/trc-takeover', '/services/immigration/trc-work-checklist', '/services/immigration/trc-katowice', '/services/immigration/trc-warsaw', '/companies', '/pl/dla-firm', '/pl/karta-pobytu', '/pl/dla-firm/zezwolenia-na-prace', '/pl/dla-firm/karty-pobytu-pracownikow', '/pl/dla-firm/wizy-pracownicze', '/pl/dla-firm/legalnosc-zatrudnienia',  '/companies/work-permits', '/companies/employee-residence-permits', '/companies/visa-support', '/companies/immigration-compliance',
   '/blog', '/documents', '/faq', '/license-exchange', '/privacy-policy',
   '/terms-of-service',
 ];
+
+// Add dates only when a substantive public change is known and released.
+// Keep unverified dates absent; deployment or crawl times are not content updates.
+const confirmedStaticLastmod: Record<string,string> = {
+  '/pl/dla-firm': '2026-12-23',
+  '/pl/dla-firm/zezwolenia-na-prace': '2026-12-23',
+  '/pl/dla-firm/karty-pobytu-pracownikow': '2026-12-23',
+  '/pl/dla-firm/wizy-pracownicze': '2026-12-23',
+  '/pl/dla-firm/legalnosc-zatrudnienia': '2026-12-23',
+};
 
 export const dynamic = 'force-dynamic';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const supabase = getSupabaseAdmin();
-  const entries: MetadataRoute.Sitemap = publicPaths.map((path) => ({ url: SITE + path }));
+  const entries: MetadataRoute.Sitemap = publicPaths.map((path) => ({ url: SITE + path, ...(confirmedStaticLastmod[path] ? {lastModified:confirmedStaticLastmod[path]} : {}) }));
   const categorySlugs = new Set<string>();
   const pageSize = 500;
 

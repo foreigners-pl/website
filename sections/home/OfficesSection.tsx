@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Section from '@/components/layout/Section';
 import Container from '@/components/layout/Container';
 import Tab from '@/components/ui/Tab';
@@ -25,6 +25,24 @@ export default function OfficesSection() {
   const offices: Record<'warsaw' | 'katowice' | 'other', Office> = officesContent as any;
 
   const currentOffice = offices[activeTab];
+  const mapContainer = useRef<HTMLDivElement>(null);
+  const [mapIsNear, setMapIsNear] = useState(false);
+
+  useEffect(() => {
+    const container = mapContainer.current;
+    if (!container) return;
+    if (!('IntersectionObserver' in window)) {
+      setMapIsNear(true);
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry?.isIntersecting) return;
+      observer.disconnect();
+      setMapIsNear(true);
+    }, { rootMargin: '400px 0px' });
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <Section id="offices" className="relative overflow-hidden">
@@ -97,17 +115,32 @@ export default function OfficesSection() {
 
             {/* Right Column - Map */}
             <SlideIn direction="right" delay={0.3}>
-              <div className={`w-full h-full ${theme.radius.lg} overflow-hidden ${theme.shadow.lg}`}>
-                <iframe
-                  src={currentOffice.mapEmbed}
-                  width="100%"
-                  height="100%"
-                  style={{ border: 0 }}
-                  allowFullScreen
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  title={`${currentOffice.name} Office Location`}
-                ></iframe>
+              <div ref={mapContainer} className={`w-full h-full min-h-[260px] lg:min-h-[320px] ${theme.radius.lg} overflow-hidden ${theme.shadow.lg}`}>
+                {mapIsNear && (
+                  <iframe
+                    src={currentOffice.mapEmbed}
+                    width="100%"
+                    height="100%"
+                    className="block min-h-[260px] lg:min-h-[320px]"
+                    style={{ border: 0 }}
+                    allowFullScreen
+                    referrerPolicy="no-referrer-when-downgrade"
+                    title={`${currentOffice.name} Office Location`}
+                  />
+                )}
+                <noscript>
+                  <iframe
+                    src={currentOffice.mapEmbed}
+                    width="100%"
+                    height="100%"
+                    className="block min-h-[260px] lg:min-h-[320px]"
+                    style={{ border: 0 }}
+                    allowFullScreen
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    title={`${currentOffice.name} Office Location`}
+                  />
+                </noscript>
               </div>
             </SlideIn>
           </div>

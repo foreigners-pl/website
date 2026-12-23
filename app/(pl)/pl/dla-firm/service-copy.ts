@@ -105,7 +105,7 @@ export const employerServices = {
     ],
     "guide": "foreign-employee-job-changes-poland-2027",
     "official": [
-      "https://biznes.gov.pl/en/portal/004948",
+      "https://mos.cudzoziemcy.gov.pl/en/categories-information/doing-the-job/principles-general/introduction/",
       "https://mos.cudzoziemcy.gov.pl/en/categories-information/doing-the-job/principles-general/",
       "https://mos.cudzoziemcy.gov.pl/en/categories-information/doing-the-job/work-permit/",
       "https://mos.cudzoziemcy.gov.pl/en/categories-information/possibilities-legalization/non-eu-continued-stay/permit-temporary/work/single-permit/permit-amendment/",

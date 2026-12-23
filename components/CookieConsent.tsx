@@ -14,10 +14,7 @@ export default function CookieConsent() {
   useEffect(() => {
     // Check if user has already accepted/rejected cookies
     const consent = localStorage.getItem('cookie-consent');
-    if (!consent) {
-      // Show banner after a short delay
-      setTimeout(() => setShowBanner(true), 1000);
-    }
+    if (!consent) setShowBanner(true);
   }, []);
 
   const acceptCookies = () => { setAnalyticsConsent('accepted');setShowBanner(false); };
@@ -26,16 +23,15 @@ export default function CookieConsent() {
   if (!showBanner || (pathname?.startsWith('/admin') || pathname?.startsWith('/workspace-8df75bdc2a'))) return null;
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-50 p-4 bg-white border-t-2 border-gray-200 shadow-2xl animate-slide-up">
+    <section aria-labelledby="cookie-consent-heading" className="fixed bottom-0 left-0 right-0 z-50 max-h-[65dvh] overflow-auto border-t-2 border-gray-200 bg-white p-3 shadow-2xl md:p-4">
       <div className="max-w-7xl mx-auto">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <div className="flex-1">
-            <h3 className={`${theme.fontSize.lg} ${theme.fontWeight.bold} text-gray-900 mb-2`}>
+            <h3 id="cookie-consent-heading" className={`${theme.fontSize.lg} ${theme.fontWeight.bold} text-gray-900 mb-2`}>
                We use cookies
             </h3>
             <p className={`${theme.fontSize.sm} text-gray-600 leading-relaxed`}>
-              We use cookies and similar technologies to improve your experience, analyze site traffic, and personalize content. 
-              By clicking "Accept", you consent to our use of cookies for analytics and tracking purposes.
+              Optional analytics help us understand how people use this site. Choose Accept to allow analytics or Reject to continue without them.
               {' '}
               <a href="/privacy-policy" className="text-primary hover:underline">
                 Privacy policy
@@ -60,7 +56,7 @@ export default function CookieConsent() {
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 }
 

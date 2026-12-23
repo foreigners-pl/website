@@ -12,7 +12,7 @@ const description = 'Get help with your Polish temporary residence permit (karta
 export const metadata: Metadata = {
   title: title + ' | Foreigners.pl',
   description,
-  alternates: { canonical: '/services/immigration/trc' },
+  alternates: { canonical: '/services/immigration/trc', languages: { en: '/services/immigration/trc', pl: '/pl/karta-pobytu', 'x-default': '/services/immigration/trc' } },
   openGraph: { title, description, url: PAGE, siteName: 'Foreigners.pl', type: 'website', images: ['/branding/logo.png'] },
 };
 
@@ -43,7 +43,7 @@ const steps = [
 const faq = [
   { q: 'What is a TRC in Poland?', a: <>A temporary residence permit authorises a qualifying foreign national to stay in Poland for a specified period. The temporary residence card (karta pobytu) is the document issued after the permit is granted. Eligibility and work rights depend on the type of permit. See the <a className="text-primary underline" href="https://mos.cudzoziemcy.gov.pl/en/how-to-get-started/">official MOS overview</a>.</> },
   { q: 'Can Foreigners.pl submit my application for me?', a: <>Most new residence permit applications have been filed electronically through MOS since 27 April 2026. Applicants generally must personally sign and submit their application. We can help prepare your file and guide you through the process. <a className="text-primary underline" href="https://www.gov.pl/web/udsc-en/basic-information-about-the-mos-system">Official MOS guidance.</a></> },
-  { q: 'How long does a TRC application take?', a: <>Processing depends on your circumstances and the office. The ordinary statutory decision deadline is affected by current special rules; it is not a guaranteed waiting time. Read our <Link className="text-primary underline" href="/blog/poland-trc-processing-time">updated TRC processing time guide</Link> for details.</> },
+  { q: 'How long does a TRC application take?', a: <>Processing depends on your circumstances and the office. The ordinary statutory decision deadline is affected by current special rules; it is not a guaranteed waiting time. Read our <Link className="text-primary underline" href="/blog/poland-trc-after-application-2027">current TRC processing and next-steps guide</Link> for details.</> },
   { q: 'Can I stay in Poland while my application is pending?', a: <>A correctly filed application during lawful stay can protect further residence until a final decision, subject to formal conditions. It does not itself confer unrestricted travel or work rights. Check your individual situation before travelling or changing work. <a className="text-primary underline" href="https://mos.cudzoziemcy.gov.pl/en/categories-information/possibilities-legalization/non-eu-continued-stay/permit-temporary/work/single-permit/">Official single-permit guidance.</a></> },
   { q: 'Can you help if I already applied?', a: <>Yes. Depending on the facts and agreed scope, we can review your pending application, identify missing documents and explain possible next steps. We cannot guarantee a faster decision or approval.</> },
   { q: 'Do you help clients outside Katowice?', a: <>We assist foreigners across Poland. We offer remote support and appointments at our <Link className="text-primary underline" href="/services/immigration/trc-katowice">Katowice office</Link> and <Link className="text-primary underline" href="/services/immigration/trc-warsaw">Warsaw office</Link>. Please arrange visits in advance.</> },
@@ -94,6 +94,7 @@ export default function TrcServicePage() {
       <main className="min-h-screen bg-[#f7f7f7]">
         <section className="relative overflow-hidden bg-gradient-to-br from-white via-[#faf9f7] to-red-50/50 pb-14 pt-8 md:pb-20 md:pt-10">
           <Container>
+            <Link href="/pl/karta-pobytu" hrefLang="pl" lang="pl" className="mb-5 inline-block text-sm font-semibold text-primary underline">Karta pobytu: czytaj po polsku →</Link>
             <nav aria-label="Breadcrumb" className="mb-9 flex flex-wrap items-center gap-2 text-sm text-gray-500 md:mb-12">
               <Link href="/" className="hover:text-primary">Home</Link><span aria-hidden="true">/</span>
               <Link href="/services/immigration" className="hover:text-primary">Immigration</Link><span aria-hidden="true">/</span>
@@ -103,7 +104,7 @@ export default function TrcServicePage() {
               <div>
                 <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-red-200 bg-white px-3 py-1.5 text-xs font-semibold tracking-wide text-primary"><span className="h-2 w-2 rounded-full bg-primary" /> RESIDENCE IN POLAND</div>
                 <h1 className="font-display text-[40px] leading-[1.08] tracking-tight text-navy sm:text-[51px] lg:text-[62px]">Temporary Residence Card <span className="text-primary">(TRC)</span> assistance in Poland.</h1>
-                <p className="mt-5 max-w-xl text-lg leading-relaxed text-gray-600 md:text-xl">Applying for a residence permit, renewing your status or dealing with a pending case? Get practical support with your documents and the next steps.</p>
+                <p className="mt-5 max-w-xl text-lg leading-relaxed text-gray-600 md:text-xl">Applying for a residence permit, renewing your status or dealing with a pending case? Get practical help with your Polish temporary residence permit (karta pobytu), including documents and the next steps.</p>
                 <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                   <a className={btn + ' bg-navy text-white hover:bg-navy-hover'} href={generalContact} target="_blank" rel="noopener noreferrer">Contact us on WhatsApp <Arrow /></a>
                   <a className={btn + ' border border-gray-300 bg-white text-navy hover:border-primary hover:text-primary'} href="#services">Explore TRC support</a>

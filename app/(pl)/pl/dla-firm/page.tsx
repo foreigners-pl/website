@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 const official = {
   mos: 'https://www.gov.pl/web/udsc/info-mos',
   annex: 'https://www.mos.cudzoziemcy.gov.pl/jak-zaczac/',
-  work: 'https://biznes.gov.pl/en/portal/004948',
+  work: 'https://mos.cudzoziemcy.gov.pl/en/categories-information/doing-the-job/principles-general/introduction/',
   visa: 'https://www.gov.pl/web/udsc-en/visas',
   single: 'https://mos.cudzoziemcy.gov.pl/kategorie-informacji/mozliwosci-legalizacji/spoza-ue-kontynuacja-pobytu/zezwolenie-czasowy/praca/zezwolenie-jednolite/',
 };

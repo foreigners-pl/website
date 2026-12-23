@@ -12,7 +12,7 @@ const title = "Immigration Compliance Support for Employers in Poland";
 const description = "Support Polish HR teams with foreign employee document checks, lawful work and stay, renewal planning and changing employment conditions. Request an employer consultation.";
 export const metadata: Metadata = {title: title + ' | Foreigners.pl', description, alternates: {canonical: path, languages: { en: path, pl: '/pl/dla-firm/legalnosc-zatrudnienia', 'x-default': path }}, openGraph: {title, description, url: pageUrl, siteName: 'Foreigners.pl', type: 'website', images: ['/branding/logo.png']}};
 const official = {
-  "business": "https://biznes.gov.pl/en/portal/004948",
+  "business": "https://mos.cudzoziemcy.gov.pl/en/categories-information/doing-the-job/principles-general/introduction/",
   "employment": "https://mos.cudzoziemcy.gov.pl/en/categories-information/doing-the-job/principles-general/",
   "work": "https://mos.cudzoziemcy.gov.pl/en/categories-information/doing-the-job/work-permit/",
   "amendment": "https://mos.cudzoziemcy.gov.pl/en/categories-information/possibilities-legalization/non-eu-continued-stay/permit-temporary/work/single-permit/permit-amendment/",
