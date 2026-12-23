@@ -1,7 +1,7 @@
 'use client';
 import { trackWhatsAppHandoff } from '@/lib/track-traffic';
 
-import { useState, useCallback, useRef, useLayoutEffect } from 'react';
+import { useState, useCallback, useRef, useLayoutEffect, useEffect } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { SUB_SERVICES } from '@/lib/data/serviceOptions';
 import { EnquiryTouchFeedback } from './EnquiryTouchFeedback';
@@ -10,6 +10,7 @@ import { EnquiryProgress, type EnquiryCrumb } from './EnquiryProgress';
 // ─── Types ────────────────────────────────────────────────────────────────────
 
 type Step = 1 | 2 | 3 | 4 | 5 | 6;
+type ReviewStage = 'idle' | 'preparing' | 'summary';
 
 interface Option {
   id: string;
@@ -276,7 +277,7 @@ function BackButton({ onClick, disabled = false }: { onClick: () => void; disabl
 
 // ─── Main Component ───────────────────────────────────────────────────────────
 
-export default function HeroQuestionnaire({ headingLevel = 3, enquiryNavigation }: { headingLevel?: 2 | 3; enquiryNavigation?: React.ReactNode } = {}) {
+export default function HeroQuestionnaire({ headingLevel = 3, enquiryNavigation, reviewBeforeWhatsApp = false }: { headingLevel?: 2 | 3; enquiryNavigation?: React.ReactNode; reviewBeforeWhatsApp?: boolean } = {}) {
   const StepHeading = headingLevel === 2 ? "h2" : "h3";
   const [state, setState] = useState<State>(INITIAL_STATE);
   const [pendingId, setPendingId] = useState<string | null>(null);
@@ -292,6 +293,13 @@ export default function HeroQuestionnaire({ headingLevel = 3, enquiryNavigation 
   const [emailOpened, setEmailOpened] = useState(false);
   const emailPending = useRef(false);
   const [emailDeliveryError, setEmailDeliveryError] = useState('');
+  const desktopRoot = useRef<HTMLDivElement>(null);
+  const [reviewStage, setReviewStage] = useState<ReviewStage>('idle');
+  const [reviewProgress, setReviewProgress] = useState(0);
+  const [reviewUrl, setReviewUrl] = useState('');
+  const [reviewHeight, setReviewHeight] = useState(0);
+  const reviewPlayed = useRef(false);
+  const previousReviewStage = useRef<ReviewStage>('idle');
 
   const reducedMotion = useReducedMotion();
 
@@ -352,6 +360,30 @@ export default function HeroQuestionnaire({ headingLevel = 3, enquiryNavigation 
     });
   }, [confirmThen, state.service, state.subservice]);
 
+  const showSummary = useCallback(() => {
+    setReviewProgress(3);
+    setReviewStage('summary');
+    fireGA4('questionnaire_summary_shown', {
+      service: state.service, subservice: state.subservice, timeline: state.timeline,
+    });
+  }, [state.service, state.subservice, state.timeline]);
+
+  useEffect(() => {
+    if (reviewStage !== 'preparing') return;
+    if (reducedMotion) {
+      showSummary();
+      return;
+    }
+    const t2 = window.setTimeout(() => setReviewProgress(2), 600);
+    const t3 = window.setTimeout(() => setReviewProgress(3), 1200);
+    const end = window.setTimeout(showSummary, 1800);
+    return () => { window.clearTimeout(t2); window.clearTimeout(t3); window.clearTimeout(end); };
+  }, [reviewStage, reducedMotion, showSummary]);
+
+  useEffect(() => () => {
+    if (confirmTimer.current !== null) window.clearTimeout(confirmTimer.current);
+  }, []);
+
   const handleSubmit = useCallback((event: React.MouseEvent<HTMLButtonElement>) => {
     if (emailPending.current) return;
     if (!name.trim()) {
@@ -375,6 +407,20 @@ export default function HeroQuestionnaire({ headingLevel = 3, enquiryNavigation 
 
     const url = `https://wa.me/48736286264?text=${encodeURIComponent(message)}`;
 
+    if (reviewBeforeWhatsApp) {
+      // Preserve the height of the completed contact card during review, including mobile.
+      setReviewHeight(Math.ceil(desktopRoot.current?.querySelector<HTMLElement>('.fpl-enquiry')?.getBoundingClientRect().height ?? 0));
+      setReviewUrl(url);
+      const skip = reviewPlayed.current || reducedMotion || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      reviewPlayed.current = true;
+      if (skip) showSummary();
+      else {
+        setReviewProgress(1);
+        setReviewStage('preparing');
+      }
+      return;
+    }
+
     fireGA4('questionnaire_submitted', {
       service: state.service,
       subservice: state.subservice,
@@ -384,10 +430,9 @@ export default function HeroQuestionnaire({ headingLevel = 3, enquiryNavigation 
     setWhatsAppUrl(url);
     window.open(url, '_blank', 'noopener,noreferrer');
     trackWhatsAppHandoff(event.nativeEvent.isTrusted);
-  }, [name, state, comments]);
+  }, [name, state, comments, reviewBeforeWhatsApp, reducedMotion, showSummary]);
 
   const { step } = state;
-  const desktopRoot = useRef<HTMLDivElement>(null);
   const previousStep = useRef(step);
   useLayoutEffect(() => {
     const changed = step !== previousStep.current;
@@ -401,6 +446,32 @@ export default function HeroQuestionnaire({ headingLevel = 3, enquiryNavigation 
     desktopRoot.current?.querySelector<HTMLElement>('.overflow-y-auto')?.scrollTo({ top: 0, behavior: 'instant' });
   }, [step]);
 
+  useLayoutEffect(() => {
+    if (previousReviewStage.current === reviewStage) return;
+    previousReviewStage.current = reviewStage;
+    const heading = desktopRoot.current?.querySelector<HTMLElement>(
+      reviewStage === 'idle' ? '.fpl-enquiry-step h2, .fpl-enquiry-step h3' : '[data-review-heading]',
+    );
+    if (heading) {
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+    }
+  }, [reviewStage]);
+
+  const editAnswers = () => {
+    setReviewStage('idle');
+    setReviewProgress(0);
+    setReviewUrl('');
+    goTo(6);
+  };
+
+  const recordWhatsAppClick = () => {
+    const params = { service: state.service, subservice: state.subservice, timeline: state.timeline };
+    fireGA4('questionnaire_submitted', params);
+    fireGA4('questionnaire_whatsapp_clicked', params);
+    // The existing global consent-aware WhatsApp anchor listener counts this click.
+  };
+
   const crumbs: EnquiryCrumb[] = [];
   if (state.serviceLabel) crumbs.push({ label: state.serviceLabel, step: 1 });
   if (state.subserviceLabel && state.service !== 'other') crumbs.push({ label: state.subserviceLabel, step: 2 });
@@ -411,14 +482,54 @@ export default function HeroQuestionnaire({ headingLevel = 3, enquiryNavigation 
   const cardClass = "fpl-enquiry bg-white rounded-[14px] shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] border border-[#E2E8F0] overflow-hidden flex flex-col sm:h-[640px]";
   const enquirySummary = (
     <div className="mt-4 rounded-[12px] border border-[#E2E8F0] bg-slate-50 p-3 text-left space-y-1">
-      <p className="mb-2 text-xs font-semibold text-navy">Your enquiry summary</p>
+      {reviewStage !== 'summary' && <p className="mb-2 text-xs font-semibold text-navy">Your enquiry summary</p>}
       <p className="text-xs text-gray-600"><span className="font-semibold text-gray-800">Service: </span>{state.service === 'other' ? state.serviceLabel : `${state.serviceLabel} — ${state.subserviceLabel}`}</p>
       <p className="text-xs text-gray-600"><span className="font-semibold text-gray-800">Location: </span>{state.locationLabel}</p>
       <p className="text-xs text-gray-600"><span className="font-semibold text-gray-800">Status: </span>{state.processStatusLabel}</p>
       <p className="text-xs text-gray-600"><span className="font-semibold text-gray-800">Timeline: </span>{state.timelineLabel}</p>
     </div>
   );
-  const content = submitted || whatsAppUrl ? (
+  const reviewLines = [
+    'Service selected: ' + (state.service === 'other' ? state.serviceLabel : state.serviceLabel + ' — ' + state.subserviceLabel),
+    'Preparing your WhatsApp message',
+    'Ready to send to our team',
+  ];
+
+  const content = reviewStage !== 'idle' ? (
+    <div className={cardClass} style={{ minHeight: reviewHeight || undefined }}>
+      <div className="h-1 w-full bg-primary shrink-0" />
+      <div className="p-4 sm:min-h-0 sm:flex-1 sm:overflow-y-auto sm:p-6">
+        {reviewStage === 'preparing' ? (
+          <div>
+            <StepHeading data-review-heading className="text-base font-semibold text-gray-900 mb-4" tabIndex={-1}>Preparing your enquiry</StepHeading>
+            <div role="progressbar" aria-label="Preparing WhatsApp message" aria-valuemin={0} aria-valuemax={3} aria-valuenow={reviewProgress} className="h-1.5 overflow-hidden rounded-full bg-slate-200 mb-5">
+              <motion.div initial={{ width: '0%' }} animate={{ width: '100%' }} transition={{ duration: 1.8, ease: 'linear' }} className="h-full rounded-full bg-primary" aria-hidden="true" />
+            </div>
+            <ul className="space-y-3" aria-label="Message preparation steps">
+              {reviewLines.map((line, index) => (
+                <li key={index} className="flex min-h-11 items-start gap-3 rounded-[12px] border border-[#E2E8F0] bg-white p-3 text-sm leading-snug text-gray-800">
+                  <span aria-hidden="true" className={`grid size-6 shrink-0 place-items-center rounded-full ${reviewProgress > index ? 'bg-primary/10 text-primary' : 'bg-slate-100 text-slate-600'}`}>
+                    {reviewProgress > index ? (
+                      <svg viewBox="0 0 20 20" className="size-4" fill="none" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="m4 10 4 4 8-8" /></svg>
+                    ) : <span className="size-1.5 rounded-full bg-current" />}
+                  </span>
+                  <span className={`min-w-0 break-words ${reviewProgress > index ? 'font-semibold' : 'text-gray-600'}`}>{reviewProgress > index ? line : <span aria-hidden="true" className="inline-block w-32 max-w-full rounded-full bg-slate-200 h-2" />}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : (
+          <div>
+            <StepHeading data-review-heading className="text-base font-semibold text-gray-900 mb-2" tabIndex={-1}>Your enquiry summary</StepHeading>
+            <p className="text-sm text-gray-600">Your WhatsApp message is ready. Press Send in WhatsApp to complete your enquiry.</p>
+            {enquirySummary}
+            <a href={reviewUrl} target="_blank" rel="noopener noreferrer" onClick={recordWhatsAppClick} className="mt-4 flex min-h-11 w-full items-center justify-center rounded-xl bg-[#25d366] px-4 py-3.5 text-sm font-bold text-navy tracking-wide transition-all duration-150 hover:shadow-[0_4px_20px_rgba(37,211,102,0.4)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy motion-reduce:transition-none">Continue on WhatsApp</a>
+            <button type="button" onClick={editAnswers} className="mt-3 flex w-full min-h-11 items-center justify-center text-sm font-semibold text-gray-700 underline underline-offset-4 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">Edit answers</button>
+          </div>
+        )}
+      </div>
+    </div>
+  ) : submitted || whatsAppUrl ? (
       <motion.div 
         initial={reducedMotion ? false : { opacity: 0.96, y: 6 }}
         animate={{ opacity: 1, y: 0 }}
@@ -642,7 +753,7 @@ export default function HeroQuestionnaire({ headingLevel = 3, enquiryNavigation 
             disabled={emailOpened}
             className="w-full py-3.5 rounded-xl bg-[#25d366] text-navy text-sm font-bold tracking-wide disabled:cursor-wait disabled:opacity-60 hover:-translate-y-px hover:shadow-[0_4px_20px_rgba(37,211,102,0.4)] transition-all duration-150"
           >
-            Message us on WhatsApp
+            {reviewBeforeWhatsApp ? 'Prepare WhatsApp message' : 'Message us on WhatsApp'}
           </button>
 
           <button
@@ -707,7 +818,10 @@ export default function HeroQuestionnaire({ headingLevel = 3, enquiryNavigation 
   );
   return (
     <EnquiryTouchFeedback>
-      <div ref={desktopRoot}>{content}</div>
+      <div ref={desktopRoot}>
+        <span className="sr-only" role="status" aria-live="polite" aria-atomic="true">{reviewStage === 'preparing' ? reviewLines[reviewProgress - 1] : reviewStage === 'summary' ? 'Your enquiry summary is ready. Continue on WhatsApp or edit answers.' : ''}</span>
+        {content}
+      </div>
     </EnquiryTouchFeedback>
   );
 }
