@@ -1,10 +1,10 @@
-﻿'use client';
+'use client';
 
 import Container from '@/components/layout/Container';
 import Section from '@/components/layout/Section';
 import CountUp from '@/components/ui/animated/CountUp';
 import { Button } from '@/components/ui/buttons';
-import { FadeIn, GlassBlob } from '@/components/ui/animated';
+import { GlassBlob } from '@/components/ui/animated';
 import { companiesContent } from '@/lib/content/companies';
 import { theme } from '@/lib/theme';
 
@@ -32,20 +32,20 @@ export default function CompaniesHeroSection() {
             </h1>
           </div>
           
-          <FadeIn delay={0.1}>
+          <div>
             <p className={`${theme.fontSize['2xl']} md:${theme.fontSize['3xl']} ${theme.fontWeight.semibold} text-primary mb-6`}>
               {companiesContent.hero.subtitle}
             </p>
-          </FadeIn>
+          </div>
           
-          <FadeIn delay={0.2}>
+          <div>
             <p className={`${theme.fontSize.lg} text-gray-600 mb-8 max-w-3xl mx-auto`}>
               {companiesContent.hero.description}
             </p>
-          </FadeIn>
+          </div>
 
           {/* Stats */}
-          <FadeIn delay={0.3}>
+          <div>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mt-12">
               {companiesContent.stats.map((stat, index) => (
                 <div key={index} className="text-center">
@@ -58,10 +58,10 @@ export default function CompaniesHeroSection() {
                 </div>
               ))}
             </div>
-          </FadeIn>
+          </div>
 
           {/* CTA Button */}
-          <FadeIn delay={0.4}>
+          <div>
             <div className="mt-12">
               <Button
                 size="lg"
@@ -73,7 +73,7 @@ export default function CompaniesHeroSection() {
                 Request a Company Quote
               </Button>
             </div>
-          </FadeIn>
+          </div>
         </div>
       </Container>
     </Section>

@@ -1,11 +1,11 @@
-﻿'use client';
+'use client';
 
 import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import Container from '@/components/layout/Container';
 import Section from '@/components/layout/Section';
 import HeroQuestionnaire from '@/components/ui/HeroQuestionnaire';
-import { SlideIn, FadeIn, GlassBlob } from '@/components/ui/animated';
+import { GlassBlob } from '@/components/ui/animated';
 import { theme } from '@/lib/theme';
 
 const taglines = [
@@ -16,14 +16,16 @@ const taglines = [
 
 export default function DocumentsHeroSection() {
   const [currentTagline, setCurrentTagline] = useState(0);
+  const reducedMotion = useReducedMotion();
 
   useEffect(() => {
+    if (reducedMotion) return;
     const interval = setInterval(() => {
       setCurrentTagline((prev) => (prev + 1) % taglines.length);
     }, 4000);
 
     return () => clearInterval(interval);
-  }, []);
+  }, [reducedMotion]);
 
   return (
     <Section className="relative overflow-hidden bg-gradient-to-br from-gray-50 via-white to-red-50/30 pt-32 pb-16">
@@ -40,28 +42,28 @@ export default function DocumentsHeroSection() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           {/* Left Column - Title and Rotating Tagline */}
           <div className="space-y-6 lg:pr-8">
-            <FadeIn direction="up" delay={0.1}>
+            <div>
               <h1 className={`${theme.fontSize['4xl']} md:${theme.fontSize['5xl']} ${theme.fontWeight.bold} text-gray-900`}>
                 Documents to download
               </h1>
-            </FadeIn>
+            </div>
 
             <div className="relative min-h-[100px]">
-              <AnimatePresence mode="wait">
+              <AnimatePresence initial={false} mode="sync">
                 <motion.p
                   key={currentTagline}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 0, y: 5 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -20 }}
-                  transition={{ duration: 0.5 }}
+                  exit={{ opacity: 0, y: -5 }}
+                  transition={{ duration: reducedMotion ? 0 : 0.18 }}
                   className={`${theme.fontSize.lg} text-gray-600 leading-relaxed absolute inset-0`}
                 >
-                  {taglines[currentTagline]}
+                  {taglines[reducedMotion ? 0 : currentTagline]}
                 </motion.p>
               </AnimatePresence>
             </div>
 
-            <FadeIn direction="up" delay={0.3}>
+            <div>
               <div className="flex flex-col sm:flex-row gap-3">
                 <a 
                   href="#current-immigration-resources"
@@ -82,15 +84,15 @@ export default function DocumentsHeroSection() {
                   Business Registration
                 </a>
               </div>
-            </FadeIn>
+            </div>
           </div>
 
           {/* Right Column - Full Questionnaire Flow */}
-          <SlideIn direction="left" delay={0.2}>
+          <div>
             <div className="w-full max-w-md mx-auto lg:mx-0 lg:ml-auto">
               <HeroQuestionnaire />
             </div>
-          </SlideIn>
+          </div>
         </div>
       </Container>
     </Section>

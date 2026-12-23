@@ -3,7 +3,7 @@
 import Section from '@/components/layout/Section';
 import Container from '@/components/layout/Container';
 import { Button } from '@/components/ui/buttons';
-import { FadeIn, SlideIn, GlassBlob } from '@/components/ui/animated';
+import { GlassBlob } from '@/components/ui/animated';
 import { theme } from '@/lib/theme';
 import ServiceSubserviceForm from '@/components/ui/ServiceSubserviceForm';
 
@@ -46,31 +46,31 @@ export default function ServiceHeroSection({
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           {/* Left Column - Text Content */}
           <div className="space-y-6 lg:pr-8">
-            <FadeIn direction="up" delay={0.1}>
+            <div>
               <h1 className={`${theme.fontSize['4xl']} md:${theme.fontSize['5xl']} ${theme.fontWeight.bold} text-gray-900`}>
                 {title}
               </h1>
-            </FadeIn>
+            </div>
             
-            <FadeIn direction="up" delay={0.2}>
+            <div>
               <h2 className={`text-primary ${theme.fontSize.xl} md:${theme.fontSize['2xl']} ${theme.fontWeight.semibold}`}>
                 {subtitle}
               </h2>
-            </FadeIn>
+            </div>
             
-            <FadeIn direction="up" delay={0.3}>
+            <div>
               <p className={`${theme.fontSize.lg} text-gray-600 leading-relaxed`}>
                 {description}
               </p>
-            </FadeIn>
+            </div>
           </div>
 
           {/* Right Column - Service Subservice Form */}
-          <SlideIn direction="left" delay={0.2}>
+          <div>
             <div className="w-full max-w-md mx-auto lg:mx-0 lg:ml-auto">
               <ServiceSubserviceForm service={service} title={formTitle} />
             </div>
-          </SlideIn>
+          </div>
         </div>
       </Container>
     </Section>

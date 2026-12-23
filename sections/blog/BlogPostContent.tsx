@@ -5,13 +5,16 @@ import remarkGfm from 'remark-gfm';
 import rehypeRaw from 'rehype-raw';
 import rehypeSanitize from 'rehype-sanitize';
 import Link from 'next/link';
-import { BlogPost, formatDate } from '@/lib/blog';
+import { BlogPost, formatDate, employerEditorialCover } from '@/lib/blog';
 
 interface BlogPostContentProps {
   post: BlogPost;
 }
 
 export default function BlogPostContent({ post }: BlogPostContentProps) {
+  const editorialCover = employerEditorialCover(post.slug);
+  const cover = post.featured_image || editorialCover;
+  const coverIsEditorial = Boolean(editorialCover && !post.featured_image);
   // Convert literal \n sequences to actual newlines
   let cleanContent = post.content;
   
@@ -58,11 +61,11 @@ export default function BlogPostContent({ post }: BlogPostContentProps) {
         )}
       </div>
 
-      {post.featured_image && (
-        <div className="relative w-full h-[400px] rounded-lg overflow-hidden mb-8">
+      {cover && (
+        <div className={`relative w-full ${coverIsEditorial ? "aspect-[5/3]" : "h-[400px]"} rounded-lg overflow-hidden mb-8`}>
           <img
-            src={post.featured_image}
-            alt={post.title}
+            src={cover}
+            alt={coverIsEditorial ? "" : post.title}
             className="w-full h-full object-cover"
           />
         </div>

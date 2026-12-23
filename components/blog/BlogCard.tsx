@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { BlogPost, formatDate, extractFirstImage } from '@/lib/blog';
+import { BlogPost, formatDate, extractFirstImage, employerEditorialCover } from '@/lib/blog';
 
 interface BlogCardProps {
   post: BlogPost;
@@ -9,7 +9,8 @@ interface BlogCardProps {
 
 export default function BlogCard({ post }: BlogCardProps) {
   // Get image from featured_image or extract from content
-  const imageUrl = post.featured_image || extractFirstImage(post.content);
+  const editorialCover = employerEditorialCover(post.slug);
+  const imageUrl = post.featured_image || editorialCover || extractFirstImage(post.content);
 
   return (
     <Link href={`/blog/${post.slug}`} aria-label={post.title} className="group block h-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
@@ -19,7 +20,9 @@ export default function BlogCard({ post }: BlogCardProps) {
           <div className="relative w-full aspect-[5/3] overflow-hidden bg-gray-100">
             <img
               src={imageUrl}
-              alt={post.title}
+              alt={editorialCover && !post.featured_image ? "" : post.title}
+              loading={editorialCover ? "lazy" : undefined}
+              decoding={editorialCover ? "async" : undefined}
               className="w-full h-full object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.04]"
             />
           </div>

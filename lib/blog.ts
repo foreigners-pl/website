@@ -86,3 +86,17 @@ export function extractFirstImage(content: string): string | null {
   const imageMatch = content.match(/!\[.*?\]\((.*?)\)/);
   return imageMatch ? imageMatch[1] : null;
 }
+
+const EMPLOYER_EDITORIAL_COVERS = new Set([
+  'employee-work-visa-poland-hr-prearrival-2027',
+  'foreign-employee-job-changes-poland-2027',
+  'work-permit-vs-trc-poland-employer-guide-2027',
+  'employer-documents-foreign-workers-poland-2027',
+  'foreign-employee-permit-renewal-calendar-hr-2027',
+  'hiring-foreign-employees-poland-2027-hr-checklist',
+]);
+
+// Opt-in by exact slug so existing articles keep their original images.
+export function employerEditorialCover(slug: string): string | null {
+  return EMPLOYER_EDITORIAL_COVERS.has(slug) ? `/blog-covers/${slug}.webp` : null;
+}

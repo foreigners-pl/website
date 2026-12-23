@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useCallback } from 'react';
-import { motion } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 import { SUB_SERVICES } from '@/lib/data/serviceOptions';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -370,13 +370,14 @@ export default function HeroQuestionnaire() {
   }, [name, state, comments]);
 
   const { step } = state;
+  const reducedMotion = useReducedMotion();
 
   if (submitted || whatsAppUrl) {
     return (
       <motion.div 
-        initial={{ opacity: 0, y: 40 }}
+        initial={reducedMotion ? false : { opacity: 0.96, y: 6 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4, ease: [0.25, 0.46, 0.45, 0.94] }}
+        transition={{ duration: reducedMotion ? 0 : 0.18, ease: [0.25, 0.46, 0.45, 0.94] }}
         className="bg-white rounded-2xl shadow-[0_12px_50px_rgba(0,0,0,0.18)] border border-gray-100 overflow-hidden flex flex-col h-[660px] sm:h-[680px]"
       >
           <div className="h-1 w-full bg-primary shrink-0" />
@@ -403,13 +404,7 @@ export default function HeroQuestionnaire() {
   }
 
   return (
-      <motion.div 
-        initial={{ opacity: 0, y: 60 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ 
-          duration: 0.5,
-          ease: [0.25, 0.46, 0.45, 0.94]
-        }}
+      <div
         className="bg-white rounded-2xl shadow-[0_12px_50px_rgba(0,0,0,0.18)] border border-gray-100 overflow-hidden flex flex-col h-[660px] sm:h-[680px]"
       >
         <div className="h-1 w-full bg-primary shrink-0" />
@@ -626,6 +621,6 @@ export default function HeroQuestionnaire() {
         </div>
       )}
         </div>
-      </motion.div>
+      </div>
   );
 }

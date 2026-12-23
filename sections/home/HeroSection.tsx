@@ -1,7 +1,6 @@
 import Section from '@/components/layout/Section';
 import Container from '@/components/layout/Container';
 import GlassBlob from '@/components/ui/animated/GlassBlob';
-import { FadeIn } from '@/components/ui/animated/FadeIn';
 import { theme } from '@/lib/theme';
 import { heroContent } from '@/lib/content';
 import HeroQuestionnaire from '@/components/ui/HeroQuestionnaire';
@@ -37,12 +36,12 @@ export default function HeroSection() {
             </h1>
           </div>
 
-          <FadeIn direction="up" delay={0.2} className="lg:col-start-1 lg:row-start-2">
+          <div className="lg:col-start-1 lg:row-start-2">
             <h2 className={`text-left ${theme.fontSize.xl} lg:text-2xl ${theme.fontWeight.semibold}`}>
               <span className="text-gray-900">Work with </span>
               <span className="text-primary">professionals</span>
             </h2>
-          </FadeIn>
+          </div>
 
           <div className="flex justify-center lg:justify-end lg:col-start-2 lg:row-start-1 lg:row-span-4">
             <div className="relative w-full max-w-md">
@@ -50,13 +49,13 @@ export default function HeroSection() {
             </div>
           </div>
 
-          <FadeIn direction="up" delay={0.3} className="lg:col-start-1 lg:row-start-3">
+          <div className="lg:col-start-1 lg:row-start-3">
             <p className="text-body-large text-gray-600">
               {heroContent.description}
             </p>
-          </FadeIn>
+          </div>
 
-          <FadeIn direction="up" delay={0.5} className="lg:col-start-1 lg:row-start-4">
+          <div className="lg:col-start-1 lg:row-start-4">
             <div className="flex items-center gap-4 pt-6">
               <div className="flex -space-x-2">
                 <div className={`w-10 h-10 ${theme.radius.full} bg-gray-300 border-2 border-white flex items-center justify-center ${theme.fontSize.sm} ${theme.fontWeight.semibold} text-gray-700`}>JD</div>
@@ -67,7 +66,7 @@ export default function HeroSection() {
                 <p className={`${theme.fontSize.sm} ${theme.fontWeight.semibold}`}>Trusted by <span className="text-primary font-bold"><CountUp value={CLIENT_COUNT} duration={3200} delay={450} /></span> clients</p>
               </div>
             </div>
-          </FadeIn>
+          </div>
         </div>
       </Container>
     </Section>

@@ -191,3 +191,8 @@ h3 {
 .glass-blob.animate-float[data-delay="3"] { animation-duration: 26s; animation-delay: 3s; }
 .glass-blob.animate-float[data-delay="4"] { animation-duration: 22s; animation-delay: 4s; }
 .glass-blob.animate-float[data-delay="5"] { animation-duration: 24s; animation-delay: 5s; }
+
+/* Keep scroll reveals static before hydration for reduced-motion users. */
+@media (prefers-reduced-motion: reduce) {
+  .fpl-scroll-reveal { opacity: 1 !important; transform: none !important; }
+}

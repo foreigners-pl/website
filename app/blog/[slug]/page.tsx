@@ -8,7 +8,7 @@ import CategoryNav from '@/components/blog/CategoryNav';
 import CategoryCTA from '@/components/blog/CategoryCTA';
 import { BlogPostContent, RelatedPostsSection } from '@/sections/blog';
 import { getSupabaseAdmin } from '@/lib/supabase';
-import { BlogPost } from '@/lib/blog';
+import { BlogPost, employerEditorialCover } from '@/lib/blog';
 import { getActiveBlogCategories } from '@/lib/blog-categories';
 import { SITE, organizationReference, jsonLd, breadcrumbs, publicDate, publicImage } from '@/lib/structured-data';
 
@@ -92,6 +92,8 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
     };
   }
 
+  const image = post.featured_image || employerEditorialCover(post.slug);
+
   return {
     title: post.meta_title || `${post.title} | FOREIGNERS.pl Blog`,
     description: post.meta_description || post.excerpt || undefined,
@@ -100,7 +102,7 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
     openGraph: {
       title: post.meta_title || post.title,
       description: post.meta_description || post.excerpt || undefined,
-      images: post.featured_image ? [post.featured_image] : undefined,
+      images: image ? [image] : undefined,
       type: 'article',
       publishedTime: post.published_at || undefined,
     },
@@ -122,7 +124,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   ]);
 
   const pageUrl = SITE + '/blog/' + encodeURIComponent(post.slug);
-  const image = publicImage(post.featured_image);
+  const image = publicImage(post.featured_image || employerEditorialCover(post.slug));
   const published = publicDate(post.published_at);
   // These two guides received verified editorial corrections on 22 December 2026.
   const revised = ['poland-trc-processing-time', 'how-to-get-permanent-residency-in-poland-step-by-step'].includes(post.slug);
