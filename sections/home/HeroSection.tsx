@@ -42,8 +42,8 @@ export default function HeroSection() {
       <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-white/95 via-white/50 to-transparent pointer-events-none z-0" />
 
       <Container className="relative z-10">
-        <div className="grid items-stretch gap-y-5 lg:grid-cols-[minmax(0,1.16fr)_minmax(0,1fr)] lg:gap-x-8 xl:gap-x-12">
-          <div className="flex min-w-0 flex-col lg:min-h-[640px] lg:pr-2 lg:pt-1">
+        <div className="grid items-start gap-y-5 lg:grid-cols-[minmax(0,1.16fr)_minmax(0,1fr)] lg:gap-x-8 xl:gap-x-12">
+          <div className="flex min-w-0 flex-col lg:pr-2 lg:pt-1">
             <h1 className="fpl-hero-headline font-display text-hero-display text-navy max-sm:text-[36px]" style={{ fontFamily: "'Fraunces'", fontWeight: 400 }}>
               {heroContent.title.line1}<br />
               <span className="text-primary italic">partner</span> in Poland
@@ -96,7 +96,7 @@ export default function HeroSection() {
             <Link
               href="/companies"
               prefetch
-              className="mt-auto hidden items-center justify-between gap-4 rounded-[14px] bg-navy px-5 py-4 text-white shadow-[0_8px_24px_rgba(11,30,54,0.18)] transition-transform duration-200 hover:-translate-y-px active:scale-[0.98] motion-reduce:transform-none lg:flex"
+              className="mt-7 hidden items-center justify-between gap-4 rounded-[14px] bg-navy px-5 py-4 text-white shadow-[0_8px_24px_rgba(11,30,54,0.18)] transition-transform duration-200 hover:-translate-y-px active:scale-[0.98] motion-reduce:transform-none lg:flex"
             >
               <span className="flex min-w-0 items-start gap-3">
                 <span className="mt-0.5 grid size-10 shrink-0 place-items-center rounded-[10px] bg-white/10">
