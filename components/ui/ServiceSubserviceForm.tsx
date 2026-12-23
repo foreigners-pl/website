@@ -240,6 +240,7 @@ export default function ServiceSubserviceForm({ service, title }: ServiceSubserv
   const [submitted, setSubmitted] = useState(false);
   const [whatsAppUrl, setWhatsAppUrl] = useState<string | null>(null);
   const [emailOpened, setEmailOpened] = useState(false);
+  const [emailDeliveryError, setEmailDeliveryError] = useState('');
 
   const goTo = useCallback((step: 1 | 2 | 3 | 4 | 5) => {
     setState((s) => ({ ...s, step }));
@@ -307,6 +308,7 @@ export default function ServiceSubserviceForm({ service, title }: ServiceSubserv
     if (hasError) return;
     setNameError('');
     setEmailError('');
+    setEmailDeliveryError('');
     setEmailOpened(true);
 
     try {
@@ -328,10 +330,10 @@ export default function ServiceSubserviceForm({ service, title }: ServiceSubserv
       if (response.ok) {
         setSubmitted(true);
       } else {
-        alert('Failed to send email. Please try WhatsApp or copy our email connect@foreigners.pl');
+        setEmailDeliveryError('We could not confirm your email enquiry. Try again, or contact us on WhatsApp or at connect@foreigners.pl.');
       }
     } catch {
-      alert('Failed to send email. Please try WhatsApp or copy our email connect@foreigners.pl');
+      setEmailDeliveryError('We could not confirm your email enquiry. Try again, or contact us on WhatsApp or at connect@foreigners.pl.');
     }
 
     setEmailOpened(false);
@@ -504,7 +506,7 @@ export default function ServiceSubserviceForm({ service, title }: ServiceSubserv
                 placeholder="Your full name *"
                 className={`w-full px-4 py-3 rounded-xl border text-sm bg-white text-gray-800 placeholder-gray-400 outline-none transition-colors duration-150 ${nameError ? 'border-red-400 focus:border-red-500' : 'border-gray-200 focus:border-primary'}`}
               />
-              {nameError && <p className="text-xs text-red-500 mt-1">{nameError}</p>}
+              {nameError && <p role="alert" className="text-xs text-red-500 mt-1">{nameError}</p>}
             </div>
             <div>
               <input
@@ -514,7 +516,8 @@ export default function ServiceSubserviceForm({ service, title }: ServiceSubserv
                 placeholder="Your email address *"
                 className={`w-full px-4 py-3 rounded-xl border text-sm bg-white text-gray-800 placeholder-gray-400 outline-none transition-colors duration-150 ${emailError ? 'border-red-400 focus:border-red-500' : 'border-gray-200 focus:border-primary'}`}
               />
-              {emailError && <p className="text-xs text-red-500 mt-1">{emailError}</p>}
+              {emailDeliveryError && <p role="alert" className="text-xs text-red-700 mt-1">{emailDeliveryError}</p>}
+              {emailError && <p role="alert" className="text-xs text-red-500 mt-1">{emailError}</p>}
             </div>
             <div>
               <textarea

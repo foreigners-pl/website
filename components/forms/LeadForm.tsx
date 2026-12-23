@@ -41,7 +41,6 @@ export default function LeadForm({
     try {
       // Collect tracking data
       const trackingData = collectTrackingData();
-      console.log('[Form] Collected tracking data:', trackingData);
 
       // Prepare submission data
       const dialCode = formData.phoneCountryCode.split(':')[1]; // Extract dial code from "CODE:+XX"
@@ -55,7 +54,6 @@ export default function LeadForm({
         privacy_accepted: formData.acceptedTerms,
         tracking: trackingData,
       };
-      console.log('[Form] Submitting data:', submissionData);
 
       // Submit to API
       const response = await fetch('/api/submit-lead', {
@@ -65,18 +63,14 @@ export default function LeadForm({
         },
         body: JSON.stringify(submissionData),
       });
-      console.log('[Form] API response status:', response.status);
 
       const data = await response.json();
-      console.log('[Form] API response data:', data);
 
       if (!response.ok) {
-        console.error('[Form] Submission failed:', data);
         throw new Error(data.error || 'Failed to submit form');
       }
 
       // Success
-      console.log('[Form] ✅ Submission successful!');
       const displayDialCode = formData.phoneCountryCode.split(':')[1];
       setSubmittedPhone(displayDialCode + ' ' + formData.contactNumber);
       setSubmitStatus('success');
@@ -90,8 +84,6 @@ export default function LeadForm({
       });
 
     } catch (error) {
-      console.error('[Form] ❌ Submission error:', error);
-      console.error('[Form] Error details:', error instanceof Error ? error.message : 'Unknown error');
       setSubmitStatus('error');
       setErrorMessage(error instanceof Error ? error.message : 'An error occurred');
     } finally {
@@ -243,7 +235,7 @@ export default function LeadForm({
               />
 
               {submitStatus === 'error' && (
-                <div className={`p-3 ${theme.radius.md} bg-red-50 border border-red-200`}>
+                <div role="alert" className={`p-3 ${theme.radius.md} bg-red-50 border border-red-200`}>
                   <p className={`${theme.fontSize.sm} text-red-800 ${theme.fontWeight.semibold}`}>
                     ✗ {errorMessage || 'Something went wrong. Please try again.'}
                   </p>

@@ -1,4 +1,5 @@
-﻿import { NextRequest, NextResponse } from 'next/server';
+﻿import { readEnquiryJson, EnquiryInputError } from '@/lib/enquiry-input';
+import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 import type { TrackingData } from '@/lib/utils/tracking';
 import { readFileSync } from 'fs';
@@ -16,10 +17,6 @@ function getEnvValue(key: string): string | undefined {
   // In production (Vercel), always use process.env
   if (process.env.NODE_ENV === 'production') {
     const envValue = process.env[key];
-    // Optionally log only if undefined
-    if (envValue === undefined) {
-      console.warn(`[ENV] ${key} is undefined in process.env (production)`);
-    }
     return envValue;
   }
   // In development, try to read from .env.local for non-NEXT_PUBLIC_ variables
@@ -33,17 +30,12 @@ function getEnvValue(key: string): string | undefined {
     });
     if (keyLine) {
       const value = keyLine.substring(keyLine.indexOf('=') + 1).trim();
-      console.log(`[ENV] ${key} from file:`, value);
       return value;
     }
   } catch (error) {
-    console.error(`Failed to read ${key} from .env.local:`, error);
   }
   // Fallback to process.env in development
   const envValue = process.env[key];
-  if (envValue === undefined) {
-    console.warn(`[ENV] ${key} is undefined in process.env (development)`);
-  }
   return envValue;
 }
 
@@ -131,13 +123,11 @@ async function checkRateLimit(
     .gte('created_at', ipWindowStart.toISOString());
   
   if (ipError) {
-    console.error('Rate limit check failed (IP):', ipError);
     // Allow submission if rate limit check fails (fail open)
     return { allowed: true };
   }
   
   if (ipCount !== null && ipCount >= RATE_LIMIT.IP_MAX_SUBMISSIONS) {
-    console.log(`⚠️ Rate limit exceeded for IP ${ip}: ${ipCount} submissions in last ${RATE_LIMIT.IP_WINDOW_HOURS} hour(s)`);
     return { 
       allowed: false, 
       reason: `Too many submissions. Please try again in ${RATE_LIMIT.IP_WINDOW_HOURS} hour.` 
@@ -153,13 +143,11 @@ async function checkRateLimit(
     .gte('created_at', emailWindowStart.toISOString());
   
   if (emailError) {
-    console.error('Rate limit check failed (email):', emailError);
     // Allow submission if rate limit check fails (fail open)
     return { allowed: true };
   }
   
   if (emailCount !== null && emailCount >= RATE_LIMIT.EMAIL_MAX_SUBMISSIONS) {
-    console.log(`⚠️ Rate limit exceeded for email ${email}: ${emailCount} submissions in last ${RATE_LIMIT.EMAIL_WINDOW_HOURS} hours`);
     return { 
       allowed: false, 
       reason: `You've already submitted a request. We'll contact you soon.` 
@@ -186,7 +174,6 @@ async function getGeolocation(ip: string) {
     });
     
     if (!response.ok) {
-      console.error('Geolocation API error:', response.status);
       return {
         country_code: null,
         country_name: null,
@@ -204,7 +191,6 @@ async function getGeolocation(ip: string) {
       region: data.region || null,
     };
   } catch (error) {
-    console.error('Error fetching geolocation:', error);
     return {
       country_code: null,
       country_name: null,
@@ -229,24 +215,20 @@ async function sendEmailNotifications(
     ? adminEmailEnv.split(',').map(email => email.trim()).filter(Boolean)
     : [];
   
-  console.log('📧 Sending emails - Admin to:', JSON.stringify(adminEmails), '| Client to:', leadData.email);
   
   if (!resendKey) {
-    console.log('⚠️ RESEND_API_KEY not configured - skipping email notifications');
     return { success: false, reason: 'RESEND_API_KEY not configured' };
   }
   
   const resend = new Resend(resendKey);
   
   if (adminEmails.length === 0) {
-    console.warn('⚠️ BUSINESS_EMAIL not configured - skipping admin notification');
   }
   
   try {
     // Send admin notification email to each recipient individually
     for (const adminEmail of adminEmails) {
       try {
-        console.log('📧 Sending admin email to:', adminEmail);
         const adminResult = await resend.emails.send({
           from: 'Website Leads <noreply@foreigners.pl>',
           to: adminEmail,
@@ -275,11 +257,9 @@ async function sendEmailNotifications(
             submittedAt: new Date().toISOString(),
           }),
         });
-        console.log('✅ Admin email result:', adminResult);
         // Delay between emails to avoid rate limiting (Resend allows 2/sec)
         await new Promise(resolve => setTimeout(resolve, 600));
       } catch (adminError) {
-        console.error('❌ Admin email error:', adminError);
       }
     }
     
@@ -297,14 +277,11 @@ async function sendEmailNotifications(
           source: leadData.source,
         }),
       });
-      console.log('✅ Client email result:', clientResult);
     } catch (clientError) {
-      console.error('❌ Client email error:', clientError);
     }
     
     return { success: true };
   } catch (error) {
-    console.error('❌ Error sending emails:', error);
     return { success: false, error };
   }
 }
@@ -313,48 +290,20 @@ async function sendEmailNotifications(
 async function sendToCRM(leadData: any) {
     const crmUrl = process.env.CRM_WEBHOOK_URL || 'https://crm.foreigners.pl/api/webhooks/leads';
     const crmSecret = process.env.CRM_WEBHOOK_SECRET;
-    // Log Authorization header for debugging
-    console.log('CRM Request Headers:', {
-      'Authorization': 'Bearer ' + crmSecret
-    });
 
   if (!crmSecret) {
-    console.log('⚠️ CRM webhook secret not configured, skipping');
     return;
   }
 
   try {
-    console.log('📤 Sending lead to CRM...');
-    console.log('CRM URL:', crmUrl);
-    console.log('CRM Request Body:', JSON.stringify({
-      full_name: leadData.full_name,
-      email: leadData.email,
-      phone_country_code: leadData.phone_country_code,
-      phone: leadData.phone,
-      description: leadData.description,
-      source: leadData.source,
-      privacy_accepted: leadData.privacy_accepted,
-      tracking: {
-        ip: leadData.ip,
-        city: leadData.city,
-        country: leadData.country_name,
-        userAgent: leadData.user_agent,
-        referrer: leadData.referrer,
-        utm_campaign: leadData.utm_campaign,
-        utm_source: leadData.utm_source,
-        utm_medium: leadData.utm_medium,
-      }
-    }, null, 2));
 
-    console.log('[CRM] About to send fetch request...');
     const maxRetries = 3;
     const retryDelayMs = 2000;
     let lastError = null;
     for (let attempt = 1; attempt <= maxRetries; attempt++) {
-      let response, responseStatus, responseHeaders, responseText;
+      let response, responseStatus, responseText;
       try {
         if (attempt > 1) {
-          console.warn(`[CRM] Retry attempt ${attempt} after failure...`);
           await new Promise(res => setTimeout(res, retryDelayMs));
         }
         response = await fetch(crmUrl, {
@@ -383,17 +332,12 @@ async function sendToCRM(leadData: any) {
             }
           }),
         });
-        console.log('[CRM] Fetch request completed.');
         responseStatus = response.status;
-        responseHeaders = Object.fromEntries(response.headers.entries());
         try {
           responseText = await response.text();
         } catch (e) {
           responseText = '[Error reading response body]';
         }
-        console.log('CRM Response Status:', responseStatus);
-        console.log('CRM Response Headers:', responseHeaders);
-        console.log('CRM Response Body:', responseText);
 
         if (!response.ok) {
           throw new Error(`CRM webhook error: ${responseStatus} - ${responseText}`);
@@ -405,20 +349,9 @@ async function sendToCRM(leadData: any) {
         } catch (e) {
           result = responseText;
         }
-        console.log('✅ CRM sync successful:', result);
         return { success: true, result };
       } catch (error) {
         lastError = error;
-        console.error(`[CRM] Fetch request failed or threw (attempt ${attempt}):`, error);
-        if (responseStatus !== undefined) {
-          console.error('CRM Response Status (error):', responseStatus);
-        }
-        if (responseHeaders !== undefined) {
-          console.error('CRM Response Headers (error):', responseHeaders);
-        }
-        if (responseText !== undefined) {
-          console.error('CRM Response Body (error):', responseText);
-        }
         // If not last attempt, will retry
       }
     }
@@ -426,7 +359,6 @@ async function sendToCRM(leadData: any) {
     return { success: false, error: lastError };
 
   } catch (error) {
-    console.error('❌ CRM sync failed:', error);
     // Don't throw - we don't want to fail the form submission
     return { success: false, error };
   }
@@ -448,22 +380,15 @@ interface LeadSubmission {
   tracking?: TrackingData;
 }
 
+const isText=(value:unknown,max:number):value is string => typeof value==='string' && value.length<=max && Boolean(value.trim());
+
 export async function POST(request: NextRequest) {
   try {
-    const body: LeadSubmission = await request.json();
+    const body = await readEnquiryJson(request) as unknown as LeadSubmission;
     
-    console.log('Received form submission:', body);
     
     // Validate required fields
-    if (!body.full_name || !body.email || !body.phone || !body.description || !body.source || body.privacy_accepted !== true) {
-      console.log('Validation failed:', {
-        full_name: !!body.full_name,
-        email: !!body.email,
-        phone: !!body.phone,
-        description: !!body.description,
-        source: !!body.source,
-        privacy_accepted: body.privacy_accepted
-      });
+    if (!body || !isText(body.full_name,120) || !isText(body.email,254) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email.trim()) || !isText(body.phone,45) || !isText(body.description,4000) || !isText(body.source,150) || body.privacy_accepted !== true) {
       return NextResponse.json(
         { error: 'Missing required fields: name, email, phone, description, and privacy acceptance are required' },
         { status: 400 }
@@ -520,24 +445,19 @@ export async function POST(request: NextRequest) {
       user_timezone: body.tracking?.user_timezone || null,
     };
     
-    console.log('Inserting data into Supabase:', leadData);
     
     // Create admin client (bypasses RLS)
     // Service key comes from environment variable (set in Vercel dashboard for production)
     const serviceKey = getServiceRoleKey();
     
     if (!serviceKey) {
-      console.error('SUPABASE_SERVICE_ROLE_KEY not configured');
-      console.error('Tried process.env and .env.local file');
+      console.error('lead intake: server configuration unavailable');
       return NextResponse.json(
         { error: 'Server configuration error' },
         { status: 500 }
       );
     }
     
-    console.log('Service key loaded successfully');
-    console.log('Service key length:', serviceKey.length);
-    console.log('Service key preview:', serviceKey.substring(0, 20) + '...');
     
     const supabaseAdmin = createClient(
       process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -553,7 +473,6 @@ export async function POST(request: NextRequest) {
     // Check rate limits before allowing submission
     const rateLimitCheck = await checkRateLimit(supabaseAdmin, ip_address, body.email);
     if (!rateLimitCheck.allowed) {
-      console.log('🚫 Rate limit blocked submission');
       return NextResponse.json(
         { error: rateLimitCheck.reason || 'Too many submissions. Please try again later.' },
         { status: 429 }
@@ -566,31 +485,26 @@ export async function POST(request: NextRequest) {
       .select();
     
     if (error) {
-      console.error('Supabase error:', error);
+      console.error('lead intake: record could not be saved');
       return NextResponse.json(
-        { error: 'Failed to submit form', details: error.message },
+        { error: 'Failed to submit form' },
         { status: 500 }
       );
     }
     
-    console.log('Successfully inserted:', data);
     
     // Send email notifications and CRM sync - MUST await in serverless environment
     // Otherwise the function terminates before these complete
     try {
-      console.log('Starting email notifications...');
-      const emailResult = await sendEmailNotifications(leadData, ip_address, geoData);
-      console.log('Email notifications completed:', emailResult);
+      const result = await sendEmailNotifications(leadData, ip_address, geoData);
+      if (!result.success) console.warn('lead intake: notification not accepted');
     } catch (error) {
-      console.error('Email notification error (non-critical):', error);
     }
 
     try {
-      console.log('Starting CRM sync...');
-      const crmResult = await sendToCRM(leadData);
-      console.log('CRM sync completed:', crmResult);
+      const result = await sendToCRM(leadData);
+      if (!result?.success) console.warn('lead intake: CRM acknowledgement unavailable');
     } catch (error) {
-      console.error('CRM sync error (non-critical):', error);
     }
     
     return NextResponse.json(
@@ -599,7 +513,8 @@ export async function POST(request: NextRequest) {
     );
     
   } catch (error) {
-    console.error('Server error:', error);
+    if (error instanceof EnquiryInputError) return NextResponse.json({error:error.message},{status:error.status});
+    console.error('lead intake: unexpected failure');
     return NextResponse.json(
       { error: 'Internal server error' },
       { status: 500 }
