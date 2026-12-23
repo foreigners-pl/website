@@ -2,8 +2,6 @@ import { pageSocialMetadata } from '@/lib/page-social-metadata';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { SITE, organizationReference, jsonLd, breadcrumbs } from '@/lib/structured-data';
-import Navbar from '@/components/layout/Navbar';
-import Footer from '@/components/layout/Footer';
 import Container from '@/components/layout/Container';
 import {
   CompaniesHeroSection,
@@ -30,7 +28,6 @@ const structured = { '@context': 'https://schema.org', '@graph': [
 export default function CompaniesPage() {
   return (
     <>
-      <Navbar />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structured) }} />
       <main>
         <CompaniesHeroSection />
@@ -59,7 +56,6 @@ export default function CompaniesPage() {
         </section>
         <CompaniesFormSection />
       </main>
-      <Footer />
     </>
   );
 }

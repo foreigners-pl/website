@@ -10,6 +10,7 @@ import SessionTracker from "@/components/SessionTracker";
 import WebsiteAnalytics from "@/components/WebsiteAnalytics";
 import HashScroll from "@/components/HashScroll";
 import RouteProgress from "@/components/RouteProgress";
+import PublicChrome from "@/components/layout/PublicChrome";
 
 
 
@@ -51,7 +52,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en" className="scroll-smooth" data-scroll-behavior="smooth">
+      <head>
+        <link rel="preload" href="/fonts/Fraunces-VariableFont_SOFT,WONK,opsz,wght.ttf" as="font" type="font/ttf" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/Fraunces-Italic-VariableFont_SOFT,WONK,opsz,wght.ttf" as="font" type="font/ttf" crossOrigin="anonymous" />
+      </head>
       <body
         className={`font-sans antialiased bg-[#f7f7f7]`}
       >
@@ -59,7 +64,7 @@ export default function RootLayout({
         <SessionTracker campaignTracking={process.env.VERCEL_ENV === 'production' && process.env.FPL_CAMPAIGN_ARRIVALS === 'enabled'} />
         <RouteProgress />
         <HashScroll />
-        {children}
+        <PublicChrome>{children}</PublicChrome>
         <CookieConsent />
         <WebsiteAnalytics />
         <TrafficTracker enabled={trafficEnabled()} />

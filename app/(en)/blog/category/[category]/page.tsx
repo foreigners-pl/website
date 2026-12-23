@@ -1,7 +1,5 @@
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import Navbar from '@/components/layout/Navbar';
-import Footer from '@/components/layout/Footer';
 import Container from '@/components/layout/Container';
 import Section from '@/components/layout/Section';
 import CategoryNav from '@/components/blog/CategoryNav';
@@ -9,6 +7,8 @@ import { BlogGridSection } from '@/sections/blog';
 import { getSupabaseAdmin } from '@/lib/supabase';
 import { BlogPost } from '@/lib/blog';
 import { getActiveBlogCategories } from '@/lib/blog-categories';
+
+export const revalidate = 300;
 
 interface CategoryPageProps {
   params: Promise<{ category: string }>;
@@ -66,7 +66,6 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
 
   return (
     <>
-      <Navbar />
       <main className="bg-gray-50 min-h-screen">
         <Section className="py-12">
           <Container>
@@ -88,7 +87,6 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
           </Container>
         </Section>
       </main>
-      <Footer />
     </>
   );
 }

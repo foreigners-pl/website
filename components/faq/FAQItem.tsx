@@ -35,13 +35,11 @@ export default function FAQItem({ answerId, question, answer, isOpen, onToggle }
       </button>
       <div
         id={answerId}
-        aria-hidden={!isOpen}
-        className={`grid transition-[grid-template-rows] duration-200 ease-out motion-reduce:transition-none ${isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}
+        hidden={!isOpen}
+        className={isOpen ? 'fpl-faq-answer px-6 pb-4' : undefined}
       >
-        <div className="overflow-hidden">
-          <div className={`px-6 pb-4 text-gray-600 ${theme.fontSize.sm} whitespace-pre-line leading-relaxed`}>
-            {answer}
-          </div>
+        <div className={`text-gray-600 ${theme.fontSize.sm} whitespace-pre-line leading-relaxed`}>
+          {answer}
         </div>
       </div>
     </div>

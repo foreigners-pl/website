@@ -1,8 +1,6 @@
 import type { Metadata } from 'next';
 import { organizationReference } from '@/lib/structured-data';
 import Link from 'next/link';
-import Navbar from '@/components/layout/Navbar';
-import Footer from '@/components/layout/Footer';
 import Container from '@/components/layout/Container';
 
 const PAGE = 'https://foreigners.pl/services/immigration/trc';
@@ -89,7 +87,6 @@ function Heading({ eyebrow, children, description }: { eyebrow: string; children
 export default function TrcServicePage() {
   return (
     <>
-      <Navbar />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structured).replace(/</g, '\\u003c') }} />
       <main className="min-h-screen bg-[#f7f7f7]">
         <section className="relative overflow-hidden bg-gradient-to-br from-white via-[#faf9f7] to-red-50/50 pb-14 pt-8 md:pb-20 md:pt-10">
@@ -208,7 +205,6 @@ export default function TrcServicePage() {
           </Container>
         </section>
       </main>
-      <Footer />
     </>
   );
 }

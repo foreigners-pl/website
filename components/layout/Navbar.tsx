@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { theme } from '@/lib/theme';
 import { Button } from '@/components/ui/buttons';
 import { useMobileMenu, useScrollPosition } from '@/hooks';
@@ -10,11 +10,13 @@ import { navContent } from '@/lib/content';
 import Logo from '@/components/ui/Logo';
 
 const WHATSAPP_URL = "https://wa.me/48736286264";
+const PREFETCH_HREFS = ['/companies', '/faq', '/blog', '/services/immigration', '/services/driving', '/services/language', '/services/business', '/services/studies', '/documents'];
 
 export default function Navbar() {
   const { isOpen, toggle, close } = useMobileMenu();
   const { isScrolled } = useScrollPosition();
   const router = useRouter();
+  const pathname = usePathname();
   const [isClosing, setIsClosing] = React.useState(false);
 
   const toggleRef = React.useRef<HTMLButtonElement>(null);
@@ -37,6 +39,10 @@ export default function Navbar() {
     return () => toggleRef.current?.focus();
   }, [isOpen]);
 
+  React.useEffect(() => {
+    for (const href of PREFETCH_HREFS) router.prefetch(href);
+  }, [router]);
+
   const handleDrawerKeys = (event: React.KeyboardEvent<HTMLDivElement>) => {
     if (event.key === 'Escape') {
       event.preventDefault();
@@ -55,40 +61,22 @@ export default function Navbar() {
     }
   };
 
-  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    e.preventDefault();
-    
-    // Start closing animation
-    handleClose();
-    
-    // Handle navigation after animation starts
-    setTimeout(() => {
-      // Check if it's a section anchor link
-      if (href.startsWith('/#')) {
-        const sectionId = href.substring(2); // Remove '/#'
-        
-        // If we're already on home page, just scroll
-        if (window.location.pathname === '/') {
-          const element = document.getElementById(sectionId);
-          element?.scrollIntoView({ behavior: 'smooth' });
-        } else {
-          // Navigate to home page first, then scroll
-          router.push('/');
-          setTimeout(() => {
-            const element = document.getElementById(sectionId);
-            element?.scrollIntoView({ behavior: 'smooth' });
-          }, 100);
-        }
-      } else {
-        // Regular navigation
-        router.push(href);
-      }
-    }, 150); // Start navigation halfway through closing animation
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string, fromMenu = false) => {
+    if (fromMenu) handleClose();
+    if (!href.startsWith('/#')) return;
+    if (pathname === '/') {
+      e.preventDefault();
+      const sectionId = href.substring(2);
+      const element = document.getElementById(sectionId);
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      element?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+      window.history.replaceState(null, '', href);
+    }
   };
 
   return (
     <>
-      <nav aria-label="Main navigation" className={`sticky top-0 z-[100] transition-[background-color,border-color,box-shadow,backdrop-filter] duration-200 motion-reduce:transition-none ${isScrolled ? 'border-b border-[#E2E8F0] bg-white/90 shadow-[0_1px_0_rgba(15,23,42,0.04)] backdrop-blur-md' : 'border-b border-transparent bg-[#f7f7f7]/80 backdrop-blur-md'}`}>
+      <nav aria-label="Main navigation" className={`sticky top-0 z-[100] transition-[background-color,border-color] duration-150 motion-reduce:transition-none ${isScrolled ? 'border-b border-[#E2E8F0] bg-white/95' : 'border-b border-transparent bg-[#f7f7f7]/95'}`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             {/* Logo */}
@@ -104,6 +92,7 @@ export default function Navbar() {
                 <Link
                   key={link.href}
                   href={link.href}
+                  prefetch
                   onClick={(e) => handleNavClick(e, link.href)}
                   className={`text-gray-700 hover:text-primary px-3 py-2 ${theme.fontSize.sm} ${theme.fontWeight.medium} ${theme.transition.default} ${link.italic ? 'italic' : ''}`}
                 >
@@ -186,7 +175,8 @@ export default function Navbar() {
                   <Link
                     key={link.href}
                     href={link.href}
-                    onClick={(e) => handleNavClick(e, link.href)}
+                    prefetch
+                    onClick={(e) => handleNavClick(e, link.href, true)}
                     className={`block px-5 py-4 text-lg font-medium text-gray-700 hover:bg-red-50 hover:text-primary rounded-xl transition-all duration-200 hover:translate-x-1 ${link.italic ? 'italic' : ''}`}
                     style={{ animationDelay: `${index * 50}ms` }}
                   >

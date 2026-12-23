@@ -16,7 +16,7 @@ export const metadata = {
 
 export default function PolishLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pl" className="scroll-smooth">
+    <html lang="pl" className="scroll-smooth" data-scroll-behavior="smooth">
       <body className="font-sans antialiased bg-[#f7f7f7]">
         <SessionTracker campaignTracking={process.env.VERCEL_ENV === 'production' && process.env.FPL_CAMPAIGN_ARRIVALS === 'enabled'} />
         <RouteProgress />

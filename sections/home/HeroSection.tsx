@@ -17,7 +17,7 @@ function EnquiryNavigation() {
         <svg aria-hidden="true" className="size-4 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.4"><circle cx="10" cy="6" r="2.5"/><path d="M5.5 15c0-2.4 2-4 4.5-4s4.5 1.6 4.5 4v1h-9z" strokeLinejoin="round"/></svg>
         For Individuals
       </a>
-      <Link href="/companies" className="relative z-10 flex min-h-11 min-w-0 items-center justify-center gap-1.5 rounded-[10px] px-2 py-2 text-center text-xs font-semibold text-slate-600 transition-colors hover:text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy sm:text-sm">
+      <Link href="/companies" prefetch className="relative z-10 flex min-h-11 min-w-0 items-center justify-center gap-1.5 rounded-[10px] px-2 py-2 text-center text-xs font-semibold text-slate-600 transition-colors hover:text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy sm:text-sm">
         <svg aria-hidden="true" className="size-4 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.4"><path d="M5 16V4h8v12M3 16h13m-3 0V8h3v8M8 7h2m-2 3h2m-2 3h2" strokeLinecap="round" strokeLinejoin="round"/></svg>
         For Companies
       </Link>
@@ -98,8 +98,9 @@ export default function HeroSection() {
               ))}
             </ol>
 
-            <a
+            <Link
               href="/companies"
+              prefetch
               className="mt-auto hidden items-center justify-between gap-4 rounded-[14px] bg-navy px-5 py-4 text-white shadow-[0_8px_24px_rgba(11,30,54,0.18)] transition-transform duration-200 hover:-translate-y-px active:scale-[0.98] motion-reduce:transform-none lg:flex"
             >
               <span className="flex min-w-0 items-start gap-3">
@@ -115,7 +116,7 @@ export default function HeroSection() {
               <span className="inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-navy">
                 Explore B2B <span aria-hidden="true">→</span>
               </span>
-            </a>
+            </Link>
           </div>
 
           <div id="consultation" className="scroll-mt-24">

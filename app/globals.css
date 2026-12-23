@@ -272,12 +272,27 @@ h3 {
   from { opacity: 0.7; transform: translate3d(0, 6px, 0); }
   to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
+@keyframes fpl-page-fade {
+  from { opacity: 0.92; transform: translate3d(0, 4px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+.fpl-faq-answer {
+  animation: fpl-faq-panel 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fpl-page-enter {
+    animation: fpl-page-fade 150ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fpl-faq-answer, .fpl-page-enter { animation: none; }
+}
 @keyframes fpl-enquiry-spin {
   to { transform: rotate(360deg); }
 }
 @media (prefers-reduced-motion: no-preference) {
   .fpl-enquiry :where(button, a[href]):not(:disabled):is(:active,[data-fpl-pressed]) { transform: scale(.98); }
-  .fpl-enquiry-step { animation: fpl-enquiry-step-enter 200ms cubic-bezier(.2,.72,.3,1); }
+  .fpl-enquiry-step { animation: fpl-enquiry-step-enter 190ms cubic-bezier(0.22, 1, 0.36, 1); }
   .fpl-enquiry-spinner { animation: fpl-enquiry-spin 700ms linear infinite; }
 }
 @media (prefers-reduced-motion: reduce) {

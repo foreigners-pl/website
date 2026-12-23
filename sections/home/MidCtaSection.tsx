@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import Section from '@/components/layout/Section';
 import Container from '@/components/layout/Container';
 import { FadeIn } from '@/components/ui/animated';
@@ -16,12 +17,13 @@ export default function MidCtaSection() {
             Work permits, employee residence cards, and HR compliance for employers hiring in Poland.
           </p>
         </FadeIn>
-        <a
+        <Link
           href={midCtaContent.buttonLink}
+          prefetch
           className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-navy transition-transform duration-200 hover:-translate-y-px active:scale-[0.98] motion-reduce:transform-none"
         >
           {midCtaContent.buttonText} <span aria-hidden="true">→</span>
-        </a>
+        </Link>
       </Container>
     </Section>
   );

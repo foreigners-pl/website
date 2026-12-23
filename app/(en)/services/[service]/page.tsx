@@ -1,8 +1,6 @@
 import { pageSocialMetadata } from '@/lib/page-social-metadata';
 import { notFound } from 'next/navigation';
 import { SITE, organizationReference, jsonLd, breadcrumbs } from '@/lib/structured-data';
-import Navbar from '@/components/layout/Navbar';
-import Footer from '@/components/layout/Footer';
 import { ServiceHeroSection, TrustSection, QASection, OtherServicesSection } from '@/sections/service';
 import {
   immigrationContent,
@@ -67,7 +65,6 @@ export default async function ServicePage({ params }: { params: Promise<{ servic
 
   return (
     <>
-      <Navbar />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structured) }} />
       <main>
         <ServiceHeroSection
@@ -124,7 +121,6 @@ export default async function ServicePage({ params }: { params: Promise<{ servic
           categories={content.otherServices.categories}
         />
       </main>
-      <Footer />
     </>
   );
 }

@@ -4,8 +4,6 @@ import TrafficPrivacyNotice from '@/components/TrafficPrivacyNotice';
 import CampaignPrivacyNotice from '@/components/CampaignPrivacyNotice';
 
 import { useState } from 'react';
-import Navbar from '@/components/layout/Navbar';
-import Footer from '@/components/layout/Footer';
 import Container from '@/components/layout/Container';
 import Section from '@/components/layout/Section';
 import { privacyPolicyContent } from '@/lib/content/legal/privacy-policy';
@@ -15,7 +13,6 @@ export default function PrivacyPolicyContent({campaignAnalyticsEnabled,trafficAn
 
   return (
     <>
-      <Navbar />
       <main className="bg-[#f7f7f7]">
         <Section className="pt-20 pb-16">
           <Container>
@@ -109,7 +106,6 @@ export default function PrivacyPolicyContent({campaignAnalyticsEnabled,trafficAn
           </Container>
         </Section>
       </main>
-      <Footer />
     </>
   );
 }

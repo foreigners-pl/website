@@ -1,6 +1,4 @@
 import Link from 'next/link';
-import Navbar from '@/components/layout/Navbar';
-import Footer from '@/components/layout/Footer';
 import Container from '@/components/layout/Container';
 import type { Location } from './local-content';
 import { organizationReference } from '@/lib/structured-data';
@@ -42,7 +40,6 @@ export default function LocalTrcPage({ location: l }: { location: Location }) {
     ],
   };
   return <>
-    <Navbar />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }} />
     <main className="min-h-screen bg-[#f7f7f7]">
       <section className="relative overflow-hidden bg-gradient-to-br from-white via-[#faf9f7] to-red-50/50 pb-14 pt-8 md:pb-20 md:pt-10">
@@ -85,6 +82,5 @@ export default function LocalTrcPage({ location: l }: { location: Location }) {
       <section className="bg-white py-14 md:py-20"><Container><div className="grid gap-8 lg:grid-cols-2 lg:gap-12"><div><Heading eyebrow="Before your appointment">Bring the right information.</Heading><ul className="space-y-3 text-gray-700">{['Your current residence status and when it expires','Your reason for staying in Poland','Employer or other relevant details','Application number and recent official letters, if already applied'].map(t => <li key={t} className="flex items-start gap-3"><Check /><span>{t}</span></li>)}</ul><p className="mt-5 text-sm text-gray-600">Contact us for guidance on safely providing specific documents. We agree assistance scope and a quote before you decide.</p></div><div><Heading eyebrow="Local FAQs">{l.city}: common questions.</Heading><div className="space-y-3">{l.questions.map(q => <details key={q.q} className="group rounded-xl border border-gray-200 bg-[#fafafa] px-5 py-4"><summary className="flex list-none cursor-pointer items-center justify-between gap-3 font-semibold text-navy [&::-webkit-details-marker]:hidden">{q.q}<span aria-hidden="true" className="text-xl text-primary group-open:rotate-45">+</span></summary><p className="mt-3 border-t border-gray-100 pt-3 text-sm leading-relaxed text-gray-600">{q.a}</p></details>)}</div><p className="mt-5 text-sm text-gray-600">Not based here? <Link href={l.other.route} className="font-semibold text-primary underline">See our {l.other.city} office</Link> or arrange remote support from anywhere in Poland.</p></div></div><p className="mt-8 text-xs text-gray-500">Regional official sources checked in December 2026. General information, not an individual legal assessment. We cannot guarantee a decision or processing time.</p></Container></section>
       <section className="bg-navy py-14 text-white md:py-16"><Container><div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center"><div><p className="mb-2 text-eyebrow font-semibold text-red-200">Your trusted partner in Poland</p><h2 className="font-display text-3xl leading-tight text-white md:text-5xl">Let's talk about your TRC in {l.city}.</h2><p className="mt-3 text-gray-200">Request an appointment or start online with our team.</p></div><a href={whatsapp} target="_blank" rel="noopener noreferrer" className={btn + ' shrink-0 bg-white text-navy hover:bg-red-50'}>Contact us on WhatsApp <Arrow /></a></div></Container></section>
     </main>
-    <Footer />
   </>;
 }

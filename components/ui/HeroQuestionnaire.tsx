@@ -304,7 +304,7 @@ export default function HeroQuestionnaire({ headingLevel = 3, enquiryNavigation 
   const confirmThen = useCallback((id: string, action: () => void) => {
     if (pendingId) return;
     setPendingId(id);
-    const delay = reducedMotion ? 0 : 120;
+    const delay = reducedMotion ? 0 : 70;
     if (confirmTimer.current) window.clearTimeout(confirmTimer.current);
     confirmTimer.current = window.setTimeout(() => {
       setDirection(1);
@@ -474,7 +474,7 @@ export default function HeroQuestionnaire({ headingLevel = 3, enquiryNavigation 
         initial={reducedMotion ? false : { opacity: 0, x: direction * 28 }}
         animate={{ opacity: 1, x: 0 }}
         exit={reducedMotion ? undefined : { opacity: 0, x: direction * -28 }}
-        transition={{ duration: reducedMotion ? 0 : 0.2, ease: [0.2, 0.72, 0.3, 1] }}
+        transition={{ duration: reducedMotion ? 0 : 0.19, ease: [0.22, 1, 0.36, 1] }}
       >
 
       {/* ── Step 1 ── */}

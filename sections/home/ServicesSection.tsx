@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import Section from '@/components/layout/Section';
 import Container from '@/components/layout/Container';
 import SectionHeading from '@/components/ui/SectionHeading';
@@ -77,12 +78,12 @@ export default function ServicesSection() {
           ))}
         </div>
         <div className="mt-6 text-center">
-          <a href="/services/immigration/trc" className="inline-flex items-center gap-2 font-semibold text-primary hover:underline">
+          <Link href="/services/immigration/trc" prefetch className="inline-flex items-center gap-2 font-semibold text-primary hover:underline">
             Looking for Temporary Residence Card (TRC) assistance? <span aria-hidden="true">→</span>
-          </a>
+          </Link>
           <div className="mt-2 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm font-semibold text-primary">
-            <a href="/services/immigration/trc-takeover" className="hover:underline">TRC takeover and delayed-case support <span aria-hidden="true">→</span></a>
-            <a href="/services/immigration/trc-work-checklist" className="hover:underline">Work-based TRC document checklist <span aria-hidden="true">→</span></a>
+            <Link href="/services/immigration/trc-takeover" prefetch className="hover:underline">TRC takeover and delayed-case support <span aria-hidden="true">→</span></Link>
+            <Link href="/services/immigration/trc-work-checklist" prefetch className="hover:underline">Work-based TRC document checklist <span aria-hidden="true">→</span></Link>
           </div>
         </div>
       </Container>

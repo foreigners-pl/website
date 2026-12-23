@@ -1,8 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import Navbar from '@/components/layout/Navbar';
-import Footer from '@/components/layout/Footer';
 import Container from '@/components/layout/Container';
 import Section from '@/components/layout/Section';
 import { FadeIn } from '@/components/ui/animated';
@@ -145,7 +143,6 @@ export default function TRCPage() {
 
   return (
     <>
-      <Navbar />
       
       <main className="min-h-screen bg-gray-50">
         {/* Hero */}
@@ -311,7 +308,6 @@ export default function TRCPage() {
         </div>
       </main>
       
-      <Footer />
     </>
   );
 }

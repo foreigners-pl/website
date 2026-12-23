@@ -1,7 +1,5 @@
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import Navbar from '@/components/layout/Navbar';
-import Footer from '@/components/layout/Footer';
 import Container from '@/components/layout/Container';
 import Section from '@/components/layout/Section';
 import CategoryNav from '@/components/blog/CategoryNav';
@@ -11,6 +9,8 @@ import { getSupabaseAdmin } from '@/lib/supabase';
 import { BlogPost, employerEditorialCover } from '@/lib/blog';
 import { getActiveBlogCategories } from '@/lib/blog-categories';
 import { SITE, organizationReference, jsonLd, breadcrumbs, publicDate, publicImage } from '@/lib/structured-data';
+
+export const revalidate = 300;
 
 const updatedGuideSlugs: Record<string, string> = {
   "poland-work-permit-guide-foreign-employees-2025": "poland-work-permit-guide-2027",
@@ -172,7 +172,6 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
   return (
     <>
-      <Navbar />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structured) }} />
       <main className="bg-gray-50 min-h-screen">
         <Section className="py-12">
@@ -231,7 +230,6 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           </Container>
         </Section>
       </main>
-      <Footer />
     </>
   );
 }

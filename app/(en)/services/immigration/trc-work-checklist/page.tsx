@@ -1,8 +1,6 @@
 import type { Metadata } from 'next';
 import { organizationReference } from '@/lib/structured-data';
 import Link from 'next/link';
-import Navbar from '@/components/layout/Navbar';
-import Footer from '@/components/layout/Footer';
 import Container from '@/components/layout/Container';
 
 const PAGE = 'https://foreigners.pl/services/immigration/trc-work-checklist';
@@ -89,7 +87,6 @@ function Checklist({ items }: { items: { label: string; detail: string }[] }) {
 export default function WorkTrcChecklistPage() {
   return (
     <>
-      <Navbar />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structured).replace(/</g, '\\u003c') }} />
       <main className="min-h-screen bg-[#f7f7f7]">
         <section className="relative overflow-hidden bg-gradient-to-br from-white via-[#faf9f7] to-red-50/50 pb-14 pt-8 md:pb-20 md:pt-10">
@@ -171,7 +168,6 @@ export default function WorkTrcChecklistPage() {
 
         <section className="bg-navy py-14 text-white md:py-16"><Container><div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center"><div><p className="mb-2 text-eyebrow font-semibold text-red-200">Your trusted partner in Poland</p><h2 className="font-display text-3xl leading-tight text-white md:text-5xl">Need help preparing your file?</h2><p className="mt-3 text-gray-200">Tell us about your work and residence situation. We'll discuss your documents and service options.</p></div><a href={contact} target="_blank" rel="noopener noreferrer" className={btn + ' shrink-0 bg-white text-navy hover:bg-red-50'}>Contact us on WhatsApp <Arrow /></a></div></Container></section>
       </main>
-      <Footer />
     </>
   );
 }

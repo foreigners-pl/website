@@ -3,8 +3,6 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
-import Navbar from '@/components/layout/Navbar';
-import Footer from '@/components/layout/Footer';
 
 // Flow step types
 type Step = 
@@ -328,7 +326,6 @@ export default function LicenseExchangePage() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-gray-100 flex flex-col">
-      <Navbar />
       
       {/* Persistent page title */}
       <div className="bg-white border-b border-gray-200">
@@ -872,7 +869,6 @@ export default function LicenseExchangePage() {
         </div>
       </main>
 
-      <Footer />
     </div>
   );
 }

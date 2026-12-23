@@ -28,7 +28,7 @@ export default function CookieConsent() {
   if (!showBanner || (pathname?.startsWith('/admin') || pathname?.startsWith('/workspace-8df75bdc2a'))) return null;
 
   return (
-    <section aria-labelledby="cookie-consent-heading" className="fixed bottom-0 left-0 right-0 z-50 border-t border-[#E2E8F0] bg-white/95 px-3 py-2 shadow-[0_-4px_16px_rgba(15,23,42,0.06)] backdrop-blur-sm">
+    <section aria-labelledby="cookie-consent-heading" className="fixed bottom-0 left-0 right-0 z-50 border-t border-[#E2E8F0] bg-white/95 px-3 py-2">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3">
         <p id="cookie-consent-heading" className="min-w-0 text-xs leading-snug text-slate-600 sm:text-sm">
           We use cookies.{' '}

@@ -1,7 +1,6 @@
 import { pageSocialMetadata } from '@/lib/page-social-metadata';
 import { Metadata } from 'next';
-import Navbar from '@/components/layout/Navbar';
-import Footer from '@/components/layout/Footer';
+import Link from 'next/link';
 import Container from '@/components/layout/Container';
 import Section from '@/components/layout/Section';
 import { FAQTabs } from '@/components/faq';
@@ -18,7 +17,6 @@ export const metadata: Metadata = {
 export default function FAQPage() {
   return (
     <>
-      <Navbar />
       <main className="bg-gray-50 min-h-screen">
         <Section className="py-16">
           <Container>
@@ -40,17 +38,16 @@ export default function FAQPage() {
               <p className={`${theme.fontSize.base} text-gray-600 mb-6`}>
                 Can't find the answer you're looking for? Our team is here to help.
               </p>
-              <a
+              <Link
                 href="/#consultation"
                 className={`inline-flex items-center justify-center px-6 py-3 bg-navy text-white ${theme.fontWeight.semibold} ${theme.radius.lg} hover:bg-navy-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy ${theme.transition.default}`}
               >
                 Contact Us
-              </a>
+              </Link>
             </div>
           </Container>
         </Section>
       </main>
-      <Footer />
     </>
   );
 }

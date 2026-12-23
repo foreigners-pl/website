@@ -60,7 +60,7 @@ function Heading({label,title,description}:{label:string;title:string;descriptio
 
 export default function PolishCompaniesPage() {
  return <div lang="pl" data-page-lang="pl">
-  <header className="sticky top-0 z-[100] border-b border-gray-100 bg-white/95 backdrop-blur">
+  <header className="sticky top-0 z-[100] border-b border-gray-100 bg-white/95">
     <Container><nav aria-label="Nawigacja" className="flex min-h-16 flex-wrap items-center justify-between gap-3 py-2">
       <Link href="/" aria-label="Foreigners.pl – strona główna"><Logo /></Link>
       <div className="flex items-center gap-3 sm:gap-5"><a href="#uslugi" className="hidden text-sm font-medium text-navy hover:text-primary sm:block">Usługi</a><a href="#pytania" className="hidden text-sm font-medium text-navy hover:text-primary sm:block">FAQ</a><Link href="/companies" hrefLang="en" lang="en" className="text-sm font-semibold text-primary underline">English</Link><a href="#zapytanie" className={button+' bg-navy text-white hover:bg-navy-hover'}>Kontakt</a></div>

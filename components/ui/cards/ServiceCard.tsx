@@ -1,7 +1,7 @@
+import Link from 'next/link';
 import { theme } from '@/lib/theme';
 import Card from './Card';
 import { IconWrapper } from '../icons';
-import { Tilt3D } from '../animated';
 
 interface ServiceCardProps {
   icon: React.ReactNode;
@@ -14,8 +14,8 @@ interface ServiceCardProps {
 
 export default function ServiceCard({ icon, title, subtitle, description, link, marker }: ServiceCardProps) {
   return (
-    <Tilt3D className="h-full">
-      <Card glass className="group h-full flex flex-col active:scale-[0.98] motion-reduce:active:scale-100">
+    <div className="h-full">
+      <Card glass className="group h-full flex flex-col transition-transform duration-150 hover:-translate-y-0.5 active:scale-[0.98] motion-reduce:transform-none">
         <div className="mb-5 flex items-start justify-between gap-3">
           <IconWrapper variant="outline" size="md">
             {icon}
@@ -37,17 +37,18 @@ export default function ServiceCard({ icon, title, subtitle, description, link, 
           {description}
         </p>
 
-        <a
+        <Link
           href={link}
+          prefetch
           aria-label={`View ${title} services`}
-          className={`mt-auto inline-flex items-center gap-2 text-primary ${theme.fontWeight.semibold} ${theme.transition.all}`}
+          className={`mt-auto inline-flex items-center gap-2 text-primary ${theme.fontWeight.semibold}`}
         >
           View Services
-          <svg className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
           </svg>
-        </a>
+        </Link>
       </Card>
-    </Tilt3D>
+    </div>
   );
 }

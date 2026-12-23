@@ -12,18 +12,24 @@ export function useScrollPosition() {
 
   useEffect(() => {
     let lastScrollY = window.scrollY;
+    let frame = 0;
 
     const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-      
-      setScrollY(currentScrollY);
-      setScrollDirection(currentScrollY > lastScrollY ? 'down' : 'up');
-      
-      lastScrollY = currentScrollY;
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        const currentScrollY = window.scrollY;
+        setScrollY(currentScrollY);
+        setScrollDirection(currentScrollY > lastScrollY ? 'down' : 'up');
+        lastScrollY = currentScrollY;
+      });
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
   }, []);
 
   return { scrollY, scrollDirection, isScrolled: scrollY > 0 };

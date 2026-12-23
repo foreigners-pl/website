@@ -12,7 +12,7 @@ export function EnquiryTouchFeedback({ children }: { children: ReactNode }) {
   };
   const down = (event: PointerEvent<HTMLDivElement>) => {
     clear();
-    if (event.pointerType !== 'touch' || !(event.target instanceof Element)) return;
+    if (!(event.target instanceof Element)) return;
     const target = event.target.closest<HTMLElement>('.fpl-enquiry button:not(:disabled), .fpl-enquiry a[href]');
     if (!target) return;
     pressed.current = target;

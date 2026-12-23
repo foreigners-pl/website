@@ -1,7 +1,5 @@
 import { pageSocialMetadata } from '@/lib/page-social-metadata';
 import { Metadata } from 'next';
-import Navbar from '@/components/layout/Navbar';
-import Footer from '@/components/layout/Footer';
 import Container from '@/components/layout/Container';
 import Section from '@/components/layout/Section';
 import CategoryNav from '@/components/blog/CategoryNav';
@@ -57,7 +55,6 @@ export default async function BlogPage() {
 
   return (
     <>
-      <Navbar />
       <main className="bg-gray-50 min-h-screen">
         <Section className="py-12">
           <Container>
@@ -75,7 +72,6 @@ export default async function BlogPage() {
           </Container>
         </Section>
       </main>
-      <Footer />
     </>
   );
 }

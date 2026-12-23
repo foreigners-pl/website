@@ -1,7 +1,5 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import Navbar from '@/components/layout/Navbar';
-import Footer from '@/components/layout/Footer';
 import Container from '@/components/layout/Container';
 import CompanyEnquiryForm from '@/components/ui/CompanyEnquiryForm';
 import { SITE, organizationReference, jsonLd, breadcrumbs } from '@/lib/structured-data';
@@ -90,7 +88,6 @@ function Heading({ label, title, description }: { label: string; title: string; 
 export default function EmployerImmigrationCompliancePage() {
   return (
     <>
-      <Navbar />
       <nav aria-label="Language selection" className="mx-auto max-w-7xl px-4 py-3 text-center"><Link href="/pl/dla-firm/legalnosc-zatrudnienia" hrefLang="pl" lang="pl" className="text-sm font-semibold text-primary underline">Czytaj po polsku →</Link></nav>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structured) }} />
       <main className="min-h-screen bg-[#f7f7f7]">
@@ -198,7 +195,6 @@ export default function EmployerImmigrationCompliancePage() {
           </Container>
         </section>
       </main>
-      <Footer />
     </>
   );
 }
