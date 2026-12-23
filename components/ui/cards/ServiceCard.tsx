@@ -21,7 +21,7 @@ export default function ServiceCard({ icon, title, subtitle, description, link, 
             {icon}
           </IconWrapper>
           {marker && (
-            <span className="font-display text-sm tracking-[0.16em] text-slate-400">{marker}</span>
+            <span className="font-display text-sm tracking-[0.16em] text-slate-600">{marker}</span>
           )}
         </div>
 
