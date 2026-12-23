@@ -455,6 +455,14 @@ export default function HeroQuestionnaire({ headingLevel = 3, enquiryNavigation,
     if (heading) {
       heading.tabIndex = -1;
       heading.focus({ preventScroll: true });
+      if (window.matchMedia('(max-width: 639px)').matches) {
+        // The previous action can be far down the mobile card; reveal the new state
+        // immediately rather than leaving the visitor looking at reserved blank space.
+        const top = heading.getBoundingClientRect().top;
+        if (top < 88 || top > window.innerHeight - 180) {
+          window.scrollTo({ top: Math.max(0, window.scrollY + top - 88), behavior: 'instant' });
+        }
+      }
     }
   }, [reviewStage]);
 
