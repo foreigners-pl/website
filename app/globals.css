@@ -196,3 +196,23 @@ h3 {
 @media (prefers-reduced-motion: reduce) {
   .fpl-scroll-reveal { opacity: 1 !important; transform: none !important; }
 }
+
+/* Fully visible from first paint; only the text's paint position moves. */
+@media (prefers-reduced-motion: no-preference) {
+  .fpl-hero-headline {
+    --hero-travel: 22px;
+    animation: fpl-hero-arrive 720ms cubic-bezier(0.16, 0.75, 0.3, 1) both;
+  }
+
+  .fpl-hero-support {
+    --hero-travel: 18px;
+    animation: fpl-hero-arrive 640ms cubic-bezier(0.16, 0.75, 0.3, 1) 130ms both;
+  }
+}
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+  .fpl-hero-headline { --hero-travel: 18px; }
+}
+@keyframes fpl-hero-arrive {
+  from { transform: translateY(var(--hero-travel)); }
+  to { transform: translateY(0); }
+}

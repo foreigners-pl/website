@@ -47,7 +47,7 @@ export default function ServiceHeroSection({
           {/* Left Column - Text Content */}
           <div className="space-y-6 lg:pr-8">
             <div>
-              <h1 className={`${theme.fontSize['4xl']} md:${theme.fontSize['5xl']} ${theme.fontWeight.bold} text-gray-900`}>
+              <h1 className={`fpl-hero-headline ${theme.fontSize['4xl']} md:${theme.fontSize['5xl']} ${theme.fontWeight.bold} text-gray-900`}>
                 {title}
               </h1>
             </div>
@@ -59,7 +59,7 @@ export default function ServiceHeroSection({
             </div>
             
             <div>
-              <p className={`${theme.fontSize.lg} text-gray-600 leading-relaxed`}>
+              <p className={`fpl-hero-support ${theme.fontSize.lg} text-gray-600 leading-relaxed`}>
                 {description}
               </p>
             </div>

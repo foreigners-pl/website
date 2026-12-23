@@ -28,7 +28,7 @@ export default function HeroSection() {
         <div className="grid grid-cols-1 gap-y-6 lg:grid-cols-2 lg:grid-rows-[auto_auto_auto_1fr] lg:gap-x-12 items-start">
           <div className="lg:col-start-1 lg:row-start-1">
             <h1
-              className="font-display text-hero-display text-gray-900"
+              className="fpl-hero-headline font-display text-hero-display text-gray-900"
               style={{ fontFamily: "'Fraunces'", fontWeight: 400 }}
             >
               {heroContent.title.line1}<br />
@@ -50,7 +50,7 @@ export default function HeroSection() {
           </div>
 
           <div className="lg:col-start-1 lg:row-start-3">
-            <p className="text-body-large text-gray-600">
+            <p className="fpl-hero-support text-body-large text-gray-600">
               {heroContent.description}
             </p>
           </div>

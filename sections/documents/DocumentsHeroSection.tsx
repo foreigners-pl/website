@@ -43,7 +43,7 @@ export default function DocumentsHeroSection() {
           {/* Left Column - Title and Rotating Tagline */}
           <div className="space-y-6 lg:pr-8">
             <div>
-              <h1 className={`${theme.fontSize['4xl']} md:${theme.fontSize['5xl']} ${theme.fontWeight.bold} text-gray-900`}>
+              <h1 className={`fpl-hero-headline ${theme.fontSize['4xl']} md:${theme.fontSize['5xl']} ${theme.fontWeight.bold} text-gray-900`}>
                 Documents to download
               </h1>
             </div>

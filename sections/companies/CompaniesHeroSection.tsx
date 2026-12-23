@@ -27,7 +27,7 @@ export default function CompaniesHeroSection() {
       <Container className="relative z-10">
         <div className="text-center max-w-4xl mx-auto">
           <div>
-            <h1 className={`${theme.fontSize['5xl']} md:${theme.fontSize['6xl']} ${theme.fontWeight.bold} text-gray-900 mb-4`}>
+            <h1 className={`fpl-hero-headline ${theme.fontSize['5xl']} md:${theme.fontSize['6xl']} ${theme.fontWeight.bold} text-gray-900 mb-4`}>
               {companiesContent.hero.title}
             </h1>
           </div>
@@ -39,7 +39,7 @@ export default function CompaniesHeroSection() {
           </div>
           
           <div>
-            <p className={`${theme.fontSize.lg} text-gray-600 mb-8 max-w-3xl mx-auto`}>
+            <p className={`fpl-hero-support ${theme.fontSize.lg} text-gray-600 mb-8 max-w-3xl mx-auto`}>
               {companiesContent.hero.description}
             </p>
           </div>
