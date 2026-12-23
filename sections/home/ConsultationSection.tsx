@@ -42,7 +42,7 @@ export default function ConsultationSection() {
           <ScaleIn delay={0.3}>
             <div className="lg:-my-16">
               <LeadForm 
-                title="General Consultation" 
+                title="Send an initial enquiry"
                 source="home-consultation"
               />
             </div>

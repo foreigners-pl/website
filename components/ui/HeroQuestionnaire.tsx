@@ -421,7 +421,7 @@ export default function HeroQuestionnaire({ headingLevel = 3 }: { headingLevel?:
           <StepHeading className="text-base font-semibold text-gray-900 mb-2">What can we help you with?</StepHeading>
           <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary/8 border border-primary/20 text-primary text-xs font-semibold mb-4">
             <svg viewBox="0 0 24 24" fill="currentColor" className="w-3 h-3"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-            Contact us within 30 seconds
+            Free initial enquiry
           </span>
           <div className="space-y-2">
             {SERVICES.map((s, i) => (
@@ -445,7 +445,7 @@ export default function HeroQuestionnaire({ headingLevel = 3 }: { headingLevel?:
           </StepHeading>
           <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary/8 border border-primary/20 text-primary text-xs font-semibold mb-4">
             <svg viewBox="0 0 24 24" fill="currentColor" className="w-3 h-3"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-            Contact us within 30 seconds
+            Free initial enquiry
           </span>
           {state.service === 'immigration' && (
             <p className="text-xs text-gray-600 mb-2">Scroll to see all immigration services.</p>
@@ -465,7 +465,7 @@ export default function HeroQuestionnaire({ headingLevel = 3 }: { headingLevel?:
           <StepHeading className="text-base font-semibold text-gray-900 mb-2">Are you currently in Poland?</StepHeading>
           <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary/8 border border-primary/20 text-primary text-xs font-semibold mb-4">
             <svg viewBox="0 0 24 24" fill="currentColor" className="w-3 h-3"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-            Contact us within 30 seconds
+            Free initial enquiry
           </span>
           <div className="space-y-2">
             {LOCATION_OPTIONS.map((s, i) => (
@@ -482,7 +482,7 @@ export default function HeroQuestionnaire({ headingLevel = 3 }: { headingLevel?:
           <StepHeading className="text-base font-semibold text-gray-900 mb-2">Where are you in the process?</StepHeading>
           <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary/8 border border-primary/20 text-primary text-xs font-semibold mb-4">
             <svg viewBox="0 0 24 24" fill="currentColor" className="w-3 h-3"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-            Contact us within 30 seconds
+            Free initial enquiry
           </span>
           <div className="space-y-2">
             {PROCESS_STATUS_OPTIONS.map((s, i) => (
@@ -499,7 +499,7 @@ export default function HeroQuestionnaire({ headingLevel = 3 }: { headingLevel?:
           <StepHeading className="text-base font-semibold text-gray-900 mb-2">How soon do you need us to get started?</StepHeading>
           <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary/8 border border-primary/20 text-primary text-xs font-semibold mb-4">
             <svg viewBox="0 0 24 24" fill="currentColor" className="w-3 h-3"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-            Contact us within 30 seconds
+            Free initial enquiry
           </span>
           <div className="space-y-2">
             {TIMELINE_OPTIONS.map((s, i) => (
@@ -516,7 +516,7 @@ export default function HeroQuestionnaire({ headingLevel = 3 }: { headingLevel?:
           <StepHeading className="text-base font-semibold text-gray-900 mb-2">Almost done — let's talk.</StepHeading>
           <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary/8 border border-primary/20 text-primary text-xs font-semibold mb-4">
             <svg viewBox="0 0 24 24" fill="currentColor" className="w-3 h-3"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-            Contact us within 30 seconds
+            Free enquiry; legal consultations are paid
           </span>
 
           {/* Summary */}

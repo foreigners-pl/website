@@ -114,11 +114,11 @@ export default function LeadForm({
             </h3>
 
             <p className={`${theme.fontSize.base} text-gray-700 mb-6`}>
-              We usually respond within an hour
+              Our team will respond subject to availability.
             </p>
 
             <p className={`${theme.fontSize.base} text-gray-700 mb-4`}>
-              Or get an instant response - message us:
+              You can also message us on WhatsApp:
             </p>
 
             <a
@@ -253,7 +253,7 @@ export default function LeadForm({
               </Button>
               
               <p className={`text-center ${theme.fontSize.xs} text-gray-600`}>
-                for a Free Consultation
+                Initial enquiries are free. Legal consultations are paid separately.
               </p>
             </form>
           </>

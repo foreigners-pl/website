@@ -1,8 +1,8 @@
 ﻿// Consultation Section Content
 
 export const consultationContent = {
-  heading: 'Free Chat Consultation',
-  description: 'Have a free consultation and figure out exactly what you need, how the process works, and how much it costs. We don\'t keep our customers waiting - get your free consultation in less than an hour.',
+  heading: 'Free initial enquiry',
+  description: 'Start with a free WhatsApp enquiry about our services. Legal consultations are separate, paid appointments. The fee and scope are agreed before booking, and responses are subject to availability.',
   form: {
     fullNameLabel: 'Full Name',
     fullNamePlaceholder: 'Enter your full name',

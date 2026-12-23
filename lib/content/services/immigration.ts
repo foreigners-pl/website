@@ -73,7 +73,7 @@ export const immigrationContent = {
       },
       {
         question: 'General Consultation',
-        answer: 'Not sure where to start or what type of immigration support you need? A general consultation is the best first step. Whether you\'re new to Poland, facing document issues, or planning a move with your family or job offer, we\'ll help you understand your options and the next steps based on your situation.\n\nDuring the consultation, we review your case, answer your questions, and guide you toward the right services - from residence permits and visas to legal documents or family-related procedures. It\'s a personalized, one-on-one session to make the immigration process easier and less stressful.',
+        answer: 'Not sure where to start or what type of immigration support you need? You can send a free initial WhatsApp enquiry. A legal consultation is a separate paid appointment, with the fee and scope agreed before booking. Responses depend on availability. Whether you\'re new to Poland, facing document issues, or planning a move with your family or job offer, we\'ll help you understand your options and the next steps based on your situation.\n\nDuring the consultation, we review your case, answer your questions, and guide you toward the right services - from residence permits and visas to legal documents or family-related procedures. It\'s a personalized, one-on-one session to make the immigration process easier and less stressful.',
       },
     ],
   },
