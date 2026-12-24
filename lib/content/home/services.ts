@@ -16,9 +16,9 @@ export const servicesContent = {
       link: '/services/driving',
     },
     {
-      title: 'Language',
-      subtitle: 'Communicate effectively in Polish',
-      description: 'Polish language courses and translation services for all your documents. From beginner to advanced levels, we help you integrate into Polish society.',
+      title: 'Translation & Interpretation',
+      subtitle: 'Accurate communication when it matters',
+      description: 'Sworn translations for official documents, remote language assistance and court interpretation. Communicate clearly with Polish offices and institutions.',
       link: '/services/language',
     },
     {

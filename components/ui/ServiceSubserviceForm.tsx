@@ -129,7 +129,7 @@ const TIMELINE_OPTIONS: Option[] = [
 const SERVICE_LABELS: Record<string, string> = {
   immigration: 'Immigration',
   driving: 'Driving',
-  language: 'Language',
+  language: 'Translation & Interpretation',
   business: 'Business',
   studies: 'Studies',
 };

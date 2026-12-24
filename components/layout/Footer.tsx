@@ -12,7 +12,7 @@ export default function Footer() {
     { href: '/services/immigration', label: 'Immigration' },
     { href: '/services/driving', label: 'Driving' },
     { href: '/services/business', label: 'Business' },
-    { href: '/services/language', label: 'Language' },
+    { href: '/services/language', label: 'Translation & Interpretation' },
     { href: '/services/studies', label: 'Studies' },
     { href: '/companies', label: 'For Companies' },
   ];
