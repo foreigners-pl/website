@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { SERVICE_CATEGORY_LABELS } from '@/lib/content/shared/service-categories';
 import Section from '@/components/layout/Section';
 import Container from '@/components/layout/Container';
 import { Button } from '@/components/ui/buttons';
@@ -49,7 +50,7 @@ export default function OtherServicesSection({ heading, ctaButton, alternativeTe
                   href={`/services/${category.toLowerCase()}`}
                   className={`${theme.fontSize.lg} ${theme.fontWeight.medium} text-primary relative group transition-all`}
                 >
-                  {category}
+                  {SERVICE_CATEGORY_LABELS[category.toLowerCase()] ?? category}
                   <span className="absolute left-0 right-0 bottom-0 h-0.5 bg-primary scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></span>
                 </Link>
               ))}

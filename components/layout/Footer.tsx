@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { SERVICE_CATEGORY_LABELS } from '@/lib/content/shared/service-categories';
 import { theme } from '@/lib/theme';
 import { SocialIcon } from '@/components/ui/icons';
 import Logo from '@/components/ui/Logo';
@@ -9,11 +10,11 @@ export default function Footer() {
 
   const serviceLinks = [
     { href: '/', label: 'Home' },
-    { href: '/services/immigration', label: 'Immigration' },
-    { href: '/services/driving', label: 'Driving' },
-    { href: '/services/business', label: 'Business' },
-    { href: '/services/language', label: 'Language' },
-    { href: '/services/studies', label: 'Studies' },
+    { href: '/services/immigration', label: SERVICE_CATEGORY_LABELS.immigration },
+    { href: '/services/driving', label: SERVICE_CATEGORY_LABELS.driving },
+    { href: '/services/business', label: SERVICE_CATEGORY_LABELS.business },
+    { href: '/services/language', label: SERVICE_CATEGORY_LABELS.language },
+    { href: '/services/studies', label: SERVICE_CATEGORY_LABELS.studies },
     { href: '/companies', label: 'For Companies' },
   ];
 

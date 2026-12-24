@@ -1,4 +1,5 @@
 'use client';
+import { SERVICE_CATEGORY_LABELS } from '@/lib/content/shared/service-categories';
 import { useState, useRef, useEffect, useLayoutEffect } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { EnquiryTouchFeedback } from './EnquiryTouchFeedback';
@@ -8,7 +9,7 @@ interface Option { id: string; label: string; sublabel?: string; icon: React.Rea
 const SERVICES: Option[] = [
   {
     id: 'immigration',
-    label: 'Residence, visa & citizenship',
+    label: SERVICE_CATEGORY_LABELS.immigration,
     sublabel: 'TRC / Karta Pobytu, PRC, visa',
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} className="w-5 h-5">
@@ -18,7 +19,7 @@ const SERVICES: Option[] = [
   },
   {
     id: 'driving',
-    label: 'Driving licence',
+    label: SERVICE_CATEGORY_LABELS.driving,
     sublabel: 'Exchange your foreign driving licence',
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} className="w-5 h-5">
@@ -28,7 +29,7 @@ const SERVICES: Option[] = [
   },
   {
     id: 'language',
-    label: 'Polish courses & translation',
+    label: SERVICE_CATEGORY_LABELS.language,
     sublabel: 'Polish courses, certified translation',
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} className="w-5 h-5">
@@ -38,7 +39,7 @@ const SERVICES: Option[] = [
   },
   {
     id: 'business',
-    label: 'Start or run a business',
+    label: SERVICE_CATEGORY_LABELS.business,
     sublabel: 'Company setup, accounting, consulting',
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} className="w-5 h-5">
@@ -48,7 +49,7 @@ const SERVICES: Option[] = [
   },
   {
     id: 'studies',
-    label: 'Study in Poland',
+    label: SERVICE_CATEGORY_LABELS.studies,
     sublabel: 'University admission, student visa',
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} className="w-5 h-5">
@@ -58,7 +59,7 @@ const SERVICES: Option[] = [
   },
   {
     id: 'other',
-    label: 'Something else / not sure',
+    label: SERVICE_CATEGORY_LABELS.other,
     sublabel: 'Something not listed above',
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} className="w-5 h-5">

@@ -1,3 +1,4 @@
+import { SERVICE_CATEGORY_LABELS } from '@/lib/content/shared/service-categories';
 import { pageSocialMetadata } from '@/lib/page-social-metadata';
 import { notFound } from 'next/navigation';
 import { SITE, organizationReference, jsonLd, breadcrumbs } from '@/lib/structured-data';
@@ -68,7 +69,7 @@ export default async function ServicePage({ params }: { params: Promise<{ servic
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structured) }} />
       <main>
         <ServiceHeroSection
-          title={content.hero.title}
+          title={SERVICE_CATEGORY_LABELS[service] ?? content.hero.title}
           subtitle={content.hero.subtitle}
           description={content.hero.description}
           ctaButton={content.hero.ctaButton}
@@ -118,7 +119,7 @@ export default async function ServicePage({ params }: { params: Promise<{ servic
           heading={content.otherServices.heading}
           ctaButton={content.otherServices.ctaButton}
           alternativeText={content.otherServices.alternativeText}
-          categories={content.otherServices.categories}
+          categories={Object.keys(serviceContent).filter(category => category !== service)}
         />
       </main>
     </>

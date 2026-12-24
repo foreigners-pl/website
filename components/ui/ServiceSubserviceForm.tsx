@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useCallback, useRef, useLayoutEffect, useEffect } from 'react';
+import { SERVICE_CATEGORY_LABELS } from '@/lib/content/shared/service-categories';
 import { SUB_SERVICES } from '@/lib/data/serviceOptions';
 import { MobileEnquiryDialog } from './MobileEnquiryDialog';
 import { EnquiryTouchFeedback } from './EnquiryTouchFeedback';
@@ -126,13 +127,7 @@ const TIMELINE_OPTIONS: Option[] = [
 ];
 
 // Service label mapping
-const SERVICE_LABELS: Record<string, string> = {
-  immigration: 'Immigration',
-  driving: 'Driving',
-  language: 'Language',
-  business: 'Business',
-  studies: 'Studies',
-};
+const SERVICE_LABELS = SERVICE_CATEGORY_LABELS;
 
 const STEP_CONFIG = [
   { label: 'Details' },
@@ -364,7 +359,7 @@ export default function ServiceSubserviceForm({ service, title }: ServiceSubserv
 
   const compact = (
     <div ref={returnRoot} className="fpl-enquiry sm:hidden rounded-2xl border border-gray-100 bg-white p-4 shadow-xl">
-      <h3 className="mb-2 text-base font-semibold text-navy">How can we help with {SERVICE_LABELS[service] || service}?</h3>
+      <h3 className="mb-2 text-base font-semibold text-navy">What can we help you with?</h3>
       <p className="mb-3 text-xs font-semibold text-primary">Free initial enquiry</p>
       <button type="button" onClick={openMobile} className="min-h-12 w-full rounded-xl bg-navy px-4 py-3 text-sm font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">{step > 1 || submitted || preparation.stage !== 'idle' ? 'Continue your enquiry' : 'Choose a service'}</button>
     </div>
