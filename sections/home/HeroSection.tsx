@@ -2,7 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import Container from '@/components/layout/Container';
 import { heroContent } from '@/lib/content';
-import HeroQuestionnaire from '@/components/ui/HeroQuestionnaire';
+import HomeEnquiry from '@/components/ui/HomeEnquiry';
 import CountUp from '@/components/ui/animated/CountUp';
 import { CLIENT_COUNT } from '@/lib/content/shared/client-stats';
 import { GOOGLE_RATING, GOOGLE_REVIEW_COUNT, GOOGLE_REVIEWS_URL } from '@/lib/content/shared/google-reviews';
@@ -120,7 +120,7 @@ export default function HeroSection() {
 
           <div id="consultation" className="scroll-mt-24">
             <div id="individual-enquiry" tabIndex={-1} className="relative mx-auto w-full max-w-md focus-visible:outline-2 focus-visible:outline-navy">
-              <HeroQuestionnaire enquiryNavigation={<EnquiryNavigation />} reviewBeforeWhatsApp />
+              <HomeEnquiry enquiryNavigation={<EnquiryNavigation />} />
             </div>
           </div>
         </div>
