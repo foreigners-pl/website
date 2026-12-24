@@ -47,9 +47,9 @@ export default function HeroSection() {
               <span>Warsaw &amp; Katowice</span>
             </p>
 
-            <div className="fpl-hero-support mt-5 hidden max-w-xl lg:block">
-              <p className="text-body-large leading-relaxed text-gray-700">{intro}</p>
-              {disclosure && <p className="mt-2 text-sm leading-relaxed text-gray-700">{disclosure}</p>}
+            <div className="fpl-hero-support mt-3 max-w-xl lg:mt-5">
+              <p className="text-sm leading-relaxed text-gray-700 lg:text-body-large">{intro}</p>
+              {disclosure && <p className="mt-1.5 text-xs leading-relaxed text-gray-700 lg:mt-2 lg:text-sm">{disclosure}</p>}
             </div>
 
             <ul aria-label="Foreigners.pl at a glance" className="mt-7 hidden grid-cols-3 divide-x divide-[#E2E8F0] border-y border-[#E2E8F0] py-4 lg:grid">
