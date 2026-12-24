@@ -6,7 +6,7 @@ export const heroContent = {
     line1: 'Your trusted',
     line2: 'Partner in Poland',
   },
-  description: 'Residence cards (Karta Pobytu), visas and legal assistance in Poland. Initial WhatsApp enquiries are free. Legal consultations are paid, with the fee and scope agreed before booking. Responses depend on availability.',
+  description: 'Your one-stop shop for residence cards (Karta Pobytu), visas and legal assistance in Poland.',
   buttons: {
     primary: 'Free initial enquiry',
     secondary: 'Our Services',

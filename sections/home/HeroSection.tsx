@@ -12,10 +12,6 @@ import { GOOGLE_RATING, GOOGLE_REVIEW_COUNT, GOOGLE_REVIEWS_URL } from '@/lib/co
 const journey = ['Pick your service', 'Quick WhatsApp check', 'We handle the office'];
 
 export default function HeroSection() {
-  const disclosureStart = heroContent.description.indexOf(' Initial WhatsApp');
-  const intro = disclosureStart < 0 ? heroContent.description : heroContent.description.slice(0, disclosureStart);
-  const disclosure = disclosureStart < 0 ? '' : heroContent.description.slice(disclosureStart + 1);
-
   return (
     <section className="relative overflow-hidden bg-[#f7f7f7] py-5 sm:py-12 xl:py-14">
       <div className="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
@@ -48,8 +44,7 @@ export default function HeroSection() {
             </p>
 
             <div className="fpl-hero-support mt-3 max-w-xl lg:mt-5">
-              <p className="text-sm leading-relaxed text-gray-700 lg:text-body-large">{intro}</p>
-              {disclosure && <p className="mt-1.5 text-xs leading-relaxed text-gray-700 lg:mt-2 lg:text-sm">{disclosure}</p>}
+              <p className="text-sm leading-relaxed text-gray-700 lg:text-body-large">{heroContent.description}</p>
             </div>
 
             <ul aria-label="Foreigners.pl at a glance" className="mt-7 hidden grid-cols-3 divide-x divide-[#E2E8F0] border-y border-[#E2E8F0] py-4 lg:grid">
