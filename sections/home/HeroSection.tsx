@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import Container from '@/components/layout/Container';
 import EnquiryNavigation from '@/components/ui/EnquiryNavigation';
+import ChristmasAccent from '@/components/ui/ChristmasAccent';
 import { heroContent } from '@/lib/content';
 import HeroQuestionnaire from '@/components/ui/HeroQuestionnaire';
 import CountUp from '@/components/ui/animated/CountUp';
@@ -106,6 +107,7 @@ export default function HeroSection() {
           <div id="consultation" className="scroll-mt-24">
             <div id="individual-enquiry" tabIndex={-1} className="relative mx-auto w-full max-w-md focus-visible:outline-2 focus-visible:outline-navy">
               <HeroQuestionnaire enquiryNavigation={<EnquiryNavigation />} reviewBeforeWhatsApp />
+              <ChristmasAccent variant="card" />
             </div>
           </div>
         </div>

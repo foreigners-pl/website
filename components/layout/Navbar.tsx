@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/buttons';
 import { useMobileMenu, useScrollPosition } from '@/hooks';
 import { navContent } from '@/lib/content';
 import Logo from '@/components/ui/Logo';
+import ChristmasAccent from '@/components/ui/ChristmasAccent';
 
 const CONTACT_URL = "/contact";
 const PREFETCH_HREFS = ['/contact', '/companies', '/faq', '/blog', '/services/immigration', '/services/driving', '/services/language', '/services/business', '/services/studies', '/documents'];
@@ -81,8 +82,9 @@ export default function Navbar() {
           <div className="flex justify-between items-center h-16">
             {/* Logo */}
             <div>
-              <Link href="/" className="flex items-center">
+              <Link href="/" className="relative flex items-center">
                 <Logo className="h-8 w-auto sm:h-9 md:h-10 hover:opacity-80 transition-opacity" />
+                <ChristmasAccent variant="logo" />
               </Link>
             </div>
 
