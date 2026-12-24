@@ -343,6 +343,7 @@ export default function HomeEnquiry({enquiryNavigation}: {enquiryNavigation?: Re
     finally{emailLock.current=false;setSending(false);}
   }
   const countryOptions = current?.kind==='country' ? getCountries().filter(c=>c.label.toLowerCase().includes(countryQuery.toLowerCase().trim())) : [];
+  const visibleCountries = countryQuery.trim() ? countryOptions : countryOptions.slice(0,12);
   const badge=<span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary/8 border border-primary/20 text-primary text-xs font-semibold mb-4"><svg viewBox="0 0 24 24" fill="currentColor" className="w-3 h-3" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>Free initial enquiry</span>;
   return (
     <EnquiryTouchFeedback>
@@ -352,7 +353,7 @@ export default function HomeEnquiry({enquiryNavigation}: {enquiryNavigation?: Re
           <div className="h-1 w-full bg-primary shrink-0"/>
           <div data-enquiry-scroll className={scrollClass+' '+(stage==='questions'&&index===0?'p-3 sm:p-5':'p-4 sm:p-6')}>
             {stage==='questions' ? <>
-              <EnquiryProgress current={index+1} total={Math.max(1,flow.length+1)} label={current?.label||'Service'} crumbs={crumbs} onJump={step=>goTo(step-1)} hideOnFirstStep/>
+              <EnquiryProgress current={index+1} total={service==='language'&&!answers.language?4:Math.max(1,flow.length+1)} label={current?.label||'Service'} crumbs={crumbs} onJump={step=>goTo(step-1)} hideOnFirstStep/>
               <AnimatePresence mode="wait" initial={false} custom={direction}>
                 <motion.div key={index+':'+(current?.id||'service')} className="fpl-enquiry-step" initial={reduced?false:{opacity:0,x:direction*28}} animate={{opacity:1,x:0}} transition={{duration:reduced?0:0.19,ease:[0.22,1,0.36,1]}}>
                   {pending!==null ? <div data-question-transition className="flex min-h-[300px] flex-col items-center justify-center gap-4 px-3 text-center text-sm font-semibold text-navy"><span aria-hidden="true" className="fpl-enquiry-spinner size-12 shrink-0 rounded-full border-[3px] border-primary/20 border-t-primary"/>{pending&&<span className="min-w-0 break-words">{pending}</span>}</div> : index===0 ? <>
@@ -372,8 +373,8 @@ export default function HomeEnquiry({enquiryNavigation}: {enquiryNavigation?: Re
                       <label htmlFor="home-country" className="sr-only">Search issuing country</label>
                       <input id="home-country" autoComplete="off" className={inputClass} placeholder="Search countries" value={countryQuery} onChange={e=>setCountryQuery(e.target.value)}/>
                       <OptionButton option={{id:'not-sure',label:'Not sure',icon:choiceIcon}} onClick={()=>selectAnswer({id:'not-sure',label:'Not sure'})} selected={answers.country?.id==='not-sure'}/>
-                      {countryOptions.length===0&&<p className="text-sm text-gray-600">No matches. Try a different country name.</p>}
-                      {countryOptions.map(o=><OptionButton key={o.id} option={{...o,icon:choiceIcon}} onClick={()=>selectAnswer(o)} selected={answers.country?.id===o.id}/>)}
+                      {!countryQuery.trim()&&<p className="text-xs text-gray-600">Type to find any issuing country.</p>}{countryOptions.length===0&&<p className="text-sm text-gray-600">No matches. Try a different country name.</p>}
+                      {visibleCountries.map(o=><OptionButton key={o.id} option={{...o,icon:choiceIcon}} onClick={()=>selectAnswer(o)} selected={answers.country?.id===o.id}/>)}
                     </div> : <div className="space-y-2">{current.options?.map(o=><OptionButton key={o.id} option={{...o,icon:choiceIcon}} selected={answers[current.id]?.id===o.id} onClick={()=>selectAnswer(o)}/>)}</div>}
                   </> : null}
                 </motion.div>
