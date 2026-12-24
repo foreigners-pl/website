@@ -37,12 +37,14 @@ export default function ChristmasAccent({ variant }: { variant: 'logo' | 'card' 
   if (variant === 'logo') {
     return (
       <>
-      <svg aria-hidden="true" focusable="false" viewBox="0 0 34 24"
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 3349 730"
         data-christmas-accent="logo"
-        className="pointer-events-none absolute -left-0.5 -top-[7px] z-10 h-[16px] w-[25px] select-none sm:-top-[8px] sm:h-[18px] sm:w-[28px]">
-        <path d="M4.3 17.4C5.4 10.8 8.2 4.1 14.4 3.8c5.5-.3 9.5 5.1 14.1 5.5-2.5 2.4-4.6 4.7-7.2 6.6l-11.9 4.4Z" fill="#b6202c" stroke="#8e1720" strokeWidth=".8" strokeLinejoin="round"/>
+        className="pointer-events-none absolute inset-0 z-10 h-full w-full overflow-visible select-none">
+        <g transform="translate(45 194) rotate(-32) translate(-45 -194) translate(-190 5) scale(11.4) rotate(-25 17 15) translate(34 0) scale(-1 1)">
+        <path d="M4.3 17.4C5.4 10.8 8.2 4.1 14.4 3.8c5.5-.3 9.5 5.1 14.1 5.5-2.5 2.4-4.6 4.7-7.2 6.6l-11.9 4.4Z" fill="#8B1E2D" stroke="#651521" strokeWidth=".8" strokeLinejoin="round"/>
         <path d="M4.6 16.8c5.8.9 11.7.1 16.3-2.4 1.3-.7 2.7 1 2.3 2.3-1.3 3.6-11.9 5.9-17.8 5.1-2.9-.4-3.4-5.4-.8-5Z" fill="#fff" stroke="#d3dce5" strokeWidth=".8"/>
         <circle cx="29" cy="9.5" r="3.6" fill="#fff" stroke="#d3dce5" strokeWidth=".8"/>
+        </g>
       </svg>
       <SnowFlurry variant="logo" />
       </>
