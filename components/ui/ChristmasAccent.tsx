@@ -16,11 +16,11 @@ function SnowFlurry({ variant }: { variant: 'logo' | 'card' }) {
 }
 
 
-// Temporary, purely decorative accents. Automatically disappear on 2 January,
+// Temporary, purely decorative accents. Automatically disappear on 5 January,
 // Poland time, without a future deployment. Rendering is absolute and never
 // changes the logo size, card dimensions, or the form's interactive area.
 const START = Date.parse('2026-12-24T00:00:00+01:00');
-const END = Date.parse('2027-01-02T00:00:00+01:00');
+const END = Date.parse('2027-01-05T00:00:00+01:00');
 
 export default function ChristmasAccent({ variant }: { variant: 'logo' | 'card' }) {
   const [visible, setVisible] = useState(false);
