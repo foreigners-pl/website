@@ -20,5 +20,5 @@ export const navContent = {
     { label: 'Documents', href: '/documents', italic: false },
     { label: 'Blog', href: '/blog', italic: false },
   ],
-  whatsappButton: 'WhatsApp',
+  contactButton: 'Contact Us',
 } as const;

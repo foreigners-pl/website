@@ -30,7 +30,7 @@ const SERVICES: Option[] = [
   {
     id: 'language',
     label: SERVICE_CATEGORY_LABELS.language,
-    sublabel: 'Polish courses, certified translation',
+    sublabel: 'Sworn translation, interpreting & remote assistance',
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} className="w-5 h-5">
         <path strokeLinecap="round" strokeLinejoin="round" d="M10.5 21l5.25-11.25L21 21m-9-3h7.5M3 5.621a48.474 48.474 0 016-.371m0 0c1.12 0 2.233.038 3.334.114M9 5.25V3m3.334 2.364C11.176 10.658 7.69 15.08 3 17.502m9.334-12.138c.896.061 1.785.147 2.666.257m-4.589 8.495a18.023 18.023 0 01-3.827-5.802" />
@@ -152,11 +152,9 @@ const q = {
   country: {id:'country', title:'Which country issued your driving licence?', label:'Issuing country', kind:'country'} as Question,
   valid: make('valid','Is your driving licence still valid?','Licence validity',yesNo),
   residence: make('residence','Are you legally residing in Poland?','Legal residence in Poland',yesNo),
-  language: make('language','What do you need?','Language service',[['course','Polish course'],['translation','Translation']]),
-  level: make('level','What is your current Polish level?','Polish level',[['beginner','Complete beginner'],['a1-a2','A1–A2'],['b1-b2','B1–B2'],['c1','C1 or above']]),
-  format: make('format','How would you like to study?','Course format',[['online','Online'],['in-person','In person'],['either','Either']]),
+  language: make('language','What do you need?','Language service',[['translation','Sworn translation'],['remote-assistance','Remote language assistance'],['court-interpretation','Court interpretation']]),
   document: make('document','What type of document needs translating?','Document type',[['civil','Civil documents'],['education','Education documents'],['legal','Legal documents'],['licence','Driving licence'],['other','Other']]),
-  deadline: make('deadline','When do you need the translation?','Translation deadline',[['48h','Within 48 hours'],['week','Within a week'],['later','Later']]),
+  deadline: make('deadline','When do you need the service?','Service deadline',[['48h','Within 48 hours'],['week','Within a week'],['later','Later']]),
   business: make('business','Are you starting or running a business?','Business stage',[['new','Starting a new business'],['existing','Existing business']]),
   structure: make('structure','What type of business?','Business type',[['sole','Sole trader (JDG)'],['spzoo','Sp. z o.o.'],['other','Other']]),
   accounting: make('accounting','Do you need accounting assistance?','Accounting assistance',yesNo),
@@ -172,7 +170,7 @@ function questions(service: string, answers: Answers): Question[] {
       return [q.need,q.expiry,...(answers.need?.id === 'citizenship' ? [] : [q.reason]),...(answers.need?.id === 'refusal' ? [] : [q.letter])];
     case 'driving': return [q.country,q.valid,q.residence];
     case 'language':
-      return [q.language,...(answers.language?.id === 'course' ? [q.level,q.format] : answers.language?.id === 'translation' ? [q.document,q.deadline] : [])];
+      return [q.language,...(answers.language?.id === 'translation' ? [q.document,q.deadline] : ['remote-assistance','court-interpretation'].includes(answers.language?.id || '') ? [q.deadline] : [])];
     case 'business': return [q.business,q.structure,q.accounting];
     case 'studies': return [q.whereabouts,q.degree,q.start];
     case 'other': return [q.description,q.urgency];

@@ -2,11 +2,11 @@
 
 export const languageContent = {
   hero: {
-    title: 'Language',
-    subtitle: 'Polish courses, translations and interpretation',
-    description: 'Need help with Polish language courses, sworn translations, remote assistance, or court interpretation? Fill out the form and our specialists will be in touch with you as soon as possible.',
+    title: 'Translation & Interpretation',
+    subtitle: 'Sworn translations, remote language assistance and court interpretation',
+    description: 'Need help with sworn translations, remote language assistance or court interpretation? Fill out the form and our specialists will be in touch with you as soon as possible.',
     ctaButton: 'Our Services',
-    formTitle: 'Language Consultation',
+    formTitle: 'Translation & Interpretation Enquiry',
     formSource: 'language-service',
   },
   trust: {
@@ -20,27 +20,20 @@ export const languageContent = {
     },
   },
   qa: {
-    title: 'Language Services',
+    title: 'Translation & Interpretation Services',
     searchPlaceholder: 'Looking for something?',
     items: [
       {
         question: 'What do our language services include?',
         answer: `Our language services cover a wide range of needs for foreigners in Poland. This includes, but is not limited to:
 
-• Polish Language Courses
 • Sworn Translation
 • Remote Assistance
 • Court Interpretation
 
 We focus on providing practical help where accurate communication is essential.`,
       },
-      {
-        question: 'Polish Language Course',
-        answer: `Polish language is essential for everyday life in Poland. Knowing Polish helps with communication at work, understanding official documents, handling matters in offices, and integrating into daily and social life. It is also useful for long-term stay, professional development, and meeting requirements related to residence, employment, or citizenship applications.
 
-We assist by helping you choose the right course based on your current level and goals, whether you need basic everyday communication, workplace Polish, or more advanced language skills. We handle the organization and enrollment process, connect you with suitable instructors or schools, and guide you throughout the course selection to ensure everything is clear, practical, and tailored to your needs.`,
-      },
-      // ...existing code...
       {
         question: 'Sworn Translation',
         answer: 'Sworn translations (tłumaczenia przysięgłe) are legally certified translations required for official documents in Poland - such as birth certificates, diplomas, court documents, contracts, or immigration paperwork. They can only be done by translators registered with the Ministry of Justice.\n\nWe work with certified sworn translators in multiple languages and handle the entire process for you. Just send us your document (scan or original), and we\'ll return a legally valid translation accepted by courts, offices, and institutions across Poland.',

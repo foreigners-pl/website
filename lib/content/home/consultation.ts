@@ -24,7 +24,7 @@ export const consultationContent = {
     services: [
       { value: 'immigration', label: 'Immigration' },
       { value: 'driving', label: 'Driving License' },
-      { value: 'language', label: 'Language Courses' },
+      { value: 'language', label: 'Translation & Interpretation' },
       { value: 'business', label: 'Business Services' },
       { value: 'studies', label: 'Studies' },
       { value: 'other', label: 'Other' },

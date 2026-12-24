@@ -33,7 +33,6 @@ const faqCategories = [
  Parking Permits
 
 **Language Services**
- Polish Language Courses (A0-B1)
  Sworn Translations
  Remote Assistance
  Court Interpretation

@@ -4,7 +4,7 @@ export const footerContent = {
   serviceLinks: [
     { label: 'Immigration', href: '/services/immigration' },
     { label: 'Driving License', href: '/services/driving' },
-    { label: 'Language Courses', href: '/services/language' },
+    { label: 'Translation & Interpretation', href: '/services/language' },
     { label: 'Business Services', href: '/services/business' },
     { label: 'Studies', href: '/services/studies' },
   ],
