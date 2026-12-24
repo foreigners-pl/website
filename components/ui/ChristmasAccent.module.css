@@ -1,4 +1,4 @@
-/* A short, local snowfall over the two existing festive accents only.
+/* A gentle, continuous local snowfall over the two existing festive accents only.
    No layout, scrolling, paint-heavy effects, or pointer interception. */
 .snow {
   position: absolute;
@@ -25,19 +25,19 @@
   width: 8px;
   height: 8px;
   opacity: 0;
-  animation: festiveDrift 3.3s ease-in-out 1 both;
+  animation: festiveDrift 4.8s ease-in-out infinite both;
 }
-.flake:nth-child(1) { left: 7%; top: 4px; animation-delay: .1s; }
-.flake:nth-child(2) { left: 29%; top: 0; width: 6px; height: 6px; animation-delay: .7s; animation-duration: 3.4s; }
-.flake:nth-child(3) { left: 56%; top: 2px; animation-delay: .3s; animation-duration: 3.8s; }
-.flake:nth-child(4) { left: 73%; top: 4px; width: 6px; height: 6px; animation-delay: 1s; animation-duration: 3.5s; }
-.flake:nth-child(5) { left: 90%; top: 0; animation-delay: 1.2s; animation-duration: 3.5s; }
+.flake:nth-child(1) { left: 7%; top: 4px; animation-delay: -1.3s; }
+.flake:nth-child(2) { left: 29%; top: 0; width: 6px; height: 6px; animation-delay: -3.2s; animation-duration: 5.5s; }
+.flake:nth-child(3) { left: 56%; top: 2px; animation-delay: -2.4s; animation-duration: 4.5s; }
+.flake:nth-child(4) { left: 73%; top: 4px; width: 6px; height: 6px; animation-delay: -4s; animation-duration: 5.4s; }
+.flake:nth-child(5) { left: 90%; top: 0; animation-delay: -.5s; animation-duration: 5.1s; }
 @keyframes festiveDrift {
   0% { opacity: 0; transform: translate3d(-3px, -2px, 0) rotate(-12deg); }
   25% { opacity: .76; }
   70% { opacity: .55; }
   100% { opacity: 0; transform: translate3d(4px, 15px, 0) rotate(16deg); }
 }
-@media (prefers-reduced-motion: reduce) {
+@media print, (prefers-reduced-motion: reduce) {
   .snow { display: none; }
 }
