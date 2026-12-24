@@ -1,6 +1,20 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import styles from './ChristmasAccent.module.css';
+
+function SnowFlurry({ variant }: { variant: 'logo' | 'card' }) {
+  return (
+    <span aria-hidden="true" data-christmas-snow={variant} className={`${styles.snow} ${styles[variant]}`}>
+      {Array.from({ length: variant === 'logo' ? 3 : 5 }, (_, i) => (
+        <svg key={i} viewBox="0 0 12 12" aria-hidden="true" focusable="false" className={styles.flake}>
+          <path d="M6 1.2v9.6M1.85 3.6l8.3 4.8m0-4.8-8.3 4.8M6 1.2 4.85 2.5M6 1.2l1.15 1.3M6 10.8 4.85 9.5M6 10.8l1.15-1.3" fill="none" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round"/>
+        </svg>
+      ))}
+    </span>
+  );
+}
+
 
 // Temporary, purely decorative accents. Automatically disappear on 2 January,
 // Poland time, without a future deployment. Rendering is absolute and never
@@ -22,6 +36,7 @@ export default function ChristmasAccent({ variant }: { variant: 'logo' | 'card' 
 
   if (variant === 'logo') {
     return (
+      <>
       <svg aria-hidden="true" focusable="false" viewBox="0 0 34 24"
         data-christmas-accent="logo"
         className="pointer-events-none absolute -left-0.5 -top-[7px] z-10 h-[16px] w-[25px] select-none sm:-top-[8px] sm:h-[18px] sm:w-[28px]">
@@ -29,10 +44,13 @@ export default function ChristmasAccent({ variant }: { variant: 'logo' | 'card' 
         <path d="M4.6 16.8c5.8.9 11.7.1 16.3-2.4 1.3-.7 2.7 1 2.3 2.3-1.3 3.6-11.9 5.9-17.8 5.1-2.9-.4-3.4-5.4-.8-5Z" fill="#fff" stroke="#d3dce5" strokeWidth=".8"/>
         <circle cx="29" cy="9.5" r="3.6" fill="#fff" stroke="#d3dce5" strokeWidth=".8"/>
       </svg>
+      <SnowFlurry variant="logo" />
+      </>
     );
   }
 
   return (
+    <>
     <svg aria-hidden="true" focusable="false" viewBox="0 0 80 38"
       data-christmas-accent="card"
       className="pointer-events-none absolute -top-[13px] right-3 z-20 h-[29px] w-[61px] select-none sm:-top-[15px] sm:h-[32px] sm:w-[67px]">
@@ -53,5 +71,7 @@ export default function ChristmasAccent({ variant }: { variant: 'logo' | 'card' 
       <circle cx="26" cy="28" r="2.2" fill="#b6202c" stroke="#fff" strokeWidth=".6"/>
       <circle cx="55" cy="26" r="1.8" fill="#c6a05e"/>
     </svg>
+    <SnowFlurry variant="card" />
+    </>
   );
 }

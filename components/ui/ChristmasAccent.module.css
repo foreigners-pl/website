@@ -1,0 +1,43 @@
+/* A short, local snowfall over the two existing festive accents only.
+   No layout, scrolling, paint-heavy effects, or pointer interception. */
+.snow {
+  position: absolute;
+  z-index: 21;
+  pointer-events: none;
+  user-select: none;
+  overflow: hidden;
+  color: #7aa2bd;
+}
+.logo {
+  left: 16px;
+  top: -10px;
+  width: 72px;
+  height: 22px;
+}
+.card {
+  right: 8px;
+  top: -24px;
+  width: 152px;
+  height: 38px;
+}
+.flake {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  opacity: 0;
+  animation: festiveDrift 3.3s ease-in-out 1 both;
+}
+.flake:nth-child(1) { left: 7%; top: 4px; animation-delay: .1s; }
+.flake:nth-child(2) { left: 29%; top: 0; width: 6px; height: 6px; animation-delay: .7s; animation-duration: 3.4s; }
+.flake:nth-child(3) { left: 56%; top: 2px; animation-delay: .3s; animation-duration: 3.8s; }
+.flake:nth-child(4) { left: 73%; top: 4px; width: 6px; height: 6px; animation-delay: 1s; animation-duration: 3.5s; }
+.flake:nth-child(5) { left: 90%; top: 0; animation-delay: 1.2s; animation-duration: 3.5s; }
+@keyframes festiveDrift {
+  0% { opacity: 0; transform: translate3d(-3px, -2px, 0) rotate(-12deg); }
+  25% { opacity: .76; }
+  70% { opacity: .55; }
+  100% { opacity: 0; transform: translate3d(4px, 15px, 0) rotate(16deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .snow { display: none; }
+}
