@@ -82,8 +82,8 @@ export default function Navbar() {
           <div className="flex justify-between items-center h-16">
             {/* Logo */}
             <div>
-              <Link href="/" className="relative flex items-center">
-                <Logo className="h-8 w-auto sm:h-9 md:h-10 hover:opacity-80 transition-opacity" />
+              <Link href="/" className="relative inline-flex h-8 w-[147px] shrink-0 items-center sm:h-9 sm:w-[165px] md:h-10 md:w-[184px]">
+                <Logo className="h-8 w-[147px] sm:h-9 sm:w-[165px] md:h-10 md:w-[184px] hover:opacity-80 transition-opacity" />
                 <ChristmasAccent variant="logo" />
               </Link>
             </div>

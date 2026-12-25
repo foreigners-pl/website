@@ -37,14 +37,13 @@ export default function ChristmasAccent({ variant }: { variant: 'logo' | 'card' 
   if (variant === 'logo') {
     return (
       <>
-      <svg aria-hidden="true" focusable="false" viewBox="0 0 3349 730"
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 332.47 286.55"
+        width={15} height={13}
         data-christmas-accent="logo"
-        className="pointer-events-none absolute inset-0 z-10 h-full w-full overflow-visible select-none">
-        <g transform="translate(45 194) rotate(-32) translate(-45 -194) translate(-190 5) scale(11.4) rotate(-25 17 15) translate(34 0) scale(-1 1)">
-        <path d="M4.3 17.4C5.4 10.8 8.2 4.1 14.4 3.8c5.5-.3 9.5 5.1 14.1 5.5-2.5 2.4-4.6 4.7-7.2 6.6l-11.9 4.4Z" fill="#8B1E2D" stroke="#651521" strokeWidth=".8" strokeLinejoin="round"/>
-        <path d="M4.6 16.8c5.8.9 11.7.1 16.3-2.4 1.3-.7 2.7 1 2.3 2.3-1.3 3.6-11.9 5.9-17.8 5.1-2.9-.4-3.4-5.4-.8-5Z" fill="#fff" stroke="#d3dce5" strokeWidth=".8"/>
-        <circle cx="29" cy="9.5" r="3.6" fill="#fff" stroke="#d3dce5" strokeWidth=".8"/>
-        </g>
+        className="pointer-events-none absolute left-[-7.63px] top-[1.85px] z-10 h-[12.56px] w-[14.57px] select-none sm:left-[-8.59px] sm:top-[2.08px] sm:h-[14.13px] sm:w-[16.4px] md:left-[-9.54px] md:top-[2.31px] md:h-[15.7px] md:w-[18.22px]">
+        <path d="M276.49 51.85C206.56 21.39 125.12 6.56 83.75 63.97C46.74 114.7 73.53 186.47 48.79 232.93C87.26 223.93 122.29 218.13 156.6 205.07L272.55 118.62Z" fill="#8B1E2D" stroke="#651521" strokeWidth="9.12" strokeLinejoin="round"/>
+        <path d="M268.89 50.99C241.48 112.03 197.2 163.48 144.74 191.93C129.98 200.02 137.54 223.96 152.45 228.2C194.94 238.13 282.74 151.06 311.73 89.69C325.91 59.48 281.21 23.65 268.89 50.99Z" fill="#fff" stroke="#d3dce5" strokeWidth="9.12"/>
+        <circle cx="47.6" cy="238.95" r="41.04" fill="#fff" stroke="#d3dce5" strokeWidth="9.12"/>
       </svg>
       <SnowFlurry variant="logo" />
       </>
