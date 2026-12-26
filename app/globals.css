@@ -327,6 +327,17 @@ h3 {
   .fpl-route-progress { transition: none; }
 }
 
+/* iOS Safari auto-zooms focused fields whose computed font-size is below 16px.
+   Keep pinch-to-zoom available; only raise control text on phones, tablets,
+   and coarse-pointer devices. Unlayered so this wins over Tailwind text-sm. */
+@media (max-width: 1023px), ((hover: none) and (pointer: coarse)) {
+  input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']):not([type='hidden']):not([type='button']):not([type='submit']):not([type='reset']):not([type='image']):not([type='color']),
+  textarea,
+  select {
+    font-size: max(16px, 1rem);
+  }
+}
+
 /* Homepage hero: muted Warsaw skyline, washed to #f7f7f7 on the left and at the base. */
 .fpl-hero-skyline {
   object-position: 68% 32%;

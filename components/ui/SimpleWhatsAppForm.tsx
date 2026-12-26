@@ -140,7 +140,7 @@ export default function SimpleWhatsAppForm({
               value={name}
               onChange={(e) => { setName(e.target.value); setNameError(''); }}
               placeholder="Your full name *"
-              className={`w-full px-4 py-3 rounded-xl border text-sm bg-white text-gray-800 placeholder-gray-400 outline-none transition-colors duration-150 ${nameError ? 'border-red-400 focus:border-red-500' : 'border-gray-200 focus:border-primary'}`}
+              className={`w-full px-4 py-3 rounded-xl border text-base md:text-sm bg-white text-gray-800 placeholder-gray-400 outline-none transition-colors duration-150 ${nameError ? 'border-red-400 focus:border-red-500' : 'border-gray-200 focus:border-primary'}`}
             />
             {nameError && <p role="alert" className="text-xs text-red-500 mt-1">{nameError}</p>}
           </div>
@@ -150,7 +150,7 @@ export default function SimpleWhatsAppForm({
               value={email}
               onChange={(e) => { setEmail(e.target.value); setEmailError(''); }}
               placeholder="Your email address *"
-              className={`w-full px-4 py-3 rounded-xl border text-sm bg-white text-gray-800 placeholder-gray-400 outline-none transition-colors duration-150 ${emailError ? 'border-red-400 focus:border-red-500' : 'border-gray-200 focus:border-primary'}`}
+              className={`w-full px-4 py-3 rounded-xl border text-base md:text-sm bg-white text-gray-800 placeholder-gray-400 outline-none transition-colors duration-150 ${emailError ? 'border-red-400 focus:border-red-500' : 'border-gray-200 focus:border-primary'}`}
             />
             {emailDeliveryError && <p role="alert" className="text-xs text-red-700 mt-1">{emailDeliveryError}</p>}
               {emailError && <p role="alert" className="text-xs text-red-500 mt-1">{emailError}</p>}
@@ -161,7 +161,7 @@ export default function SimpleWhatsAppForm({
               onChange={(e) => setMessage(e.target.value)}
               placeholder="Tell us what you need help with..."
               rows={4}
-              className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm bg-white text-gray-800 placeholder-gray-400 outline-none focus:border-primary transition-colors duration-150 resize-none"
+              className="w-full px-4 py-3 rounded-xl border border-gray-200 text-base md:text-sm bg-white text-gray-800 placeholder-gray-400 outline-none focus:border-primary transition-colors duration-150 resize-none"
             />
           </div>
         </div>

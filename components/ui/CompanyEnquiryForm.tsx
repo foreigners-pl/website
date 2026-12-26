@@ -5,7 +5,7 @@ import { useRef, useState } from 'react';
 import { employeeCountOptions, companyAssistanceOptions } from '@/lib/content/company-enquiry';
 
 const empty = { name: '', company: '', location: '', employeeCount: '', assistance: '', email: '', comments: '' };
-const fieldClass = 'w-full px-4 py-3 rounded-xl border border-gray-200 bg-white text-sm text-gray-800 placeholder-gray-400 outline-none focus:border-primary';
+const fieldClass = 'w-full px-4 py-3 rounded-xl border border-gray-200 bg-white text-base md:text-sm text-gray-800 placeholder-gray-400 outline-none focus:border-primary';
 const labelClass = 'block text-xs font-semibold text-gray-700 mb-1.5';
 
 type CompanyEnquiryFormProps = { initialAssistance?: (typeof companyAssistanceOptions)[number]; locale?: 'en' | 'pl' };

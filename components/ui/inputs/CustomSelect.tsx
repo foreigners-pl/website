@@ -124,7 +124,7 @@ export default function CustomSelect({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search..."
-                className={`w-full px-3 py-2 ${theme.radius.md} border border-gray-200 outline-none focus:border-primary ${theme.fontSize.sm}`}
+                className={`w-full px-3 py-2 ${theme.radius.md} border border-gray-200 outline-none focus:border-primary text-base md:text-sm`}
                 autoFocus
               />
             </div>

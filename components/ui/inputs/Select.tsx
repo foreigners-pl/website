@@ -29,7 +29,7 @@ export default function Select({
       <select
         id={id}
         required={required}
-        className={`w-full px-4 py-3 ${theme.radius.md} border border-gray-100/50 bg-white/95 backdrop-blur-sm focus:border-primary focus:ring-2 focus:ring-primary-light outline-none ${theme.transition.default}`}
+        className={`w-full px-4 py-3 ${theme.radius.md} border border-gray-100/50 bg-white/95 backdrop-blur-sm focus:border-primary focus:ring-2 focus:ring-primary-light outline-none text-base md:text-[15px] ${theme.transition.default}`}
         value={value}
         onChange={onChange}
       >

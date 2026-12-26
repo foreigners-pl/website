@@ -420,54 +420,54 @@ export default function SignPage({ params }: { params: Promise<{ token: string }
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-medium text-gray-600 mb-1">Full name / Imię i nazwisko *</label>
-                  <input value={name} onChange={e => setName(e.target.value)} className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 outline-none focus:border-primary" />
+                  <input value={name} onChange={e => setName(e.target.value)} className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-base md:text-sm text-gray-900 outline-none focus:border-primary" />
                 </div>
                 <div>
                   <label className="block text-xs font-medium text-gray-600 mb-1">Email *</label>
-                  <input type="email" value={email} onChange={e => setEmail(e.target.value)} className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 outline-none focus:border-primary" />
+                  <input type="email" value={email} onChange={e => setEmail(e.target.value)} className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-base md:text-sm text-gray-900 outline-none focus:border-primary" />
                 </div>
                 {generated ? (
                   <>
                     <div>
                       <label className="block text-xs font-medium text-gray-600 mb-1">Date of birth / Data urodzenia *</label>
-                      <input type="date" value={birthDate} onChange={e => setBirthDate(e.target.value)} className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 outline-none focus:border-primary" />
+                      <input type="date" value={birthDate} onChange={e => setBirthDate(e.target.value)} className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-base md:text-sm text-gray-900 outline-none focus:border-primary" />
                     </div>
                     <div>
                       <label className="block text-xs font-medium text-gray-600 mb-1">Nationality / Obywatelstwo *</label>
-                      <input value={nationality} onChange={e => setNationality(e.target.value)} className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 outline-none focus:border-primary" />
+                      <input value={nationality} onChange={e => setNationality(e.target.value)} className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-base md:text-sm text-gray-900 outline-none focus:border-primary" />
                     </div>
                     <div className="md:col-span-2">
                       <label className="block text-xs font-medium text-gray-600 mb-1">Address / Adres *</label>
-                      <input value={address} onChange={e => setAddress(e.target.value)} className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 outline-none focus:border-primary" />
+                      <input value={address} onChange={e => setAddress(e.target.value)} className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-base md:text-sm text-gray-900 outline-none focus:border-primary" />
                     </div>
                     {usesField('purpose_of_residence') && (
                       <div>
                         <label className="block text-xs font-medium text-gray-600 mb-1">Purpose / Cel *</label>
-                        <input value={purposeOfResidence} onChange={e => setPurposeOfResidence(e.target.value)} className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 outline-none focus:border-primary" />
+                        <input value={purposeOfResidence} onChange={e => setPurposeOfResidence(e.target.value)} className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-base md:text-sm text-gray-900 outline-none focus:border-primary" />
                       </div>
                     )}
                     {usesField('selected_package') && (
                       <div>
                         <label className="block text-xs font-medium text-gray-600 mb-1">Selected package / Wybrany pakiet *</label>
-                        <input value={selectedPackage} onChange={e => setSelectedPackage(e.target.value)} className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 outline-none focus:border-primary" />
+                        <input value={selectedPackage} onChange={e => setSelectedPackage(e.target.value)} className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-base md:text-sm text-gray-900 outline-none focus:border-primary" />
                       </div>
                     )}
                     {usesField('city') && (
                       <div>
                         <label className="block text-xs font-medium text-gray-600 mb-1">City / Miasto</label>
-                        <input value={city} onChange={e => setCity(e.target.value)} className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 outline-none focus:border-primary" />
+                        <input value={city} onChange={e => setCity(e.target.value)} className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-base md:text-sm text-gray-900 outline-none focus:border-primary" />
                       </div>
                     )}
                     {usesField('case_number') && (
                       <div>
                         <label className="block text-xs font-medium text-gray-600 mb-1">Case number / Numer sprawy</label>
-                        <input value={caseNumber} onChange={e => setCaseNumber(e.target.value)} className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 outline-none focus:border-primary" />
+                        <input value={caseNumber} onChange={e => setCaseNumber(e.target.value)} className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-base md:text-sm text-gray-900 outline-none focus:border-primary" />
                       </div>
                     )}
                     {usesField('authority') && (
                       <div>
                         <label className="block text-xs font-medium text-gray-600 mb-1">Authority / Organ</label>
-                        <input value={authority} onChange={e => setAuthority(e.target.value)} className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 outline-none focus:border-primary" />
+                        <input value={authority} onChange={e => setAuthority(e.target.value)} className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-base md:text-sm text-gray-900 outline-none focus:border-primary" />
                       </div>
                     )}
                   </>
@@ -475,11 +475,11 @@ export default function SignPage({ params }: { params: Promise<{ token: string }
                   <>
                     <div>
                       <label className="block text-xs font-medium text-gray-600 mb-1">PESEL (optional / opcjonalnie)</label>
-                      <input value={pesel} onChange={e => setPesel(e.target.value)} className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 outline-none focus:border-primary" />
+                      <input value={pesel} onChange={e => setPesel(e.target.value)} className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-base md:text-sm text-gray-900 outline-none focus:border-primary" />
                     </div>
                     <div>
                       <label className="block text-xs font-medium text-gray-600 mb-1">ID / passport no. / Nr dokumentu (optional)</label>
-                      <input value={idNumber} onChange={e => setIdNumber(e.target.value)} className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 outline-none focus:border-primary" />
+                      <input value={idNumber} onChange={e => setIdNumber(e.target.value)} className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-base md:text-sm text-gray-900 outline-none focus:border-primary" />
                     </div>
                   </>
                 )}
