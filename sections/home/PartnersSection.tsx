@@ -1,7 +1,6 @@
 import Section from '@/components/layout/Section';
 import Container from '@/components/layout/Container';
 import { HomeReveal } from '@/components/ui/animated/HomeReveal';
-import { theme } from '@/lib/theme';
 import PartnerLogo from '@/components/ui/PartnerLogo';
 
 const partners = [
@@ -27,9 +26,41 @@ const partners = [
   }
 ];
 
+// Repeat the 4-partner set so each marquee half stays wider than ultrawide viewports.
+const HALF_COPIES = 3;
+const marqueeHalf = Array.from({ length: HALF_COPIES }, () => partners).flat();
+
+function MarqueeGroup({ duplicate = false }: { duplicate?: boolean }) {
+  return (
+    <div
+      className="partners-marquee-group"
+      aria-hidden={duplicate || undefined}
+    >
+      {marqueeHalf.map((partner, index) => {
+        const isDuplicate = duplicate || index >= partners.length;
+        return (
+          <div
+            key={`${duplicate ? 'dup' : 'set'}-${partner.name}-${index}`}
+            className="partners-marquee-item"
+            aria-hidden={isDuplicate || undefined}
+          >
+            <PartnerLogo
+              name={partner.name}
+              logo={partner.logo}
+              url={partner.url}
+              tabIndex={isDuplicate ? -1 : undefined}
+              decorative={isDuplicate}
+            />
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
 export default function PartnersSection() {
   return (
-    <Section id="partners" className="bg-[#f7f7f7]">
+    <Section id="partners" className="bg-[#f7f7f7] overflow-x-clip">
       <Container>
         <HomeReveal>
           <div className="text-left mb-12">
@@ -42,8 +73,19 @@ export default function PartnersSection() {
             </p>
           </div>
         </HomeReveal>
+      </Container>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12 items-center">
+      <HomeReveal>
+        <div className="partners-marquee" role="region" aria-label="Partner organizations">
+          <div className="partners-marquee-track">
+            <MarqueeGroup />
+            <MarqueeGroup duplicate />
+          </div>
+        </div>
+      </HomeReveal>
+
+      <Container>
+        <div className="partners-static grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12 items-center">
           {partners.map((partner, index) => (
             <HomeReveal key={partner.name} order={index % 4}>
               <PartnerLogo

@@ -383,3 +383,109 @@ h3 {
 @media (prefers-reduced-motion: no-preference) {
   .fpl-map-loading { animation: fpl-map-loading 1.15s ease-in-out infinite; }
 }
+
+/* Partners marquee: continuous left-to-right loop, Appetize-like unhurried pace. */
+.partners-marquee {
+  display: none;
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.partners-marquee::before,
+.partners-marquee::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: clamp(3rem, 8vw, 7.5rem);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.partners-marquee::before {
+  left: 0;
+  background: linear-gradient(to right, #f7f7f7 0%, rgba(247, 247, 247, 0.92) 28%, rgba(247, 247, 247, 0) 100%);
+}
+
+.partners-marquee::after {
+  right: 0;
+  background: linear-gradient(to left, #f7f7f7 0%, rgba(247, 247, 247, 0.92) 28%, rgba(247, 247, 247, 0) 100%);
+}
+
+.partners-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.partners-marquee-group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 2.5rem;
+  padding-right: 2.5rem;
+}
+
+.partners-marquee-item {
+  flex: 0 0 auto;
+  width: 10.5rem;
+}
+
+@media (min-width: 640px) {
+  .partners-marquee-group {
+    gap: 3.5rem;
+    padding-right: 3.5rem;
+  }
+
+  .partners-marquee-item {
+    width: 13rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .partners-marquee-group {
+    gap: 4.5rem;
+    padding-right: 4.5rem;
+  }
+
+  .partners-marquee-item {
+    width: 15rem;
+  }
+}
+
+@keyframes fpl-partners-marquee {
+  from { transform: translate3d(-50%, 0, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .partners-marquee {
+    display: block;
+  }
+
+  .partners-static {
+    display: none;
+  }
+
+  .partners-marquee-track {
+    animation: fpl-partners-marquee 50s linear infinite;
+  }
+
+  .partners-marquee:hover .partners-marquee-track,
+  .partners-marquee:focus-within .partners-marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .partners-marquee {
+    display: none;
+  }
+
+  .partners-marquee-track {
+    animation: none;
+    transform: none;
+  }
+}
