@@ -315,9 +315,33 @@ function BackButton({ onClick, disabled = false }: { onClick: () => void; disabl
 
 // ─── Main Component ───────────────────────────────────────────────────────────
 
-export default function HeroQuestionnaire({ headingLevel = 3, enquiryNavigation, reviewBeforeWhatsApp = false }: { headingLevel?: 2 | 3; enquiryNavigation?: React.ReactNode; reviewBeforeWhatsApp?: boolean } = {}) {
+function initialQuestionnaireState(initialService?: string): State {
+  const service = SERVICES.find((option) => option.id === initialService && option.id !== 'other');
+  return service ? { ...INITIAL_STATE, service: service.id, serviceLabel: service.label, step: 2 } : { ...INITIAL_STATE };
+}
+
+export default function HeroQuestionnaire({ headingLevel = 3, enquiryNavigation, reviewBeforeWhatsApp = false, initialService }: { headingLevel?: 2 | 3; enquiryNavigation?: React.ReactNode; reviewBeforeWhatsApp?: boolean; initialService?: string } = {}) {
   const StepHeading = headingLevel === 2 ? "h2" : "h3";
-  const [state, setState] = useState<State>(INITIAL_STATE);
+  const [state, setState] = useState<State>(() => initialQuestionnaireState(initialService));
+  const fromServicePage = Boolean(initialService && SERVICES.some(option => option.id === initialService && option.id !== 'other'));
+  const startTracked = useRef(false);
+  const recordStart = useCallback((service: string) => {
+    if (fromServicePage) {
+      if (!startTracked.current) {
+        fireGA4('service_questionnaire_started', { service });
+        startTracked.current = true;
+      }
+      return;
+    }
+    fireGA4('questionnaire_started', { service });
+  }, [fromServicePage]);
+  const recordStep = useCallback((step: number, service: string, subservice: string) => {
+    if (fromServicePage) {
+      fireGA4('service_questionnaire_step', { step_number: step - 1, service, subservice });
+    } else {
+      fireGA4('questionnaire_step', { step_number: step, step_1: service, step_2: subservice });
+    }
+  }, [fromServicePage]);
   const [pendingId, setPendingId] = useState<string | null>(null);
   const [direction, setDirection] = useState<1 | -1>(1);
   const confirmTimer = useRef<number | null>(null);
@@ -398,49 +422,50 @@ export default function HeroQuestionnaire({ headingLevel = 3, enquiryNavigation,
   const selectService = useCallback((option: Option) => {
     confirmThen(option, () => {
       if (option.id === 'other') {
-        setState((s) => ({ ...s, service: option.id, serviceLabel: option.label, subservice: 'other', subserviceLabel: 'Other', step: 3 }));
+        setState((s) => ({ ...(s.service === option.id ? s : INITIAL_STATE), service: option.id, serviceLabel: option.label, subservice: 'other', subserviceLabel: 'Other', step: 3 }));
       } else {
-        setState((s) => ({ ...s, service: option.id, serviceLabel: option.label, step: 2 }));
+        setState((s) => ({ ...(s.service === option.id ? s : INITIAL_STATE), service: option.id, serviceLabel: option.label, step: 2 }));
       }
-      fireGA4('questionnaire_started', { service: option.id });
+      recordStart(option.id);
     });
-  }, [confirmThen]);
+  }, [confirmThen, recordStart]);
 
   const selectSubservice = useCallback((option: Option) => {
     confirmThen(option, () => {
-      setState((s) => ({ ...s, subservice: option.id, subserviceLabel: option.label, step: 3 }));
-      fireGA4('questionnaire_step', { step_number: 2, step_1: state.service, step_2: option.id });
+      setState((s) => ({ ...s, ...(s.subservice === option.id ? {} : { location: '', locationLabel: '', processStatus: '', processStatusLabel: '', timeline: '', timelineLabel: '' }), subservice: option.id, subserviceLabel: option.label, step: 3 }));
+      if (fromServicePage) recordStart(state.service);
+      recordStep(2, state.service, option.id);
     });
-  }, [confirmThen, state.service]);
+  }, [confirmThen, state.service, fromServicePage, recordStart, recordStep]);
 
   const selectLocation = useCallback((option: Option) => {
     confirmThen(option, () => {
-      setState((s) => ({ ...s, location: option.id, locationLabel: option.label, step: 4 }));
-      fireGA4('questionnaire_step', { step_number: 3, step_1: state.service, step_2: state.subservice });
+      setState((s) => ({ ...s, ...(s.location === option.id ? {} : { processStatus: '', processStatusLabel: '', timeline: '', timelineLabel: '' }), location: option.id, locationLabel: option.label, step: 4 }));
+      recordStep(3, state.service, state.subservice);
     });
-  }, [confirmThen, state.service, state.subservice]);
+  }, [confirmThen, state.service, state.subservice, recordStep]);
 
   const selectProcessStatus = useCallback((option: Option) => {
     confirmThen(option, () => {
-      setState((s) => ({ ...s, processStatus: option.id, processStatusLabel: option.label, step: 5 }));
-      fireGA4('questionnaire_step', { step_number: 4, step_1: state.service, step_2: state.subservice });
+      setState((s) => ({ ...s, ...(s.processStatus === option.id ? {} : { timeline: '', timelineLabel: '' }), processStatus: option.id, processStatusLabel: option.label, step: 5 }));
+      recordStep(4, state.service, state.subservice);
     });
-  }, [confirmThen, state.service, state.subservice]);
+  }, [confirmThen, state.service, state.subservice, recordStep]);
 
   const selectTimeline = useCallback((option: Option) => {
     confirmThen(option, () => {
       setState((s) => ({ ...s, timeline: option.id, timelineLabel: option.label, step: 6 }));
-      fireGA4('questionnaire_step', { step_number: 5, step_1: state.service, step_2: state.subservice });
+      recordStep(5, state.service, state.subservice);
     });
-  }, [confirmThen, state.service, state.subservice]);
+  }, [confirmThen, state.service, state.subservice, recordStep]);
 
   const showSummary = useCallback(() => {
     setReviewProgress(3);
     setReviewStage('summary');
-    fireGA4('questionnaire_summary_shown', {
+    fireGA4(fromServicePage ? 'service_questionnaire_summary_shown' : 'questionnaire_summary_shown', {
       service: state.service, subservice: state.subservice, timeline: state.timeline,
     });
-  }, [state.service, state.subservice, state.timeline]);
+  }, [state.service, state.subservice, state.timeline, fromServicePage]);
 
   useEffect(() => {
     if (reviewStage !== 'preparing') return;
@@ -566,8 +591,8 @@ export default function HeroQuestionnaire({ headingLevel = 3, enquiryNavigation,
 
   const recordWhatsAppClick = () => {
     const params = { service: state.service, subservice: state.subservice, timeline: state.timeline };
-    fireGA4('questionnaire_submitted', params);
-    fireGA4('questionnaire_whatsapp_clicked', params);
+    fireGA4(fromServicePage ? 'service_questionnaire_submitted' : 'questionnaire_submitted', params);
+    fireGA4(fromServicePage ? 'service_questionnaire_whatsapp_clicked' : 'questionnaire_whatsapp_clicked', params);
     // The existing global consent-aware WhatsApp anchor listener counts this click.
   };
 
@@ -658,7 +683,7 @@ export default function HeroQuestionnaire({ headingLevel = 3, enquiryNavigation,
             <a href={whatsAppUrl} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex min-h-11 items-center justify-center rounded-[12px] bg-[#25d366] px-4 text-sm font-bold text-navy">Open WhatsApp</a>
           )}
         <button
-          onClick={() => { setState(INITIAL_STATE); setSubmitted(false); setWhatsAppUrl(null); setName(''); setNameError(''); setEmail(''); setEmailError(''); setComments(''); setPendingId(null); }}
+          onClick={() => { setState(initialQuestionnaireState(initialService)); startTracked.current = false; setSubmitted(false); setWhatsAppUrl(null); setName(''); setNameError(''); setEmail(''); setEmailError(''); setComments(''); setPendingId(null); }}
           className="mt-6 text-xs text-gray-600 hover:text-gray-600 underline"
         >
           Start over

@@ -5,7 +5,7 @@ import Container from '@/components/layout/Container';
 import { Button } from '@/components/ui/buttons';
 import { GlassBlob } from '@/components/ui/animated';
 import { theme } from '@/lib/theme';
-import ServiceSubserviceForm from '@/components/ui/ServiceSubserviceForm';
+import HeroQuestionnaire from '@/components/ui/HeroQuestionnaire';
 
 interface ServiceHeroSectionProps {
   title: string;
@@ -68,7 +68,7 @@ export default function ServiceHeroSection({
           {/* Right Column - Service Subservice Form */}
           <div>
             <div className="w-full max-w-md mx-auto lg:mx-0 lg:ml-auto">
-              <ServiceSubserviceForm service={service} title={formTitle} />
+              <HeroQuestionnaire key={service} initialService={service} reviewBeforeWhatsApp />
             </div>
           </div>
         </div>
