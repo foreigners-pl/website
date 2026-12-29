@@ -31,7 +31,7 @@ function TrustSection() {
       </div>
 
       {/* Instagram */}
-      <div className="relative z-10 mb-24">
+      <div id="instagram-feed" className="relative z-10 mb-24">
         <InstagramSection />
       </div>
 

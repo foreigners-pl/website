@@ -1,7 +1,10 @@
 import 'server-only';
 import { TAG, toFeedPosts, type FeedPost } from './core';
+import { REVIEW_FEED } from './review-fixture';
 
 export async function getInstagramPosts(): Promise<FeedPost[]> {
+  // Preview fixture uses public, verified media and never writes to Supabase.
+  if (process.env.VERCEL_ENV === 'preview') return REVIEW_FEED;
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   if (!url || !key || (process.env.VERCEL_ENV && process.env.VERCEL_ENV !== 'production')) return [];
