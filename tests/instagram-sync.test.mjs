@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import sharp from 'sharp';
-import {authorized, graphPosts, parseGraph, preparePosts, validMedia, validPermalink, downloadImage, publishSnapshot, toFeedPosts, IMAGE_MAX} from '../lib/instagram/core.ts';
+import {authorized, graphPosts, mergeGraphPosts, parseGraph, preparePosts, validMedia, validPermalink, downloadImage, publishSnapshot, toFeedPosts, IMAGE_MAX} from '../lib/instagram/core.ts';
 const fixture = (id, type='IMAGE')=>({id,media_type:type,caption:'Mock post',permalink:'https://www.instagram.com/p/test_'+id+'/',timestamp:'2026-12-19T12:00:00Z',media_url:'https://scontent.example.cdninstagram.com/photo.jpg',thumbnail_url:'https://scontent.example.fbcdn.net/thumbnail.jpg'});
 const png=await sharp({create:{width:400,height:500,channels:3,background:'#0b1e36'}}).png().toBuffer();
 const image=()=>new Response(png,{headers:{'content-type':'image/png'}});
@@ -14,12 +14,12 @@ test('cron authentication fails closed and validates exact bearer',()=>{
 test('official Graph media request, no token in URL; carousel and video thumbnail',async()=>{
  const seen=[];
  const posts=await graphPosts('123','mock-token','v27.0',async(url,init)=>{
-  assert.equal(url.hostname,'graph.facebook.com');assert.equal(url.pathname,'/v27.0/123/media');
+  assert.equal(url.hostname,'graph.facebook.com');assert.match(url.pathname,/^\/v27\.0\/123\/(media|collaborative_media)$/);
   assert.equal(url.searchParams.get('limit'),'6');assert.equal(url.searchParams.has('access_token'),false);
   assert.equal(init.headers.Authorization,'Bearer mock-token');assert.equal(init.redirect,'error');
-  return Response.json({data:[fixture('1'),fixture('2','VIDEO'),fixture('3','CAROUSEL_ALBUM')]});
+  return Response.json({data:url.pathname.endsWith('/collaborative_media')?[]:[fixture('3','CAROUSEL_ALBUM'),fixture('2','VIDEO'),fixture('1')]});
  });
- assert.equal(posts[1].source,fixture('2').thumbnail_url);
+ assert.equal(posts.find(post=>post.id==='2').source,fixture('2').thumbnail_url);
  const result=await preparePosts(posts,async(url)=>{seen.push(url);return image()});
  assert.equal(result.length,3);assert.ok(seen.includes(fixture('2').thumbnail_url));
  for(const {row,bytes} of result){assert.ok(bytes.length<=IMAGE_MAX);assert.equal((await sharp(bytes).metadata()).format,'webp');assert.match(row.storage_path,/^posts\/[0-9]+\/[a-f0-9]{64}\.webp$/);}
@@ -46,4 +46,30 @@ test('partial download or upload cannot replace/prune current snapshot; full suc
  assert.equal(toFeedPosts(rows,'https://example.supabase.co').length,2);
  assert.equal(toFeedPosts([{...rows[0],storage_path:'../private'}],'https://example.supabase.co').length,0);
  assert.deepEqual(toFeedPosts([], 'https://example.supabase.co'),[]);
+});
+
+test('merge accepted collaborations, deduplicate IDs and shortcode, then keep six newest',async()=>{
+  const own=Array.from({length:6},(_,i)=>({...fixture(String(i+1)),timestamp:`2026-12-${String(20-i).padStart(2,'0')}T12:00:00Z`}));
+  const reel={...fixture('100','VIDEO'),permalink:'https://www.instagram.com/reel/collab_demo/',timestamp:'2026-12-28T17:08:07Z'};
+  const sameShortcode={...own[0],id:'101',permalink:own[0].permalink.replace('/p/','/reel/')};
+  const sameId={...own[1],permalink:'https://www.instagram.com/p/another_permalink/'};
+  const requests=[];
+  const merged=await graphPosts('123','mock-token','v27.0',async(url,init)=>{
+    requests.push(url.pathname);
+    assert.equal(init.headers.Authorization,'Bearer mock-token');
+    assert.equal(url.searchParams.has('access_token'),false);
+    return Response.json({data:url.pathname.endsWith('/collaborative_media')?[sameShortcode,reel,sameId]:own});
+  });
+  assert.deepEqual(requests.sort(),['/v27.0/123/collaborative_media','/v27.0/123/media']);
+  assert.deepEqual(merged.map(p=>p.id),['100','1','2','3','4','5']);
+  assert.equal(merged[0].source,reel.thumbnail_url);
+  assert.equal(mergeGraphPosts(parseGraph({data:own}),[]).length,6);
+});
+test('empty collaboration edge is valid but error or invalid response rejects sync',async()=>{
+  const owned=[fixture('1')];
+  const request=(collab)=>async(url)=>url.pathname.endsWith('/collaborative_media')?collab():Response.json({data:owned});
+  assert.equal((await graphPosts('123','mock-token','v27.0',request(()=>Response.json({data:[]})))).length,1);
+  await assert.rejects(graphPosts('123','mock-token','v27.0',request(()=>new Response('denied',{status:403}))));
+  await assert.rejects(graphPosts('123','mock-token','v27.0',request(()=>Response.json({error:{code:10}}))));
+  await assert.rejects(graphPosts('123','mock-token','v27.0',request(()=>Response.json({data:[{...fixture('9','VIDEO'),thumbnail_url:null}]}))));
 });

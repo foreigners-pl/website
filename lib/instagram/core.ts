@@ -24,8 +24,8 @@ export function authorized(header: string | null, secret: string | undefined) {
   const digest = (s: string) => createHash('sha256').update(s).digest();
   return timingSafeEqual(digest(header), digest('Bearer ' + secret));
 }
-export function parseGraph(payload: unknown): GraphPost[] {
-  if (!payload || typeof payload !== 'object' || !('data' in payload) || !Array.isArray(payload.data) || !payload.data.length || payload.data.length > LIMIT || 'error' in payload) throw Error('invalid_graph_response');
+export function parseGraph(payload: unknown, allowEmpty = false): GraphPost[] {
+  if (!payload || typeof payload !== 'object' || !('data' in payload) || !Array.isArray(payload.data) || (!allowEmpty && !payload.data.length) || payload.data.length > LIMIT || 'error' in payload) throw Error('invalid_graph_response');
   const ids = new Set<string>();
   const posts = payload.data.map((item): GraphPost => {
     if (!item || typeof item !== 'object' || !isId(item.id) || ids.has(item.id) || !validPermalink(item.permalink) || !['IMAGE','CAROUSEL_ALBUM','VIDEO'].includes(item.media_type)) throw Error('invalid_graph_media');
@@ -45,13 +45,36 @@ async function boundedBody(response: Response, max: number) {
   finally { await reader.cancel().catch(() => {}); }
   return Buffer.concat(chunks);
 }
+// The public profile can contain accepted collaborations owned by another
+// account. Meta exposes those separately from the account's /media edge.
+// Match the shortcode as well as the ID since a reel can appear with a /p/
+// or /reel/ permalink, and different edges may expose different media IDs.
+export function mergeGraphPosts(owned: GraphPost[], collaborative: GraphPost[]): GraphPost[] {
+  const ids = new Set<string>();
+  const shortcodes = new Set<string>();
+  const merged: GraphPost[] = [];
+  for (const post of [...owned, ...collaborative]) {
+    const shortcode = new URL(post.permalink).pathname.split('/')[2];
+    if (ids.has(post.id) || shortcodes.has(shortcode)) continue;
+    ids.add(post.id);
+    shortcodes.add(shortcode);
+    merged.push(post);
+  }
+  return merged.sort((a,b) => b.timestamp.localeCompare(a.timestamp) || b.id.localeCompare(a.id)).slice(0,LIMIT);
+}
 export async function graphPosts(id: string, token: string, version = 'v27.0', request = fetch) {
   if (!isId(id) || !token || !/^v\d{2}\.0$/.test(version)) throw Error('invalid_config');
-  const url = new URL(`https://graph.facebook.com/${version}/${id}/media`);
-  url.searchParams.set('fields','id,caption,media_type,media_url,thumbnail_url,permalink,timestamp');
-  url.searchParams.set('limit',String(LIMIT));
-  const response = await request(url, { headers:{Authorization:'Bearer '+token}, redirect:'error', cache:'no-store', signal:AbortSignal.timeout(10000) });
-  return parseGraph(JSON.parse((await boundedBody(response, 256_000)).toString('utf8')));
+  async function readEdge(edge: 'media' | 'collaborative_media') {
+    const url = new URL(`https://graph.facebook.com/${version}/${id}/${edge}`);
+    url.searchParams.set('fields','id,caption,media_type,media_url,thumbnail_url,permalink,timestamp');
+    url.searchParams.set('limit',String(LIMIT));
+    const response = await request(url, { headers:{Authorization:'Bearer '+token}, redirect:'error', cache:'no-store', signal:AbortSignal.timeout(10000) });
+    return parseGraph(JSON.parse((await boundedBody(response, 256_000)).toString('utf8')),edge === 'collaborative_media');
+  }
+  // If either request fails, the caller retains its previous complete snapshot.
+  // A genuinely empty collaboration edge is valid: only owned media is used.
+  const [owned, collaborative] = await Promise.all([readEdge('media'),readEdge('collaborative_media')]);
+  return mergeGraphPosts(owned,collaborative);
 }
 export async function downloadImage(source: string, request = fetch) {
   let url = source;
