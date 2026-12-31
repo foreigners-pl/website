@@ -2,10 +2,11 @@ import Link from 'next/link';
 import { theme } from '@/lib/theme';
 import { SocialIcon } from '@/components/ui/icons';
 import Logo from '@/components/ui/Logo';
+import CopyrightYear from './CopyrightYear';
 import { officialProfiles } from '@/lib/structured-data';
 
 export default function Footer() {
-  const currentYear = new Date().getFullYear();
+  const currentYear = Math.max(2027, new Date().getFullYear());
 
   const serviceLinks = [
     { href: '/', label: 'Home' },
@@ -144,7 +145,7 @@ export default function Footer() {
         {/* Bottom Legal Line */}
         <div className="border-t border-gray-300 pt-8 text-center">
           <p className={`${theme.fontSize.sm} text-gray-600`}>
-            &copy; 2026 FOREIGNERS.pl Sp. z o.o. | NIP: 6343044313 | KRS: 0001124675 | REGON: 529550774
+            &copy; <CopyrightYear initialYear={currentYear} /> FOREIGNERS.pl Sp. z o.o. | NIP: 6343044313 | KRS: 0001124675 | REGON: 529550774
           </p>
         </div>
       </div>
